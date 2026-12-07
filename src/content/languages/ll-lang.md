@@ -13,7 +13,7 @@ license: Apache-2.0
 maturity: working_compiler
 date_appeared: 2026-04
 agent_tooling:
-  - MCP server (`lllc mcp`, 30 tools including check, diagnose, fix_suggest, lookup_error, typed_ast)
+  - MCP server (`lllc mcp`, 30 tools including check_source, diagnose_source, fix_suggest, lookup_error, typed_ast)
   - Compact one-line error codes (`EXXX line:col ErrorKind details`)
   - docs/llm-best-practices.md and a minimal prompt pack (docs/prompt-packs/v2-minimal.md)
   - CLAUDE.md
@@ -54,7 +54,7 @@ ll-lang frames the problem of AI-written code as a feedback-loop problem. The an
 
 <p class="pullquote">ll-lang is not a general-purpose language. It is optimized for one use case: LLM agents writing correct code on the first attempt.</p>
 
-The syntactic-camp move sits in what the language leaves out. There are no braces, no semicolons and, the README states, only fifteen keywords; `fn`, `type`, `in`, `then` and `with` are absent from most declarations because an uppercase name introduces a type and a lowercase name introduces a value. Hindley-Milner inference means annotations appear at boundaries rather than on every binding. The type system that survives is then pointed at a specific class of mistake: mixing a raw string with a tagged identifier, or adding metres to seconds.
+The syntactic-camp move sits in what the language leaves out. There are no braces, no semicolons and, the README states, only fifteen keywords. There is no `fn`, `type`, `in`, `then` or `with`, because an uppercase name introduces a type and a lowercase name introduces a value. Hindley-Milner inference means annotations appear at boundaries rather than on every binding. The type system that survives is then pointed at a specific class of mistake: mixing a raw string with a tagged identifier, or adding metres to seconds.
 
 ## What it looks like.
 
