@@ -42,7 +42,7 @@ crossrefs:
   - slug: ailang
     name: AILANG
     camp: verification
-    relation: "Both gate side effects with named capabilities. AILANG grants or refuses capabilities per run at the command line and includes an AI effect; AICore threads a fixed set of eight effects and matching capability tokens through every function signature and has no model-call effect."
+    relation: "Both gate side effects with named capabilities. AILANG grants or refuses capabilities per run at the command line and includes an AI effect; AICore threads a fixed set of effects and matching capability tokens through every function signature and has no model-call effect."
   - slug: magpie
     name: Magpie
     camp: syntactic
@@ -64,7 +64,7 @@ The central structural decision: the canonical program is an IR, emitted as JSON
 
 <p class="pullquote">The canonical source of truth is IR, while text syntax is a deterministic view.</p>
 
-The project is candid about its own authorship: the README notes that AICore "was written mainly using ChatGPT Codex, with human review and validation", and the repository keeps the original specification prompt (`OriginalPrompt.md`) alongside the code.
+The README says that AICore "was written mainly using ChatGPT Codex, with human review and validation", and the repository keeps the original specification prompt (`OriginalPrompt.md`) alongside the code.
 
 ## What it looks like.
 
@@ -96,15 +96,15 @@ The project is candid about its own authorship: the README notes that AICore "wa
 
 ## Distinctive moves.
 
-- **IR as the source of truth.** Text round-trips through the IR, so formatting churn never reaches a diff. `aic ir-migrate` and `aic migrate` handle schema changes, and `aic diff --semantic` reports API-level change between two versions as JSON.
-- **Effects plus capabilities.** Every function carries an effect set drawn from a fixed taxonomy (`io`, `fs`, `net`, `time`, `rand`, `env`, `proc`, `concurrency`) and, separately, a capability set granting authority for those effects. Both are canonicalised and checked transitively; a pure function that reaches `io` three calls down fails with a call-path diagnostic (`E2001`, `E2005`), and missing authority reports `E2009`. `await` does not erase either obligation.
+- **IR as the source of truth.** Text round-trips through the IR, and the project reports that formatting churn never reaches a diff. `aic ir-migrate` and `aic migrate` handle schema changes, and `aic diff --semantic` reports API-level change between two versions as JSON.
+- **Effects plus capabilities.** Every function carries an effect set drawn from a fixed taxonomy (`io`, `fs`, `net`, `time`, `rand`, `env`, `proc`, `concurrency`) and, separately, a capability set granting authority for those effects. Two control effects, `panic` and `diverge`, need no capability. Both are canonicalised and checked transitively; a pure function that reaches `io` three calls down fails with a call-path diagnostic (`E2001`, `E2005`), and missing authority reports `E2009`. `await` does not erase either obligation.
 - **Three-outcome contracts.** `requires`, `ensures` and struct `invariant` clauses are type-checked as `Bool` and passed to a restricted verifier over integer logic. A clause proved false is a compile error (`E4001`, `E4002`, `E4004`); a clause proved true is discharged with a note (`E4005`); anything else stays a runtime assert and is reported as a residual (`E4003`). There is no SMT solver in the pipeline, and the docs scope the verifier to "some integer obligations".
 - **Resource protocols.** The checker tracks handle lifecycles for files, sockets, channels and mutexes, so use-after-close and double-close are compile-time errors (`E2006`).
-- **Contracts as test input.** `aic testgen` derives deterministic harness fixtures from contracts, types and effects, and `aic suggest-contracts` proposes clauses for existing code.
+- **Contracts as test input.** `aic testgen` is meant to derive test fixtures from contracts, types and effects; the README reports that it currently emits placeholder `assert(true)` tests. `aic suggest-contracts` proposes clauses for existing code.
 
 ## Maturity.
 
-A working compiler. The Rust reference implementation lowers to LLVM IR and links native executables through clang, with a C runtime shim; CI runs on Linux, macOS and Windows, though the project's own support matrix marks Windows networking and REST execution as partial. The repository ships a standard library spanning filesystem, networking, HTTP server and router, TLS, JSON, regex and collections, plus a VS Code extension, a package lockfile and offline cache, SBOM and provenance generation, and sandboxed run profiles. The crate is still versioned 0.1.0 and no GitHub releases have been published. The README's status table labels most features "MVP status: Implemented".
+A working compiler. The Rust reference implementation lowers to LLVM IR and links native executables through clang, with a C runtime shim; it builds on Linux and macOS, and the README reports that the Windows runtime build is not yet green. The repository ships a standard library spanning filesystem, networking, HTTP server and router, TLS, JSON, regex and collections, plus a VS Code extension, a package lockfile and offline cache, SBOM and provenance generation, and sandboxed run profiles. The crate is still versioned 0.1.0 and no GitHub releases have been published. The README states that AICore is not production-ready. Its status matrix marks most areas as partial and memory management as not yet started, because heap data is never freed.
 
 A self-hosted compiler written in AICore exists under `compiler/aic/`, but a recorded scope decision freezes it as a bootstrap demonstrator with a fixed feature subset; language changes land in the Rust compiler only. Development has been carried out by agents against GitHub issues, with `AGENTS.md` setting a Definition of Done and the repository holding a wave-ordered production-readiness plan. Commit activity was dense from February to April 2026, paused over the summer, and resumed in October.
 
