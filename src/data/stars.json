@@ -1,237 +1,322 @@
 {
   "AvitalTamir/sever": {
-    "fetched_at": "2026-11-30T18:55:22Z",
+    "fetched_at": "2026-12-07T11:16:46Z",
     "forks": 8,
-    "stars": 72
+    "stars": 73
+  },
+  "CathedralOS/Omega": {
+    "fetched_at": "2026-12-07T11:16:44Z",
+    "forks": 0,
+    "stars": 4
   },
   "KikotVit/pact-lang": {
-    "fetched_at": "2026-11-30T18:55:20Z",
+    "fetched_at": "2026-12-07T11:16:45Z",
     "forks": 0,
     "stars": 2
   },
+  "Neftedollar/ll-lang": {
+    "fetched_at": "2026-12-07T11:16:40Z",
+    "forks": 1,
+    "stars": 11
+  },
   "Nerd-Lang/nerd-lang-core": {
-    "fetched_at": "2026-11-30T18:55:20Z",
+    "fetched_at": "2026-12-07T11:16:44Z",
     "forks": 9,
     "stars": 171
   },
   "PlasmTools/plasm-core": {
-    "fetched_at": "2026-11-30T18:55:21Z",
+    "fetched_at": "2026-12-07T11:16:45Z",
     "forks": 3,
     "stars": 9
   },
+  "Sowiedu/Edict": {
+    "fetched_at": "2026-12-07T11:16:35Z",
+    "forks": 2,
+    "stars": 14
+  },
   "aallan/vera": {
-    "fetched_at": "2026-11-30T18:55:24Z",
+    "fetched_at": "2026-12-07T11:16:49Z",
     "forks": 29,
-    "stars": 426
+    "stars": 427
   },
   "alantech/marsha": {
-    "fetched_at": "2026-11-30T18:55:19Z",
+    "fetched_at": "2026-12-07T11:16:43Z",
     "forks": 16,
     "stars": 467
   },
   "alliecatowo/lumen": {
-    "fetched_at": "2026-11-30T18:55:18Z",
+    "fetched_at": "2026-12-07T11:16:42Z",
     "forks": 0,
     "stars": 2
   },
+  "andrueandersoncs/lion": {
+    "fetched_at": "2026-12-07T11:16:40Z",
+    "forks": 0,
+    "stars": 24
+  },
   "arcanist-sh/hx": {
-    "fetched_at": "2026-11-30T18:55:11Z",
+    "fetched_at": "2026-12-07T11:16:32Z",
     "forks": 3,
-    "stars": 37
+    "stars": 38
   },
   "atverm/m9c": {
-    "fetched_at": "2026-11-30T18:55:18Z",
+    "fetched_at": "2026-12-07T11:16:42Z",
     "forks": 0,
     "stars": 0
   },
   "brettinhere/Codong": {
-    "fetched_at": "2026-11-30T18:55:13Z",
+    "fetched_at": "2026-12-07T11:16:34Z",
     "forks": 6,
     "stars": 75
   },
   "cohesivesystems/cohesive": {
-    "fetched_at": "2026-11-30T18:55:13Z",
+    "fetched_at": "2026-12-07T11:16:35Z",
     "forks": 2,
     "stars": 6
   },
+  "dalurness/clank": {
+    "fetched_at": "2026-12-07T11:16:33Z",
+    "forks": 2,
+    "stars": 2
+  },
   "damiant3/NewRepository": {
-    "fetched_at": "2026-11-30T18:55:12Z",
+    "fetched_at": "2026-12-07T11:16:34Z",
     "forks": 2,
     "stars": 19
   },
   "dollspace-gay/Thermite": {
-    "fetched_at": "2026-11-30T18:55:23Z",
+    "fetched_at": "2026-12-07T11:16:48Z",
     "forks": 2,
     "stars": 56
   },
   "escapeboy/boruna": {
-    "fetched_at": "2026-11-30T18:55:11Z",
+    "fetched_at": "2026-12-07T11:16:32Z",
     "forks": 0,
     "stars": 9
   },
   "faberlang/faber": {
-    "fetched_at": "2026-11-30T18:55:14Z",
+    "fetched_at": "2026-12-07T11:16:35Z",
     "forks": 1,
     "stars": 2
   },
   "fabro-sh/fabro": {
-    "fetched_at": "2026-11-30T18:55:14Z",
-    "forks": 210,
-    "stars": 1913
+    "fetched_at": "2026-12-07T11:16:36Z",
+    "forks": 218,
+    "stars": 1961
+  },
+  "finiteloop/truss": {
+    "fetched_at": "2026-12-07T11:16:48Z",
+    "forks": 59,
+    "stars": 863
   },
   "goodnasubi/sigil": {
-    "fetched_at": "2026-11-30T18:55:22Z",
+    "fetched_at": "2026-12-07T11:16:47Z",
+    "forks": 0,
+    "stars": 2
+  },
+  "graydon/millipede": {
+    "fetched_at": "2026-12-07T11:16:43Z",
+    "forks": 2,
+    "stars": 57
+  },
+  "h0lang/h0": {
+    "fetched_at": "2026-12-07T11:16:37Z",
     "forks": 0,
     "stars": 2
   },
   "hale-lang/hale": {
-    "fetched_at": "2026-11-30T18:55:15Z",
+    "fetched_at": "2026-12-07T11:16:37Z",
     "forks": 2,
-    "stars": 45
+    "stars": 46
+  },
+  "hot-dev/hot": {
+    "fetched_at": "2026-12-07T11:16:37Z",
+    "forks": 1,
+    "stars": 7
   },
   "hvoetsch/valea": {
-    "fetched_at": "2026-11-30T18:55:24Z",
+    "fetched_at": "2026-12-07T11:16:49Z",
     "forks": 0,
     "stars": 6
   },
   "ilo-lang/ilo": {
-    "fetched_at": "2026-11-30T18:55:15Z",
+    "fetched_at": "2026-12-07T11:16:38Z",
     "forks": 1,
-    "stars": 13
+    "stars": 12
   },
   "imjasonh/loom": {
-    "fetched_at": "2026-11-30T18:55:11Z",
+    "fetched_at": "2026-12-07T11:16:32Z",
     "forks": 0,
     "stars": 0
   },
+  "jaimeam/astra": {
+    "fetched_at": "2026-12-07T11:16:31Z",
+    "forks": 0,
+    "stars": 2
+  },
   "jasisz/aver": {
-    "fetched_at": "2026-11-30T18:55:10Z",
-    "forks": 2,
+    "fetched_at": "2026-12-07T11:16:31Z",
+    "forks": 3,
     "stars": 77
   },
   "jbwinters/jacquard-lang": {
-    "fetched_at": "2026-11-30T18:55:16Z",
+    "fetched_at": "2026-12-07T11:16:38Z",
     "forks": 6,
     "stars": 123
   },
   "jordanhubbard/nanolang": {
-    "fetched_at": "2026-11-30T18:55:20Z",
+    "fetched_at": "2026-12-07T11:16:44Z",
     "forks": 25,
-    "stars": 633
+    "stars": 637
+  },
+  "juanmicrosoft/calor": {
+    "fetched_at": "2026-12-07T11:16:33Z",
+    "forks": 0,
+    "stars": 6
+  },
+  "keaz/aicore": {
+    "fetched_at": "2026-12-07T11:16:30Z",
+    "forks": 0,
+    "stars": 2
   },
   "kerv/laze": {
-    "fetched_at": "2026-11-30T18:55:17Z",
+    "fetched_at": "2026-12-07T11:16:39Z",
     "forks": 2,
     "stars": 4
   },
+  "kevindm-design/tersalang": {
+    "fetched_at": "2026-12-07T11:16:47Z",
+    "forks": 0,
+    "stars": 0
+  },
   "kimjooyoon/meta-ontology-go": {
-    "fetched_at": "2026-11-30T18:55:14Z",
+    "fetched_at": "2026-12-07T11:16:36Z",
     "forks": 0,
     "stars": 18
   },
   "korulang/koru": {
-    "fetched_at": "2026-11-30T18:55:16Z",
+    "fetched_at": "2026-12-07T11:16:39Z",
     "forks": 3,
-    "stars": 42
+    "stars": 44
   },
   "kujolang/kujo": {
-    "fetched_at": "2026-11-30T18:55:17Z",
+    "fetched_at": "2026-12-07T11:16:39Z",
     "forks": 0,
-    "stars": 7
+    "stars": 8
   },
   "lhaig/intent": {
-    "fetched_at": "2026-11-30T18:55:15Z",
+    "fetched_at": "2026-12-07T11:16:38Z",
     "forks": 0,
     "stars": 8
   },
   "littletuna4/reqlan": {
-    "fetched_at": "2026-11-30T18:55:21Z",
+    "fetched_at": "2026-12-07T11:16:46Z",
     "forks": 1,
     "stars": 10
   },
   "lom-lang/lom": {
-    "fetched_at": "2026-11-30T18:55:17Z",
+    "fetched_at": "2026-12-07T11:16:41Z",
     "forks": 0,
-    "stars": 3
+    "stars": 4
   },
   "magpie-lang/magpie": {
-    "fetched_at": "2026-11-30T18:55:19Z",
+    "fetched_at": "2026-12-07T11:16:42Z",
     "forks": 6,
-    "stars": 63
+    "stars": 64
   },
   "mavboas/lume": {
-    "fetched_at": "2026-11-30T18:55:18Z",
+    "fetched_at": "2026-12-07T11:16:41Z",
     "forks": 0,
     "stars": 1
   },
   "mocchii2/Separan": {
-    "fetched_at": "2026-11-30T18:55:22Z",
+    "fetched_at": "2026-12-07T11:16:46Z",
     "forks": 0,
     "stars": 2
   },
   "mronus/spec": {
-    "fetched_at": "2026-11-30T18:55:23Z",
+    "fetched_at": "2026-12-07T11:16:47Z",
     "forks": 2,
     "stars": 13
   },
   "murolang/muro": {
-    "fetched_at": "2026-11-30T18:55:20Z",
+    "fetched_at": "2026-12-07T11:16:43Z",
     "forks": 2,
     "stars": 5
   },
   "paulprogrammer/llmlang": {
-    "fetched_at": "2026-11-30T18:55:17Z",
+    "fetched_at": "2026-12-07T11:16:40Z",
     "forks": 0,
     "stars": 1
   },
+  "sigilante/gallowglass": {
+    "fetched_at": "2026-12-07T11:16:36Z",
+    "forks": 2,
+    "stars": 11
+  },
+  "sigilante/goth": {
+    "fetched_at": "2026-12-07T11:16:36Z",
+    "forks": 1,
+    "stars": 27
+  },
   "sunholo-data/ailang": {
-    "fetched_at": "2026-11-30T18:55:10Z",
+    "fetched_at": "2026-12-07T11:16:30Z",
     "forks": 5,
-    "stars": 38
+    "stars": 39
+  },
+  "umbraaeternaa/loom": {
+    "fetched_at": "2026-12-07T11:16:41Z",
+    "forks": 0,
+    "stars": 2
   },
   "veighnsche/canlang": {
-    "fetched_at": "2026-11-30T18:55:12Z",
+    "fetched_at": "2026-12-07T11:16:33Z",
     "forks": 0,
     "stars": 0
   },
   "vercel-labs/zerolang": {
-    "fetched_at": "2026-11-30T18:55:25Z",
-    "forks": 351,
-    "stars": 5470
+    "fetched_at": "2026-12-07T11:16:50Z",
+    "forks": 352,
+    "stars": 5481
   },
   "vmelnic/axis": {
-    "fetched_at": "2026-11-30T18:55:11Z",
+    "fetched_at": "2026-12-07T11:16:31Z",
     "forks": 0,
     "stars": 3
   },
   "voltropy/mog": {
-    "fetched_at": "2026-11-30T18:55:19Z",
+    "fetched_at": "2026-12-07T11:16:43Z",
     "forks": 10,
     "stars": 148
   },
   "vow-lang/vow": {
-    "fetched_at": "2026-11-30T18:55:24Z",
+    "fetched_at": "2026-12-07T11:16:49Z",
     "forks": 0,
     "stars": 9
   },
   "wavect/semaprax": {
-    "fetched_at": "2026-11-30T18:55:21Z",
+    "fetched_at": "2026-12-07T11:16:46Z",
     "forks": 4,
     "stars": 25
   },
   "weetster/tacit": {
-    "fetched_at": "2026-11-30T18:55:23Z",
+    "fetched_at": "2026-12-07T11:16:47Z",
     "forks": 2,
     "stars": 7
   },
   "withlang-dev/with": {
-    "fetched_at": "2026-11-30T18:55:25Z",
+    "fetched_at": "2026-12-07T11:16:49Z",
     "forks": 12,
-    "stars": 48
+    "stars": 49
   },
   "x07lang/x07": {
-    "fetched_at": "2026-11-30T18:55:25Z",
+    "fetched_at": "2026-12-07T11:16:50Z",
     "forks": 0,
-    "stars": 11
+    "stars": 12
+  },
+  "xyzzyapps/raptor": {
+    "fetched_at": "2026-12-07T11:16:45Z",
+    "forks": 0,
+    "stars": 8
   }
 }
