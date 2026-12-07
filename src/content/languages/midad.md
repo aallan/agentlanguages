@@ -21,8 +21,9 @@ agent_tooling:
 key_idea: |
   midad puts the capability grant inside the program's own file. The
   frontmatter names the paths it may read or write, the hosts it may reach,
-  the address it may listen on, whether it may start a process or call into a
-  shared library, and the checker reads that block before anything runs. A
+  the environment variables it may read, the address it may listen on, and
+  whether it may call into a shared library or use a model; the checker reads
+  that block before anything runs. A
   program that reaches for something it did not declare is refused with the
   grant and the target named, so the author can repair it, and the runtime
   checks the same grants again at the call site because a path can be built
