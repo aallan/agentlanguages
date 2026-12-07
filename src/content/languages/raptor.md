@@ -2,31 +2,32 @@
 name: Raptor
 camp: verification
 spans_camps: [syntactic]
-one_liner: "A Perl5 and Raku shaped dynamic language with refinement types, predicate dispatch and runtime behavioural contracts checked on every read and write. Also supports Raku-style grammars, property-based fuzzing, defensive programming, inline TAP tests and literate programming."
+one_liner: "A Perl 5-shaped subset of Raku built for code written by LLMs, with refinement types, predicate dispatch, and runtime contracts checked on every assignment and mutation. Also ships Raku-style grammars, property-based fuzzing, inline TAP tests, and literate programming."
 url: https://xyzzyapps.github.io/raptor/
 repo: xyzzyapps/raptor
-paper: https://users.cs.northwestern.edu/~robby/pubs/papers/behavioral-software-contracts.pdf
+paper: null
 author: Xyzzy
 implementation_language: Go
-compilation_target: Native (C11 + AVX2), go, MoarVM bytecode (CompUnit v7), WebAssembly
+compilation_target: "Go superinstruction VM (default); native C11 + AVX2 via gcc, clang or zig cc; MoarVM CompUnit v7 bytecode; interpreter builds to WebAssembly"
 license: Artistic-2.0
 maturity: working_compiler
-date_appeared: 2026-08
+date_appeared: "2026-08"
 agent_tooling:
-  - "SKILL.md (raptor-language-guide, moarvm-language-development, podlit-literate-programming)"
+  - "SKILL.md (raptor-language-guide, podlit-literate-programming)"
   - "PodLit manuals (`raptor doc`, `raptor weave` / `tangle` / `stitch`)"
 key_idea: |
-  Raptor keeps Perl 5's sigils, topic variable, and dense operator set,
+  Raptor is a Perl 5-shaped subset of Raku that its README says is engineered
+  for code written by LLMs. It keeps Perl 5's sigils, topic variable, and dense operator set,
   then attaches predicates to values. A `subset` is a refinement type whose
   `where` expression is re-evaluated on every assignment, and the same
   expression language serves `PRE`/`POST`/`INVARIANT` clauses, `PROPERTY`
   fuzzing, and `where`-driven multiple dispatch. There are no classes;
   records are C-ABI `struct`s and methods are UFCS subroutines. The design
-  bet is that a dynamic check on every assignment catches state drift that
+  rests on the claim that a dynamic check on every assignment catches state drift that
   a one-time compile-time check misses.
 benchmark:
   label: "Raptor benchmarks (C / Perl 5 / Raku)"
-  url: https://github.com/xyzzyapps/raptor/blob/main/BENCH.md
+  url: https://github.com/xyzzyapps/raptor/blob/master/BENCH.md
 history:
   - when: "Aug 2026"
     what: "First commit: the core runtime and the MoarVM-Go engine, with FFI and build support."
@@ -38,11 +39,11 @@ history:
 
 ## The thesis.
 
-Raptor's diagnosis is state drift. An agent writes a guard clause, then mutates the value three lines later; the guard is true when it is checked and false when it matters. Attach the predicate to the variable rather than to a control-flow point. `subset Positive where { $_ > 0 }` is a refinement type, and every assignment to a `Positive` re-evaluates the predicate. The same expression language guards function entry and exit (`PRE`, `POST`, `INVARIANT`), drives `where`-based multiple dispatch, and generates randomised `PROPERTY` cases.
+Raptor is a Perl 5-shaped subset of Raku that its README describes as [engineered for the Post-LLM paradigm](https://github.com/xyzzyapps/raptor#readme). The argument has two parts. Perl's sigils and dense operators keep programs short in a model's context window, and code that an LLM generates quickly needs checks that run where a value changes.
 
-Raptor does not send those predicates to an SMT solver, although it could. It evaluates them continuously in the interpreter and in the native backend, which is a different bet from Vera or Intent: the claim is not that the compiler can prove the predicate, but that the runtime can refuse a value the moment it stops satisfying it. The project traces the idea to Findler's [*Behavioral Software Contracts*](https://users.cs.northwestern.edu/~robby/pubs/papers/behavioral-software-contracts.pdf) and to manifest contracts, where a refinement that cannot be discharged statically becomes a runtime check. The surface is deliberately Perl 5-shaped &mdash; sigils, `$_`, `//`, UFCS &mdash; so the contract machinery sits on a familiar surface. Perl5 was chosen because of its pioneering approaches to testing with TAP and grammar parsing. 
+The diagnosis is state drift. An agent writes a guard clause, then mutates the value three lines later; the guard is true when it is checked and false when it matters. Raptor attaches the predicate to the variable rather than to a control-flow point. `subset Positive where { $_ > 0 }` is a refinement type, and every assignment to a `Positive` re-evaluates the predicate. The same expression language guards function entry and exit (`PRE`, `POST`, `INVARIANT`), drives `where`-based multiple dispatch, and generates randomised `PROPERTY` cases.
 
-The future of any program should also make the agent output readable, hence POD syntax has been extended to support literate programming. 
+Raptor does not send those predicates to an SMT solver. It evaluates them at runtime in the interpreter and in the native backend, which is a different approach from Vera or Intent: the claim is not that the compiler can prove the predicate, but that the runtime can refuse a value the moment it stops satisfying it. The README cites Robert Bruce Findler's 2002 thesis, [*Behavioral Software Contracts*](https://users.cs.northwestern.edu/~robby/pubs/papers/behavioral-software-contracts.pdf), and work on refinement and liquid types as the foundations of the idea.
 
 ## What it looks like.
 
@@ -73,14 +74,14 @@ The future of any program should also make the agent output readable, hence POD 
 - **Predicate dispatch.** `multi sub fib($n where { $n <= 1 })` selects a clause with the same boolean expressions used for refinement and contracts, which keeps one mental model for dispatch and checking.
 - **Tests in the source file.** `TEST`, `SUBTEST`, and `PROPERTY` blocks live beside the code, and `raptor test` runs them like `prove`. TAP `plan`/`ok`/`is` are built in.
 - **Perl 5 surface, Raku spelling.** Sigils, `$_`, `//`, junctions, `gather`/`take`, heredocs, and UFCS. No `class`, `has`, `bless`, `@ISA`, `wantarray`, or mutating `s///`; records are C-ABI `struct`s and methods are ordinary subroutines called with dot syntax.
-- **One grammar, four backends.** gcre loads a single NQP/QRegex grammar; the Go Pratt parser is reached only through `<HOST_stmt>` and `<HOST_expr>` hooks. The same AST runs on a Go superinstruction VM, a native C11 + AVX2 backend, MoarVM CompUnit v7 bytecode, or WebAssembly.
+- **One grammar, three backends.** gcre loads a single NQP/QRegex grammar; the Go Pratt parser is reached only through `<HOST_stmt>` and `<HOST_expr>` hooks. The same AST runs on a Go superinstruction VM, a native C11 + AVX2 backend, or MoarVM CompUnit v7 bytecode, and the interpreter also builds to WebAssembly for the browser.
 - **Raku-style grammars.** `grammar Point { rule TOP { ... } }` and `Point.parse($s)` are part of the language, not a library, so parsing and writing parsers share a syntax.
-- **Literate programming.** PodLit supports weaving, tangling, and reverse-stitching (`raptor weave`/`tangle`/`stitch`), so a specification and its executable source can be the same document.
+- **Literate programming.** PodLit supports weaving, tangling, and reverse-stitching (`raptor weave`/`tangle`/`stitch`), so a specification and its executable source can be the same document. The README presents this as a way for LLMs to keep a readable specification beside the code they write.
 
 ## Maturity.
 
-Working compiler, Artistic-2.0, first commit 13 August 2026. The tree contains test suites, cookbook/algorithms/todo examples, and `BENCH.md`; November 2026 added macOS arm64/x86_64 builds through `zig cc`. The two entry points are the Go VM and the native C11 backend, with MoarVM and WebAssembly as the other targets. 
+Working compiler, Artistic-2.0, first commit 13 August 2026. The tree contains test suites, cookbook, algorithms, and todo examples, and `BENCH.md`; November 2026 added macOS arm64 and x86_64 builds through `zig cc`. The Go VM is the default backend. The C11 backend compiles through an external gcc, clang, or zig cc, and the MoarVM backend needs an external `moar.dll`. The project README says it was built on Windows and tells users to "expect bugs, memory leaks, and some wrong semantics." It credits the first prototype and most of the language to Gemini, and later changes to Grok.
 
 ## Agent tooling.
 
-Three `SKILL.md` documents ship under `.agents/skills/`: `raptor-language-guide` (language, FFI, WASM, RaptorHP, PodLit), `moarvm-language-development`, and `podlit-literate-programming`. The compiler also ships PodLit manuals (`raptor doc`, `raptor doc 01`) and a `raptor test` harness for inline `TEST`/`PROPERTY` blocks. There is no JSON diagnostic mode, language server, or MCP server in the tree yet.
+Three `SKILL.md` documents ship under `.agents/skills/`. `raptor-language-guide` covers the language, FFI, WASM, RaptorHP, and PodLit, and `podlit-literate-programming` covers the literate-programming tools. The third, `moarvm-language-development`, covers building other languages on MoarVM rather than writing Raptor. The compiler also ships PodLit manuals (`raptor doc`, `raptor doc 01`) and a `raptor test` harness for inline `TEST`/`PROPERTY` blocks. There is no JSON diagnostic mode, language server, or MCP server in the tree.
