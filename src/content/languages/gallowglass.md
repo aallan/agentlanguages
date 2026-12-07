@@ -47,9 +47,9 @@ history:
   - when: "Apr 2026"
     what: "Migration from the xocore PLAN VM to the canonical three-opcode ABI and the Reaver runtime, with a differential test harness against Reaver in CI."
   - when: "May 2026"
-    what: "MCP server (1 May), Jupyter kernel (7 May) and the LLM-context phrasebook (8 May) ship; four release candidates follow."
+    what: "MCP server (1 May), Jupyter kernel (7 May) and the LLM-context phrasebook (8 May) ship. Four release candidates lead to the v1.0.0 release on 18 May. The project reports that the self-hosting compiler, run under Reaver, compiles its own source byte-identically to the Python bootstrap."
   - when: "Jun 2026"
-    what: "v1.0.0 declared. The project reports that the self-hosting compiler, run under Reaver, compiles its own source byte-identically to the Python bootstrap."
+    what: "The roadmap marks 1.0 complete, with every self-host test passing."
 ---
 
 ## The thesis.
@@ -80,7 +80,7 @@ That sentence is the first of the project's design principles, which its documen
 
 ## Distinctive moves.
 
-- **Naming classes enforced at the lexer.** `snake_case` for values, `PascalCase` for types and effects, `a`–`q` for type variables, `r`–`z` for row variables. A single lowercase letter cannot name a top-level `let`, so `let p = 5` is a parse error and `let pp = 5` is the idiom. Lambda and pattern binders still accept single letters, though the phrasebook says otherwise.
+- **Naming classes enforced at the lexer.** `snake_case` for values, `PascalCase` for types and effects, `a`–`q` for type variables, `r`–`z` for row variables. A single lowercase letter cannot name a top-level `let`, a `where` binding or a `do` binder, so `let p = 5` is a parse error and `let pp = 5` is the idiom. Lambda parameters, pattern binders and `let … in` locals accept single letters.
 - **One canonical form per operator.** ASCII spellings (`->`, `\`) are accepted and normalised to Unicode (`→`, `λ`) at the lexer, so nothing downstream, Glass IR included, sees two spellings of one operator.
 - **Glass IR.** A textual rendering of the elaborated program, with dictionary arguments, pin hashes and contract statuses made explicit. A Glass IR fragment must re-parse to the same PLAN output, and the test suite checks that round trip.
 - **Content-addressed pins.** PLAN's `Pin` constructor marks a node of the code DAG, and Gallowglass identifies pins by their BLAKE3-256 hash; without the `blake3` package installed the bootstrap falls back to SHA-256 with a warning, and the identities are then not spec-compliant. Modules load by pin. Programmers can introduce pins directly (`@result = …`) for values computed once and shared. Mutually recursive definitions (strongly connected components of the call graph) are ordered lexicographically by name, so the same source yields the same pin identities.
@@ -89,11 +89,11 @@ That sentence is the first of the project's design principles, which its documen
 
 ## Maturity.
 
-The project declared v1.0.0 in June 2026, but the label describes the pipeline more than the type discipline, and the gap matters for an agent author. The Python bootstrap compiles a *restricted dialect*. It provides Hindley–Milner inference, single-parameter typeclasses with constrained instances, exhaustiveness and redundancy checking for pattern matches, row unification for annotated effect rows, and `handle` blocks with continuations.
+The project released v1.0.0 in May 2026, but the label describes the pipeline more than the type discipline, and the gap matters for an agent author. The Python bootstrap compiles a *restricted dialect*. It provides Hindley–Milner inference, single-parameter typeclasses with constrained instances, exhaustiveness and redundancy checking for pattern matches, row unification for annotated effect rows, and `handle` blocks with continuations.
 
 Closed effect rows are enforced, so a function annotated `Nat → {} Nat` cannot perform an effect, but an annotation without a row is not treated as pure: a function annotated `Nat → Nat` that calls an effect operation is accepted. The `Abort` and `External` rules above are specified but unenforced. The project keeps a strict expected-failure test for each, so the suite fails when enforcement lands, until someone removes the marker. Contract clauses are parsed and rendered but not checked. Refinement types are parsed, but the type checker keeps only the base type and discards the predicate.
 
-The self-hosting compiler is a single Gallowglass source of about 10,500 lines. It does no type checking and trusts well-typed input. The project reports that, run on Reaver, it compiles its own source to output byte-identical to the Python bootstrap's. The check is a fixed-point test that takes 20 to 25 minutes under Reaver and runs only when an environment variable enables it, so CI skips it; CI checks byte-identity on a smaller set of self-host fixtures. The roadmap's own Phase H section still reads "in progress" while its status line marks the phase complete.
+The self-hosting compiler is a single Gallowglass source of about 10,500 lines. It does no type checking and trusts well-typed input. The project reports that, run on Reaver, it compiles its own source to output byte-identical to the Python bootstrap's. The check is a fixed-point test that takes 45 to 65 minutes under Reaver. It runs in its own CI workflow, weekly, on demand, and whenever the compiler's inputs change, while the main CI checks byte-identity on a smaller set of self-host fixtures.
 
 The core prelude holds 112 definitions across eight modules. Reaver, the canonical PLAN runtime, is a Haskell implementation that the project pins in `vendor.lock` and fetches into a gitignored `vendor/`; the Reaver test tier skips when the runtime is not installed. A Python evaluator serves ordinary development but reaches Python's recursion limit on deep recursion. The project defers the fix, native jets, to a release after 1.0.
 
