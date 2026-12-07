@@ -10,7 +10,7 @@ author: umbraaeternaa
 implementation_language: Python
 compilation_target: Interpreter; Python, JavaScript and WebAssembly (with a WAT view)
 license: MIT
-maturity: working_compiler
+maturity: early_implementation
 date_appeared: 2026-06
 agent_tooling:
   - "JSON verdicts from check and audit (loom-verdict/v1)"
@@ -34,11 +34,13 @@ crossrefs:
     relation: "Both put an approval gate and tamper-evident evidence between a program and its effects. Boruna centres on deterministic, policy-gated workflow execution with hash-chained evidence bundles; LOOM keeps the gate behind a static effect checker and adds one-use signed approvals bound to the exact compiled artefact."
 history:
   - when: "Jun 2026"
-    what: "First public commit (22 June): an effect-typed kernel with a checker, interpreter and self-verifying test suite."
+    what: "First public commit (22 June): an effect-typed kernel with a checker, interpreter and self-verifying test suite. Announced on dev.to (24 June), followed by daily posts describing the language as grown by an autonomous agent under human review."
   - when: "Jul 2026"
-    what: "Announced on dev.to (4 July) with a browser playground, describing the language as grown by an autonomous agent under human review."
+    what: "Signed one-use action approvals (4 July)."
+  - when: "Aug 2026"
+    what: "WebAssembly Components (21 August)."
   - when: "Sep 2026"
-    what: "Work extends into WebAssembly Components, signed action approvals and native process-execution receipts on macOS and Windows."
+    what: "Native process-execution receipts on macOS and Windows; the last commit lands on 30 September."
 ---
 
 ## The thesis.
@@ -74,11 +76,11 @@ A second layer then asks who vouched for a value. A value can be tagged with its
 - **Reinterpreting handlers.** `handle` discharges an effect; `with` swaps what an effect means. The project calls this its motivating demo: take network code, route `Net` to a pure mock, and the type system proves the effect is contained.
 - **Provenance as a type-level concern.** `trust`, role quorums, a role lattice (`sub`), per-effect role requirements (`needs`, `require`), a program-wide `forbid`, taint that flows through `let` bindings, and a `declassify` that a human role may use but `ai` may not.
 - **Linear and affine resources.** Open once, use, close once, carried across call boundaries, with typed resources that can be the only bearer of an effect.
-- **An accountable gate around execution.** Beyond the language, the repository builds a chain of advisory and signed artefacts: Gate manifests, one-use RSA-signed approvals claimed in a SQLite ledger, bounded host execution, and in-toto attestations over results. Most of the September work sits here rather than in the language core.
+- **An accountable gate around execution.** Beyond the language, the repository builds a chain of advisory and signed artefacts: Gate manifests, one-use RSA-signed approvals claimed in a SQLite ledger, bounded host execution, and in-toto attestations over results. Most of the work from July to September sits here rather than in the language core.
 
 ## Maturity.
 
-The README describes LOOM as alpha, "a v0 research kernel, deliberately tiny", and names Koka, Eff, Unison and OCaml 5 as the source of its building blocks, claiming novelty only for the synthesis. The reference implementation is Python with no runtime dependencies; checked programs run in an interpreter and compile to Python, JavaScript and WebAssembly, with a WAT view and a browser playground. `docs/release_readiness.md` separates what it calls stable today from what stays experimental, and lists the project's non-claims. The project reports a self-verifying suite of 532 checks that every change must keep green; the July announcement gave 385. The core repository's first commit dates from 22 June 2026. The suite has not been run for this entry.
+The README describes LOOM as alpha, "a v0 research kernel, deliberately tiny", and names Koka, Eff, Unison and OCaml 5 as the source of its building blocks, claiming novelty only for the synthesis. The reference implementation is Python with no runtime dependencies; checked programs run in an interpreter and compile to Python, JavaScript and WebAssembly, with a WAT view and a browser playground. `docs/release_readiness.md` separates what it calls stable today from what stays experimental, and lists the project's non-claims. The project reports a self-verifying suite of 532 checks that every change must keep green; the July announcement gave 385. The core repository's first commit dates from 22 June 2026.
 
 The announcement says the language is not written by hand: an "autonomous organism" proposes each change, proves it green, attacks its own proposal adversarially, and only then does a human decide. That engine stays private by design, so the claim cannot be checked from the repository. The commit history is public; the process behind it is not.
 
