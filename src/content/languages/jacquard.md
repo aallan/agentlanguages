@@ -4,7 +4,7 @@ camp: verification
 spans_camps: [orchestration]
 one_liner: "Effect rows on every arrow, checked and enforced as a runtime authority manifest. Content-addressed definitions, so a semantic diff and a reviewer's approval name exact canonical code. Handlers swap the world a program runs in, up to an exact probability model."
 url: https://jacquardlang.org/
-repo: jbwinters/jacquard-lang
+repo: FriendMachine/jacquard-lang
 paper: null
 author: Josh Winters (FriendMachine)
 implementation_language: OCaml
@@ -112,4 +112,4 @@ Tagged releases publish Linux x86-64 and macOS binaries, an installer and a rele
 
 ## Agent tooling.
 
-The project site, jacquardlang.org, serves an `llms.txt` index, a copy of `SKILL.md` and the error catalogue, along with a review tour that records each command's output from the released binary. `docs/SKILL.md` states that it covers installing Jacquard and writing, checking, running, testing and compiling `.jac` programs without a repository checkout. `AGENTS.md` orients agents working on the implementation. Every diagnostic carries a stable code, a cause and a next step, catalogued in `docs/errors.md`, and the CLI emits them as JSON with `--diagnostic-format json-v1`. There is no MCP server and no model-call effect. External systems sit behind an experimental, versioned host protocol: the companion `jbwinters/jacquard-host` repository publishes Python, TypeScript and Go SDKs, plus a protocol-level Rust adapter, that call checked Jacquard functions and implement their declared effects as ordinary services.
+The project site, jacquardlang.org, serves an `llms.txt` index, a copy of `SKILL.md` and the error catalogue, along with a review tour that records each command's output from the released binary. `docs/SKILL.md` states that it covers installing Jacquard and writing, checking, running, testing and compiling `.jac` programs without a repository checkout. `AGENTS.md` orients agents working on the implementation. Every diagnostic carries a stable code, a cause and a next step, catalogued in `docs/errors.md`, and the CLI emits them as JSON with `--diagnostic-format json-v1`. There is no MCP server and no model-call effect. External systems sit behind an experimental, versioned host protocol: the companion `FriendMachine/jacquard-host` repository publishes Python, TypeScript and Go SDKs, plus a protocol-level Rust adapter, that call checked Jacquard functions and implement their declared effects as ordinary services.
