@@ -73,7 +73,7 @@ That trade marks Calor's place in the verification camp. The original OPAL notat
     <span class="ct">!</span>
     <span class="kw">return</span> a / b</pre>
   </div>
-  <p class="caption">From the project's <code>samples/Contracts</code>. <code>| (# &gt;= 0)</code> is a refinement acting as a precondition, with <code>#</code> standing for the parameter's value; <code>=&gt;</code> is a postcondition; the bare <code>!</code> is an empty effect row, meaning pure. A violated refinement throws <code>ArgumentOutOfRangeException</code> naming the parameter in the emitted C#.</p>
+  <p class="caption">Adapted from the project's <code>samples/Contracts</code>. <code>| (# &gt;= 0)</code> is a refinement acting as a precondition, with <code>#</code> standing for the parameter's value; <code>=&gt;</code> is a postcondition; the bare <code>!</code> is an empty effect row, meaning pure. A violated refinement throws <code>ArgumentOutOfRangeException</code> naming the parameter in the emitted C#.</p>
 </div>
 
 ## Distinctive moves.
@@ -86,7 +86,7 @@ That trade marks Calor's place in the verification camp. The original OPAL notat
 
 ## Maturity.
 
-A working compiler distributed as a .NET global tool (`dotnet tool install -g calor`) and an MSBuild SDK, with releases on NuGet from early 2026 through v0.30.0 on 21 November 2026. The compiler, runtime, language server and SDK are written in C#. The v0.30.0 release notes open with a "release health" section, and the benchmarking pages are explicit about their limits: the README states that the static benchmark runs no agent and establishes no productivity, correctness or safety advantage, that the July 2026 seeded-defect result (9 of 9 against 4 of 9) compared Calor against C# fixtures without executable specifications, and that writing new Calor took more agent iterations than C# when last measured. As of 30 November 2026 the project reports no agent measurement of the 0.30 syntax. The 0.30 break means 0.29 source does not compile and must be rewritten by hand or regenerated from C#. A VS Code extension was withdrawn after v0.13.1; the language server remains supported.
+A working compiler distributed as a .NET global tool (`dotnet tool install -g calor`) and an MSBuild SDK, with releases on NuGet from early 2026 through v0.30.0 on 21 November 2026. The compiler, runtime, language server and SDK are written in C#. The v0.30.0 release notes open with a "release health" section, and the benchmarking pages are explicit about their limits: the README states that the static benchmark runs no agent and establishes no productivity, correctness or safety advantage, that the July 2026 seeded-defect result (9 of 9 against 4 of 9) compared Calor against C# fixtures without executable specifications, and that writing new Calor took more agent iterations than C# when last measured. On 7 December 2026 the project published its first agent evaluation of the 0.30 syntax. All 200 runs passed their hidden tests, and the project reads 14 of 42 before-and-after comparisons with v0.29 as regressions. The 0.30 break means 0.29 source does not compile and must be rewritten by hand or regenerated from C#. A VS Code extension was withdrawn after v0.13.1; the language server remains supported.
 
 ## Agent tooling.
 
