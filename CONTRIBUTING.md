@@ -64,7 +64,7 @@ benchmark:
 
 `adjacent` and `unclassified` are narrow categories, not a way to say "none of these fit":
 
-- **`adjacent`** is for projects that support the field without being a language an agent authors — tooling, runtimes, protocols. Plumbing is the catalogue's example.
+- **`adjacent`** is for projects that support the field without being a language an agent authors — tooling, runtimes, protocols, or a language a person writes and a model compiles. Plumbing and Marsha are the catalogue's examples.
 - **`unclassified`** is for projects whose public evidence is too thin to place at all. A project documented well enough to write an entry about is almost always placeable.
 
 A language with substantial public documentation belongs in one of the three camps even when its distinctive move sits awkwardly across them. That awkwardness is what `spans_camps:` and the `crossrefs` prose exist to carry.
@@ -72,7 +72,7 @@ A language with substantial public documentation belongs in one of the three cam
 **Optional fields.**
 
 - **`crossrefs`** is the one to bother with. Nearly every entry carries it, and it is the catalogue's main editorial device: two to four comparisons that say what this language shares with a neighbour and where the two part company. They render as the "design DNA" block on the detail page. Write them contrastively (`"Same diagnosis, different lever. X does A; this does B."`) rather than as a list of related projects, and check the `slug` against the filenames in `src/content/languages/`.
-- **`history`** is a dated timeline. Include it if you can source the dates; a minority of entries do.
+- **`history`** is a dated timeline. Include it if you can source the dates; about half the entries do.
 - **`benchmark`** is a single label and URL for a companion benchmark suite. Only include it if the project publishes numbers.
 
 **What we never ask for.** Star counts, fork counts, commit counts — these are fetched weekly by a scheduled action and committed to `src/data/stars.json`. Do not hardcode them in the language entry.
@@ -98,7 +98,7 @@ A non-empty body renders a detail page at `/languages/<slug>/`. Every entry in t
 
 Token classes are `kw` (keyword), `ty` (type), `ct` (contract or attribute), `str` (string), `num` (number), `op` (operator), `sl` (slot or interpolation), `cm` (comment). Escape `<`, `>` and `&` as `&lt;`, `&gt;` and `&amp;` inside the `<pre>`.
 
-One parser quirk to avoid: **do not leave a blank line inside the `<pre>`** if the following line is indented four or more spaces. A blank line closes the surrounding HTML block, and Markdown then treats the indented remainder as a code block and escapes your `<span>` tags, so half the sample renders as visible tag text. Use a comment line in the language's own syntax for visual grouping instead.
+One parser quirk to avoid: **do not leave a blank line inside the `<pre>`**. A blank line closes the surrounding HTML block, and Markdown re-parses the rest of the sample. If the next line is indented four or more spaces, it becomes a code block and your `<span>` tags render as visible text. If it starts at column 0, it becomes a paragraph and the sample loses its line breaks and indentation. For a visual gap, put `<!-- -->` on the line instead; an HTML comment keeps the block open and renders as nothing.
 
 ## Tone
 

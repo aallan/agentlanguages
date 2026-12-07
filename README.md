@@ -10,7 +10,7 @@ The site catalogues an emerging field of language design that treats LLMs and au
 - **Verification** — Make contracts mechanically checkable. The model doesn't need to be right; it needs to be checkable.
 - **Orchestration** — Reframe the problem as agent coordination, not language design. Constrain how agents are composed rather than the code they produce.
 
-Plus an *Adjacent* category for infrastructure that supports the field but isn't itself a language agents write (currently: Plumbing), and *Unclassified* for projects with insufficient public information to place.
+Plus an *Adjacent* category for infrastructure that supports the field but isn't itself a language agents write (currently: Plumbing and Marsha), and *Unclassified* for projects with insufficient public information to place.
 
 The taxonomy originates in ["Three camps alike in dignity"](https://negroniventurestudios.com/2026/05/20/three-camps-alike-in-dignity/) (Negroni Venture Studios, May 2026). This site is a community resource for tracking the field as it evolves — not a Negroni product.
 
@@ -26,7 +26,7 @@ PRs are reviewed editorially by the maintainer. Not every submission is merged, 
 
 ### Site (Astro)
 
-Requirements: Node ≥ 22.12 and npm.
+Requirements: Node ≥ 22.23.4 and npm.
 
 ```sh
 npm install
@@ -39,7 +39,13 @@ npm run preview  # preview the production build locally
 
 A GitHub Action runs weekly (Monday 06:00 UTC) and refreshes `src/data/stars.json` from the GitHub API. The site does not make live API calls — stars are baked in at build time, and the footer surfaces the most recent refresh date. If the refresh fails for a given repo, the previous value is kept.
 
-To refresh manually (e.g. after adding a new language entry and not wanting to wait until Monday):
+To refresh after adding a language entry without waiting until Monday, run the workflow. It commits `src/data/stars.json` and the deploy follows.
+
+```sh
+gh workflow run "Refresh star counts"
+```
+
+To run the script locally instead:
 
 ```sh
 ./scripts/setup.sh                                                       # creates .venv/, installs scripts/requirements.txt
@@ -48,7 +54,7 @@ GITHUB_TOKEN=$(gh auth token) .venv/bin/python scripts/refresh_stars.py  # write
 
 Then commit `src/data/stars.json`. Homebrew Python on macOS refuses system-level pip installs (PEP 668), so the script's `pyyaml` dependency lives in a project-local `.venv/` that `scripts/setup.sh` creates (and `.gitignore` ignores). The setup script is idempotent — safe to re-run.
 
-`GITHUB_TOKEN` is optional; without it the script falls back to unauthenticated requests with a 60/hour rate limit, fine for the catalogue's size but easy to exhaust on repeated runs.
+Set `GITHUB_TOKEN`. Without it the script falls back to unauthenticated requests, which GitHub limits to 60 an hour, and the catalogue now has more repositories than that.
 
 ## Credits and licence
 
