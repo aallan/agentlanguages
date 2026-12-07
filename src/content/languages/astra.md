@@ -50,6 +50,8 @@ history:
     what: "CHANGELOG records v1.0.0 (5 March) as the first stable release, with a published stability guarantee covering syntax, error codes, effect names and the JSON output schema."
   - when: "June 2026"
     what: "ADR-008 gives effect namespaces their own runtime value variant after method calls on strings beginning with an effect name were misrouted to that effect."
+  - when: "December 2026"
+    what: "ADR-009 makes type checking sound: `astra run` now refuses programs that fail `astra check`, and every built-in has a real signature. The change is on `main` and not yet in a release."
 ---
 
 ## The thesis.
@@ -91,11 +93,11 @@ The verification-camp placement rests on that first principle, which the README 
 - **Tests cannot reach the outside world.** The test runner builds each test's capabilities from its `using` clause: Console is always a mock, `Clock.fixed(n)` and `Rand.seeded(n)` substitute deterministic sources, and binding `Fs` or `Net` installs mocks that return fixed strings. A capability that is not bound is not provided. Property tests run on seeded randomness with an overridable `--seed`.
 - **Diagnostics carry edits.** The project's JSON example shows a `suggestions` array with titled edits at line and column positions; `astra fix` applies them and the LSP surfaces them as quick-fix code actions. The README states every error is designed to include a suggestion; the diagnostic structure itself treats suggestions as optional fields, so coverage is a design goal the project reports rather than a property of the schema.
 - **Stability as an agent contract.** `docs/stability.md` promises that error codes, effect names and the `--json` schema will not change in breaking ways across v1.x, which matters to an agent that matches on codes rather than prose.
-- **Candid comparison.** `docs/why-astra.md` measures Astra against Python, TypeScript, Go and Rust feature by feature, and concedes that Rust's JSON diagnostics are "mature and battle-tested" where Astra's are new.
+- **Comparison with other languages.** `docs/why-astra.md` measures Astra against Python, TypeScript, Go and Rust feature by feature, and concedes that Rust's JSON diagnostics are "mature and battle-tested" where Astra's are new.
 
 ## Maturity.
 
-A working toolchain written in Rust, run as a tree-walking interpreter; there is no compiled output, and the README lists that as a known limitation for compute-heavy work. The CHANGELOG records a v1.0.0 release on 5 March 2026 with fifteen standard-library modules, a formatter, REPL, doc generator and LSP; no GitHub release or tag accompanies it. Async/await syntax is reserved and the `astra pkg` package manager does not yet resolve dependencies; both are deferred to v1.1 in ADR-007. Trait method calls are dispatched at runtime. Development continued into June 2026 on `main`. Commit trailers credit Claude as co-author on recent work, and the repository carries its own `.claude/` agent guide.
+A working toolchain written in Rust, run as a tree-walking interpreter; there is no compiled output, and the README lists that as a known limitation for compute-heavy work. The CHANGELOG records a v1.0.0 release on 5 March 2026 with fifteen standard-library modules, a formatter, REPL, doc generator and LSP; no GitHub release or tag accompanies it. Async/await syntax is reserved and the `astra pkg` package manager does not yet resolve dependencies; both are deferred to v1.1 in ADR-007. Trait method calls are dispatched at runtime. Development continues on `main`. Since 4 December `astra run` refuses programs that fail type checking, which can reject programs v1.0.0 accepted (ADR-009). Commit trailers credit Claude as co-author on recent work, and the repository carries its own `.claude/` agent guide.
 
 ## Agent tooling.
 
