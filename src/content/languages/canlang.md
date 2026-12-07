@@ -35,7 +35,7 @@ crossrefs:
     relation: "Both seek to reduce the cost of agent-authored code. ilo works on compact general-purpose notation, feedback and retries; Canlang removes repeated business-application structure through canonical operations, shared defaults and interfaces derived from declarations."
   - slug: marsha
     name: Marsha
-    camp: orchestration
+    camp: adjacent
     relation: "Both use natural-language intent in code generation. Marsha compiles function descriptions and examples into tested Python through an LLM; Canlang uses explicit prompts for checked language extensions and custom presentation, saving their implementation while ordinary scenarios retain authored guards and bodies."
 history:
   - when: "Oct 2026"

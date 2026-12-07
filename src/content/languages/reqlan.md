@@ -43,7 +43,7 @@ crossrefs:
     relation: "Near-neighbours on the word spec, different artefacts. Spec is a draft multi-agent IR with a browser POC and specialist roles. reqlan is a working .rq language checked into the application repo, with no specialist-agent pipeline."
   - slug: marsha
     name: Marsha
-    camp: orchestration
+    camp: adjacent
     relation: "Marsha treats English plus examples as a source the LLM compiles away into Python. reqlan is not compiled away: the .rq graph remains the artefact agents read, and the checker enforces it."
 history:
   - when: "June 2026"

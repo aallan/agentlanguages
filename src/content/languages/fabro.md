@@ -42,8 +42,8 @@ crossrefs:
     relation: "Both treat the workflow file as the unit of authorship. Lumen ships markdown-native <code>.lm.md</code> with algebraic effects, grants, and a compile-time <code>@deterministic</code> annotation; Fabro ships <code>.fabro</code> as a Graphviz DOT subset with a CSS-like stylesheet routing nodes to models. Different surface format, same diagnosis."
   - slug: marsha
     name: Marsha
-    camp: orchestration
-    relation: "Two-generation contrast on harness construction. Marsha (2023) puts the LLM at the back of a Python compiler driven by an English-and-examples <code>.mrsh</code> file; Fabro (2026) puts the LLM at individual graph nodes constrained by surrounding verification stages and human gates. Marsha is alpha and dormant; Fabro is actively developed under a company copyright."
+    camp: adjacent
+    relation: "Two-generation contrast on harness construction. Marsha (2023) puts the LLM at the back of a Python compiler driven by an English-and-examples <code>.mrsh</code> file; Fabro (2026) puts the LLM at individual graph nodes constrained by surrounding verification stages and human gates. Marsha is pre-alpha; Fabro ships under a company copyright."
   - slug: plasm
     name: Plasm
     camp: orchestration
