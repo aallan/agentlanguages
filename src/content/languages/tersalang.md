@@ -43,9 +43,9 @@ crossrefs:
     camp: syntactic
     relation: "Both favour English keywords on the theory that tokenisers handle words better than symbol runs. NERD replaces operators wholesale; Tersalang keeps arithmetic and comparison symbols, uses words for blocks, boolean logic and mutation, and labels the tokenisation claim a hypothesis still to be measured."
 history:
-  - when: "October 2026"
-    what: "Design doc records work starting on 17 October; the initial public release (0.1.0) lands on GitHub on 20 October and on PyPI on 24 October."
-  - when: "October 2026"
+  - when: "Oct 2026"
+    what: "Design doc records work starting on 17 October; the first commit lands on GitHub on 20 October, and the 0.1.0 release follows on GitHub and PyPI on 24 October."
+  - when: "Oct 2026"
     what: "Author announces Tersalang 0.1.0 on DEV Community; the README notes the language was first called AIOWL."
 ---
 
@@ -105,4 +105,4 @@ The project describes itself as an early draft. The language version is 0.1-draf
 
 ## Agent tooling.
 
-The agent-facing surface consists of the toolchain's machine outputs rather than instruction files: there is no AGENTS.md, CLAUDE.md, skill file or MCP server in the repository. Every diagnostic carries a stable code and a `tersa.diagnostic/0.1` JSON form with span, blame and an optional fix, and `docs/diagnostics.md` gives a wrong and a fixed example for each of the 128 codes the changelog lists. `tersa harness` emits `tersa.result/0.9` episodes and an `--agent-view` copy that hides hidden-test detail. `tersa grammar --format gbnf --profile decoding` emits a grammar matched to the formatter's whitespace for generation, and `tersa fmt` enforces a single layout with no configuration. The design doc plans a compact LLM-facing reference and an `llms.txt`; neither appears in the repository yet.
+The agent-facing surface consists of the toolchain's machine outputs rather than instruction files: there is no AGENTS.md, CLAUDE.md, skill file or MCP server in the repository. Every diagnostic carries a stable code and a `tersa.diagnostic/0.1` JSON form with span, blame and an optional fix, and `docs/diagnostics.md` covers the 128 codes the changelog lists, with a wrong example for 106 of them and a fixed example for 94. `tersa harness` emits `tersa.result/0.9` episodes and an `--agent-view` copy that hides hidden-test detail. `tersa grammar --format gbnf --profile decoding` emits a grammar matched to the formatter's whitespace for generation, and `tersa fmt` enforces a single layout with no configuration. The design doc plans a compact LLM-facing reference and an `llms.txt`; neither appears in the repository yet.
