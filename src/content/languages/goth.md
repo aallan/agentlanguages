@@ -46,7 +46,7 @@ history:
   - when: "Jan 2026"
     what: "The changelog records the first public release and a type-checker and safety release, both dated 31 Jan, adding uncertainty propagation and a module system with a standard library."
   - when: "Feb 2026"
-    what: "Complex numbers, quaternions, linear algebra and a JSON module joined the standard library; the last commit to date is 2 Feb."
+    what: "Complex numbers, quaternions, linear algebra and a JSON module joined the standard library; the last code change was on 2 Feb."
 benchmark:
   label: Goth LLM benchmark
   url: https://github.com/sigilante/goth/tree/master/benchmark
@@ -83,7 +83,7 @@ Other constructs are equally short. `Σ [1, 2, 3]` sums a vector, `xs ↦ λ→ 
 
 ## Maturity.
 
-Goth is a small experiment, written mostly in the second half of January 2026, with the last commit on 2 February. The changelog's two releases are both dated 31 January. February added complex numbers, quaternions, linear algebra and a JSON module to the standard library.
+Goth is a small experiment, written mostly in the second half of January 2026, with the last code change on 2 February. A documentation fix followed on 2 December 2026. The changelog's two releases are both dated 31 January. February added complex numbers, quaternions, linear algebra and a JSON module to the standard library.
 
 The canonical implementation is a tree-walking interpreter. A type checker exists but runs only when asked (`goth -c`). Refinement predicates are parsed and only partly checked, and effect annotations (`◇io`, `◇rand`) are parsed and stored but not enforced; the effect-system roadmap calls enforcement aspirational. Contracts are checked at run time, and static proof through Z3 is planned but not started. The design notes describe a statically typed language whose contracts generate tests automatically; the implementation does not yet do either. The LLVM and MLIR compiler crates remain in the tree, but the CLI's `Cargo.toml` comments them out, with the `gothic` compiler binary, as shelved.
 
