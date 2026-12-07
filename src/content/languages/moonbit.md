@@ -47,7 +47,7 @@ history:
 
 ## The thesis.
 
-MoonBit is the catalogue's exception that proves the rule. Most entries are recent (Jan–May 2026); MoonBit has been shipping since 2023. Most are single-author or small-team experiments; MoonBit is backed by the International Digital Economy Academy in Shenzhen and led by Hongbo Zhang, who created ReScript and contributed to OCaml. Most ship a thought experiment or an early implementation; MoonBit ships four backends, a package registry, a cloud IDE, and two IDE plug-ins.
+MoonBit is the catalogue's exception that proves the rule. Most entries appeared in 2026; MoonBit has been shipping since 2023. Most are single-author or small-team experiments; MoonBit is backed by the International Digital Economy Academy in Shenzhen and led by Hongbo Zhang, who created ReScript and contributed to OCaml. MoonBit ships four backends, a package registry, a cloud IDE, and two IDE plug-ins.
 
 <p class="pullquote">The model doesn't need to be retrained. The sampler needs to know the type system.</p>
 
@@ -57,13 +57,13 @@ The distinctive technical move is in how the model interacts with the compiler. 
 
 - **Real-time semantics-aware sampling.** The compiler participates in token generation, not just post-hoc checking.
 - **`declare` keyword.** A first-class form for AI-native specification of intent and constraints, distinct from regular function signatures.
-- **Four backends.** WASM GC, JavaScript, native (via C codegen), and LLVM. No other entry in the catalogue targets this breadth.
+- **Four backends.** WASM GC, JavaScript, native (via C codegen), and LLVM.
 - **mooncakes.io.** A first-party package registry. Most catalogued languages don't have one because there's no ecosystem yet; MoonBit has the ecosystem.
-- **Three years of training data.** The unmatched advantage. Every other entry is racing to generate examples; MoonBit has them.
+- **Three years of training data.** Most catalogued languages appeared in 2026 and have little public code for models to learn from; MoonBit has three years of it.
 
 ## Maturity.
 
-The most mature project in the catalogue by a clear margin. 2,115+ stars (the second-highest after Zero). Full toolchain, multiple backends in active production use, IDE integrations across both major desktop IDEs, working debugger. Documentation depth and developer experience are at a level no other entry approaches.
+Full toolchain, multiple backends in active production use, IDE integrations across both major desktop IDEs, working debugger.
 
 The pragmatic question is whether MoonBit's general-purpose framing remains compelling against narrower agent-native languages as the field matures. MoonBit's bet is that general-purpose plus AI-aware tooling beats agent-native plus narrow ecosystem. The next two years will test it.
 
