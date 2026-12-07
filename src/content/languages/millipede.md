@@ -15,7 +15,7 @@ date_appeared: 2026-11
 agent_tooling:
   - CLAUDE.md (working rules for agents developing the compiler and proofs)
   - ".mcp.json configuring the third-party lean-lsp-mcp server"
-  - "scripts/leanq: Lean language-server queries (goal, try, diag, hover) from the shell"
+  - "scripts/agent/leanq: Lean language-server queries (goal, try, diag, hover) from the shell"
   - "assumption ledger written next to each compiled image"
 key_idea: |
   Each `mp def` is elaborated into both a Core term and an ordinary Lean
@@ -50,11 +50,13 @@ history:
     what: "Repository created (16 Nov). NEWS.md's first-week summary (21 Nov) lists the embedding, linearity, cost models, information flow control, x64 and arm64 instruction selection, and a first whole-program compiler soundness theorem."
   - when: "Nov 2026"
     what: "NEWS.md's second-week summary (29 Nov): modules with a soundness theorem preserved across the split, an optimiser, an RV64 backend, Windows and macOS object formats, and a stdio HTTP server example."
+  - when: "Dec 2026"
+    what: "NEWS.md's third-week entry (5 Dec) reports an \"LLM stagnation loop\" and a loss of coherence, and terminates the development line. The README says development is restarting."
 ---
 
 ## The thesis.
 
-Millipede starts from a question its author, Graydon Hoare, states as one he keeps being asked: what should programming languages look like when LLMs are "the target program-writing audience, and also the threat model, and also the language implementers"? The design document turns that into three hypotheses. A heavily restricted language can rule out classes of bugs statically and still express useful programs; a verified compiler can guarantee that a program compiles as written, down to the bytes; and embedding the language in a proof assistant makes functional-correctness proofs practical. A fourth question runs underneath: how much of this an LLM implementer can build. The README states that most of the repository, including the theorems and proofs, was written by LLM agents, and the README itself by a human.
+Millipede starts from a question its author, Graydon Hoare, states as one he keeps being asked: what should programming languages look like when LLMs are "the target program-writing audience, and also the threat model, and also the language implementers"? The design document turns that into three hypotheses. A heavily restricted language can rule out classes of bugs statically and still express useful programs; a verified compiler can guarantee that a program compiles as written, down to the bytes; and embedding the language in a proof assistant makes functional-correctness proofs practical. A second question runs through all three: how much of the work an LLM implementer can do. The README states that most of the repository, including the theorems and proofs, was written by LLM agents, and the README itself by a human.
 
 <p class="pullquote">Humans aren't the target audience for writing Millipede programs anyways.</p>
 
@@ -88,7 +90,7 @@ The restrictions carry the design. A Millipede program has no heap, no recursion
   mp_auto invariants
   · <span class="kw">fun</span> done _ (c, _, _) =&gt; c ≤ done.length</pre>
   </div>
-  <p class="caption">From the project's library (<code>Millipede/Lib/ByteBuf.lean</code>) and HTTP server example (<code>Examples/Httpd/Decimal.lean</code>). A mutable borrow of a slice of a fixed-capacity buffer, an invariant preserved across the call (<code>b'</code> names the buffer afterwards), a loop with a literal bound, wrapping addition (<code>+%</code>), and a postcondition proved in Lean with the project's tactic.</p>
+  <p class="caption">From the project's library (<code>Examples/Lib/ByteBuf.lean</code>) and HTTP server example (<code>Examples/Httpd/Decimal.lean</code>). A mutable borrow of a slice of a fixed-capacity buffer, an invariant preserved across the call (<code>b'</code> names the buffer afterwards), a loop with a literal bound, wrapping addition (<code>+%</code>), and a postcondition proved in Lean with the project's tactic.</p>
 </div>
 
 The README describes the surface as reading "mostly like Lean do-notation with some Rust-isms thrown in", and says the language matters for its restrictions rather than its expressivity.
@@ -103,8 +105,8 @@ The README describes the surface as reading "mostly like Lean do-notation with s
 
 ## Maturity.
 
-The repository was created in November 2026 and development is ongoing, with human-written weekly summaries in `NEWS.md`. The driver compiles for five platform targets, the examples include a stdio HTTP server with proved per-step cost bounds, and the project reports the generated code as 2 to 13 times larger than `gcc -O1`. The README sets its own limits plainly: the author "cannot say with high confidence how close to reality any of the above characteristics are", describes it as "slow" and says it "generates bad code", and offers it as "a sketch, perhaps a provocation" rather than something to adopt. QA so far, per the README, consists of differential testing, mutation testing at each lowering stage, adversarial self-review by the agents, and the author's own reading. The code is MIT-licensed.
+The repository was created in November 2026, with human-written weekly summaries in `NEWS.md`. The third summary (5 December) ends that development line, and the README says development is restarting. The driver compiles for five platform targets, the examples include a stdio HTTP server with proved per-step cost bounds, and the project reports the generated code as 2 to 13 times larger than `gcc -O1`. The README sets its own limits plainly: the author "cannot say with high confidence how close to reality any of the above characteristics are", describes it as "slow" and says it "generates bad code", and offers it as "a sketch, perhaps a provocation" rather than something to adopt. QA so far, per the README, consists of differential testing, mutation testing at each lowering stage, adversarial self-review by the agents, and the author's own reading. The code is MIT-licensed.
 
 ## Agent tooling.
 
-The agent-facing material in the repository serves the agents *building* Millipede rather than agents writing Millipede programs. A `CLAUDE.md` sets working rules (no `sorry`, no new axioms, never weaken a theorem to get it through), a `.mcp.json` wires in the third-party `lean-lsp-mcp` server, and `scripts/leanq` exposes Lean's language server from the shell for inspecting goals and trying tactics. Because programs are Lean code, the same proof-state tooling applies to anyone, or any model, writing `mp def`s and their proofs.
+The agent-facing material in the repository serves the agents *building* Millipede rather than agents writing Millipede programs. A `CLAUDE.md` sets working rules (no `sorry`, no new axioms, never weaken a theorem to get it through), a `.mcp.json` wires in the third-party `lean-lsp-mcp` server, and `scripts/agent/leanq` exposes Lean's language server from the shell for inspecting goals and trying tactics. Because programs are Lean code, the same proof-state tooling applies to anyone, or any model, writing `mp def`s and their proofs.
