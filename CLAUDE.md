@@ -12,7 +12,7 @@ this document useful as a map of how things fit together.
 A community-edited catalogue of programming languages designed for AI agents
 to *author* code. It is **not** a Vera marketing site (`veralang.dev`) or a
 Negroni Venture Studios product. It is a neutral directory that catalogues
-Vera alongside three dozen other languages with the same metadata format, organised
+Vera alongside dozens of other languages with the same metadata format, organised
 around three philosophical camps (Syntactic, Verification, Orchestration)
 plus Adjacent and Unclassified.
 
@@ -72,7 +72,7 @@ origin. The pattern is modelled on
 - **`/robots.txt`** — All agents welcome. Points at `/sitemap.xml`.
 - **`/llms.txt`** — Short index following the llmstxt.org spec. Grouped by
   camp; each entry has its one-liner and a link to its `.md` companion.
-- **`/llms-full.txt`** — Every entry concatenated into one file (~150 KB).
+- **`/llms-full.txt`** — Every entry concatenated into one file (around 600 KB as of December 2026).
   An agent that wants the entire catalogue can fetch it in one round-trip
   rather than once per entry.
 - **`/index.md`** — Markdown companion to the homepage (Three Camps
@@ -324,14 +324,17 @@ and the fingerprints do not distinguish them. To tell which, look at the
 entry's source:
 
 - Source has `class="code-sample"` and a blank line inside the `<pre>` —
-  the parser break described above. Fix with `<!-- -->`. Tracked in issue #40.
+  the parser break described above. Fix with `<!-- -->`. Issue #40 fixed
+  every existing case.
 - Source has a markdown fence (```` ```tacit ````, ```` ```text ````) and no
   `class="code-sample"` — never converted to the hand-tuned pattern, so Shiki
-  handles it and there are no hand-tuned colours. Tracked in issue #5.
+  handles it and there are no hand-tuned colours. Issue #5 converted every
+  existing case.
 
 Both routes leave Shiki's fingerprints in the output, so a hit on the sweep
 is not by itself evidence of the blank-line bug. Check the source before
-concluding which one you have.
+concluding which one you have. Both issues are closed and the sweep came
+back empty in December 2026, so a hit now comes from a new or edited entry.
 
 ---
 
@@ -390,15 +393,24 @@ npm run preview  # serves the built site
 A live list is at `/llms.txt`, and `languages.length` is the only count
 worth quoting. Do not restate a total here; it goes stale within days.
 
-The shape as of August 2026, for orientation rather than as a fact to
-cite: Verification and Syntactic are close to each other and much larger
-than the rest, Orchestration is roughly half their size but the most
-internally varied, Unclassified holds a handful of entries with limited
-public evidence, and Adjacent has just Plumbing. Verification carries the
-most mature implementations. NERD, Vera and Boruna anchor the syntactic,
+The shape as of December 2026, for orientation rather than as a fact to
+cite: Verification is the largest camp, Syntactic is about two-thirds its
+size, and Orchestration is much smaller than either but the most internally
+varied. Unclassified holds a handful of entries with limited public
+evidence, and Adjacent has just Plumbing. Verification has the most working
+compilers; the one production-ready entry, Hot, is in Orchestration. Secondary
+camps are common: more than half the syntactic entries list verification in
+`spans_camps`. NERD, Vera and Boruna anchor the syntactic,
 verification and orchestration camps on the homepage. The anchors are set by
 the `findById` calls in `src/pages/index.astro`, which is the place to check
 rather than this sentence.
+
+The homepage camp prose in `src/data/homepage-copy.ts` makes claims about
+this shape: which camp has the most working compilers, which overlaps the
+others, and which entries stand out. New entries can make those claims false
+without touching the file, so re-read it against the distribution when the
+catalogue grows. Entry bodies make the same kind of claim ("no other entry",
+"the most mature project in the catalogue") and go stale the same way.
 
 To get the current distribution rather than trusting this paragraph:
 
