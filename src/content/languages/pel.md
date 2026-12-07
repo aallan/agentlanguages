@@ -32,8 +32,8 @@ crossrefs:
     relation: "The other 2025 academic orchestration paper. Quasar transpiles a Python subset and instruments it with conformal prediction and approval gates; Pel replaces the surface language entirely and constrains generation against its grammar."
   - slug: marsha
     name: Marsha
-    camp: orchestration
-    relation: "Two-year-earlier predecessor on the same axis. Marsha treats the LLM as a compiler back-end producing Python; Pel treats the LLM as a code emitter constrained by a grammar designed for it."
+    camp: adjacent
+    relation: "Two-year-earlier predecessor on the same axis, now listed as adjacent. Marsha treats the LLM as a compiler back-end producing Python; Pel treats the LLM as a code emitter constrained by a grammar designed for it."
 ---
 
 ## The thesis.

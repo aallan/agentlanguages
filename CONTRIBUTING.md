@@ -64,7 +64,7 @@ benchmark:
 
 `adjacent` and `unclassified` are narrow categories, not a way to say "none of these fit":
 
-- **`adjacent`** is for projects that support the field without being a language an agent authors — tooling, runtimes, protocols. Plumbing is the catalogue's example.
+- **`adjacent`** is for projects that support the field without being a language an agent authors — tooling, runtimes, protocols, or a language a person writes and a model compiles. Plumbing and Marsha are the catalogue's examples.
 - **`unclassified`** is for projects whose public evidence is too thin to place at all. A project documented well enough to write an entry about is almost always placeable.
 
 A language with substantial public documentation belongs in one of the three camps even when its distinctive move sits awkwardly across them. That awkwardness is what `spans_camps:` and the `crossrefs` prose exist to carry.

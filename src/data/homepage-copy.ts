@@ -48,7 +48,7 @@ export const camps = {
     thesis: "It isn't a language problem. It's an agent-coordination problem.",
     paragraphs: [
       "The orchestration camp re-frames the question. The trouble with LLM-authored code, they argue, isn't any specific defect in the code — it's that agents need to be sequenced, sandboxed, audited, and approved by humans at the right points. The language is just the substrate; the runtime is where the action is.",
-      "Some entries here are academic (Pel from CMU, Quasar from Penn); some are infrastructure (Marsha treats the LLM as the compiler itself); others are engineering efforts, from Boruna's hash-chained evidence bundles and deterministic replay for regulated industries to Hot, which reports production use.",
+      "Some entries here are academic (Pel from CMU, Quasar from Penn); others are engineering efforts, from Boruna's hash-chained evidence bundles and deterministic replay for regulated industries to Hot, which reports production use.",
       'This camp overlaps with the others — Boruna includes a type checker and capability system; Quasar adds conformal prediction. The line between “language for agents” and “framework for agents” is genuinely blurry here, which is itself informative.',
     ],
   },

@@ -10,7 +10,7 @@ The site catalogues an emerging field of language design that treats LLMs and au
 - **Verification** — Make contracts mechanically checkable. The model doesn't need to be right; it needs to be checkable.
 - **Orchestration** — Reframe the problem as agent coordination, not language design. Constrain how agents are composed rather than the code they produce.
 
-Plus an *Adjacent* category for infrastructure that supports the field but isn't itself a language agents write (currently: Plumbing), and *Unclassified* for projects with insufficient public information to place.
+Plus an *Adjacent* category for infrastructure that supports the field but isn't itself a language agents write (currently: Plumbing and Marsha), and *Unclassified* for projects with insufficient public information to place.
 
 The taxonomy originates in ["Three camps alike in dignity"](https://negroniventurestudios.com/2026/05/20/three-camps-alike-in-dignity/) (Negroni Venture Studios, May 2026). This site is a community resource for tracking the field as it evolves — not a Negroni product.
 

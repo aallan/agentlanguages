@@ -397,7 +397,7 @@ The shape as of December 2026, for orientation rather than as a fact to
 cite: Verification is the largest camp, Syntactic is about two-thirds its
 size, and Orchestration is much smaller than either but the most internally
 varied. Unclassified holds a handful of entries with limited public
-evidence, and Adjacent has just Plumbing. Verification has the most working
+evidence, and Adjacent holds Plumbing and Marsha. Verification has the most working
 compilers; the one production-ready entry, Hot, is in Orchestration. Secondary
 camps are common: more than half the syntactic entries list verification in
 `spans_camps`. NERD, Vera and Boruna anchor the syntactic,
