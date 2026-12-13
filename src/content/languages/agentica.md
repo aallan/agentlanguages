@@ -2,11 +2,11 @@
 name: Agentica
 camp: syntactic
 spans_camps: [orchestration]
-one_liner: "Statically typed language with Ruby-shaped syntax and one way to write each thing. Diagnostics carry stable stage-prefixed codes and spans, with JSON and compact agent output. Self-hosted front end; programs run on a C bytecode VM shipped as one binary."
+one_liner: "Statically typed language with Ruby's syntax, one accepted form for each operation, and diagnostics with stable codes for agents."
 url: https://www.agentica-lang.com
 repo: agentica-lang/agentica
 paper: null
-author: Agentica contributors
+author: Johanderson Mogollon
 implementation_language: C (VM) and Agentica (self-hosted front end)
 compilation_target: Bytecode for its own C VM (one binary carries the VM, the front end and std/)
 license: Apache-2.0
