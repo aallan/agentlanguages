@@ -7,47 +7,85 @@ url: https://quod-lang.github.io/quodlang/
 repo: quod-lang/quodlang
 paper: null
 author: Malek Aït Ouaret
-implementation_language: F# (and Quod, for its self-hosted compiler)
+implementation_language: Quod (self-hosted); the first compiler is in F#
 compilation_target: Python, C#, Rust
 license: Apache-2.0
 maturity: working_compiler
 date_appeared: 2026-10
-agent_tooling: [MCP server, llms.txt, an AGENTS.md section to copy, counterexamples as diagnostics]
+agent_tooling:
+  - MCP server (quod mcp)
+  - llms.txt
+  - AGENTS.md section to copy
+  - JSON diagnostics with counterexamples
 key_idea: |
   A proof is only as good as its contract, and an agent that writes both can satisfy a weak one.
-  Quod checks that each contract determines its function's result: if two different results satisfy
+  Quod checks that each contract determines its function's result. If two different results satisfy
   it for the same input, the compiler rejects it and shows both, unless the freedom is declared
-  with `loose`. Every contract is proved by Z3; a failed proof comes with a counterexample, found
-  by the solver or by running the function on small inputs.
+  with `loose`. Every contract is proved by Z3, and a failed proof comes with a counterexample.
 benchmark:
-  label: "VerifBench (Quod against Dafny, agent-written tasks)"
+  label: "VerifBench (the project's own: agents writing Python, Dafny and Quod)"
   url: https://github.com/quod-lang/quodlang/tree/main/bench
+crossrefs:
+  - slug: vera
+    name: Vera
+    camp: verification
+    relation: "Both require contracts and discharge them with Z3. Vera turns an obligation Z3 cannot decide into a runtime check; Quod rejects the program until the proof goes through, and also rejects a contract that leaves the result open."
+  - slug: aver
+    name: Aver
+    camp: verification
+    relation: "Both keep the proof beside the code an agent writes. Aver exports its verify blocks to Lean 4 and Dafny; Quod proves contracts inside its own compiler with Z3 and checks that each one determines its result."
+  - slug: muro
+    name: Muro
+    camp: verification
+    relation: "Opposite ends of the same camp. Muro has no solver, and the agent writes every proof term by hand. Quod leaves the proof to Z3 and asks the agent for contracts complete enough to pin down the result."
 history:
-  - when: "October 2026"
-    what: "First release: contracts proved by Z3, and the check that a contract determines its result."
-  - when: "December 2026"
-    what: "The compiler, rewritten in Quod, builds to Rust and runs in a browser playground with z3.wasm."
+  - when: "Nov 2026"
+    what: "Quod 0.1 (3 November) with Z3-proved contracts, the completeness check and a Python backend, and an MCP server from 0.1.1. A C# backend followed in 0.2, and capabilities from 0.6."
+  - when: "Dec 2026"
+    what: "Network capability (0.10), sealed contracts (0.12) and contract proposals (0.13). Quod 1.0 (6 December) has a compiler written in Quod and verified. 1.1 added a Rust backend, and 1.2 ships the self-hosted compiler as a native binary and runs it in a browser playground."
 ---
 
-Quod is a small imperative language with `requires` / `ensures` contracts, loop invariants and
-termination measures, all proved by Z3 at compile time. Its distinctive check is completeness: a
-contract must pin down the result. `ensures lo <= result <= hi` on a clamp is refused, with a
-witness (`x = 0, lo = 0, hi = 1, result_a = 1, result_b = 0`), until the contract says which result
-is meant.
+## The thesis.
 
-What the compiler gives an agent:
+Quod starts from what an agent finds cheap. Exhaustive contracts, loop invariants and declared effects cost a person time and cost an agent very little, so Quod requires them. Z3 proves every `requires` and `ensures` clause, loop invariant and termination measure at compile time. The compiler never calls a model.
 
-- an MCP server (`quod mcp`): check, build, run, and the language reference;
-- diagnostics that carry a concrete counterexample, or the two results a weak contract allows;
-- output to Python, C# and Rust; effects (console, files, network, clock, randomness) are
-  capabilities passed as values.
+The completeness check comes from the project's own benchmark. Asked to write verified Dafny, a smaller model wrote contracts that verified but said little. The README reports that five of eight constrained only a length, a format or a shape. One of those methods was wrong without the proof noticing. Quod refuses a contract that admits two different results for the same input.
 
-The compiler is also written in Quod: its 16 modules are proved and built to Python and Rust, and
-the Rust build runs in a browser together with z3.wasm, in the
-[playground](https://quod-lang.github.io/quodlang/playground/).
+<p class="pullquote">A contract that says too little does not compile.</p>
 
-Where it strains: the solver can refuse a correct program (nonlinear arithmetic, deep
-quantifiers), and then the agent has to restate the property or add an intermediate assertion;
-checking takes from seconds to a minute on a few hundred lines; the completeness check asks for
-contracts that say exactly what is computed, which is more work for functions whose freedom is
-real (they declare it with `loose`). The network capability is HTTP and text only.
+## What it looks like.
+
+<div class="code-sample">
+  <div class="code">
+<pre><span class="kw">fn</span> clamp(x: <span class="ty">int</span>, lo: <span class="ty">int</span>, hi: <span class="ty">int</span>) <span class="op">-&gt;</span> <span class="ty">int</span>
+  <span class="ct">requires</span> lo <span class="op">&lt;=</span> hi
+  <span class="ct">ensures</span> lo <span class="op">&lt;=</span> result <span class="op">&lt;=</span> hi
+{
+  <span class="kw">if</span> x <span class="op">&lt;</span> lo { lo } <span class="kw">else if</span> x <span class="op">&gt;</span> hi { hi } <span class="kw">else</span> { x }
+}
+<!-- -->
+<span class="cm">$ quod check clamp_weak.quod</span>
+<span class="cm">clamp_weak.quod(4,1): error: in clamp: the contract accepts two different results for the same input</span>
+<span class="cm">    witness: x = 0, lo = -1, hi = 0, result_a = 0, result_b = -1</span></pre>
+  </div>
+  <p class="caption">From the README. The body keeps its contract, but the contract allows two answers when <code>x</code> is already in range. The compiler rejects it and shows both. Adding <code>result == x</code> for that case fixes it.</p>
+</div>
+
+## Distinctive moves.
+
+- **A contract must determine its result.** If two different results satisfy a contract for the same input, the compiler rejects it and prints the witness. Real freedom, such as which index of a duplicate a search returns, is declared with `loose` and reported. `quod check` also reports the style of each contract and warns when one only restates the body.
+- **A person seals the contracts.** `quod seal` writes `contracts.lock` beside the program. From then on `check`, `build`, `run` and the MCP server refuse a program that breaks a seal. An agent can rewrite function bodies freely. A changed contract is a proposal that `quod check` proves refines the sealed one. A person accepts it with `quod seal --accept`.
+- **Effects are capabilities.** A function is pure unless it receives one: the console, files, the clock, random numbers or the network. Whoever runs the program chooses which hosts it may contact.
+- **The compiler is written in Quod.** The README puts it at about 27,000 lines in 21 modules. Every function in it has its contract proved. The `quod` in each release is that compiler, built to native code through its own Rust generator. The project checks by tests, not proof, that compilation preserves a program's meaning.
+
+## Maturity.
+
+Releases since 3 November 2026 for Windows x64, Linux x64 and macOS on Apple silicon, with Z3 bundled. The same proved functions compile to Python, C# (with an MSBuild package for .NET projects) and Rust. The [playground](https://quod-lang.github.io/quodlang/playground/) runs the compiler and Z3 in a browser as WebAssembly. The README says the project has one maintainer.
+
+The project's VerifBench runs are its own. On 72 held-out runs agents wrote sound contracts as often in Quod as in Dafny. The README says that measure does not yet separate the two.
+
+Where it strains: Z3 can refuse a correct program that uses nonlinear arithmetic or deep quantifiers. The agent then has to restate the property or add an intermediate assertion. Checking takes from seconds to a minute on a few hundred lines. There are no classes or inheritance, and none are planned.
+
+## Agent tooling.
+
+`quod mcp` serves the compiler to agents through four tools: `quod_check`, `quod_build`, `quod_run` and `quod_reference`. Each returns text for the agent and the same facts as JSON. The MCP documentation includes a section to copy into `AGENTS.md` or `CLAUDE.md`. The site publishes an `llms.txt`. Diagnostics carry the counterexample, or the two results a weak contract allows. The README reports that agents that had never seen Quod wrote verified programs of up to 300 lines from the language reference alone.
