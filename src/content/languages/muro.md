@@ -50,7 +50,7 @@ history:
   - when: "Nov 2026"
     what: "Zig and JavaScript backends; <code>leads_to</code> temporal formulas, choreographies, <code>may fail</code> crash-stop meetings and keyed families; pytest, Rust and C# test backends; Go backend."
   - when: "Dec 2026"
-    what: "Lean 4, Haskell and V backends and WGSL compute kernels; current release 0.27.21."
+    what: "Lean 4, Haskell and V backends and WGSL compute kernels."
 ---
 
 ## The thesis.
@@ -102,7 +102,7 @@ Muro (Spanish for *wall*) is an explicit affine dependent type theory implemente
 
 ## Maturity.
 
-First commit 18 September 2026; published on Hex by the murolang organisation, with a per-release changelog, at 0.27.21 on 11 December 2026. Besides the Hex package and Mix archive, releases ship a self-contained `muro` binary for macOS and Linux (x86_64 and aarch64) that carries its own Erlang runtime. Backends include Elixir, an OTP GenServer per session, Elixir state machines, C, Rust, Zig, Go, JavaScript (with TypeScript declarations), Haskell, V, Lean 4, Cortex-M0 assembly, WGSL compute kernels and `.mbi` images for the muro-beam virtual machine. Closed equations of a book become ExUnit, pytest, Rust or C# xUnit tests, and pytest also emits order tests for sessions, choreographies and keyed families. The Lean 4 output writes each closed evidence equation as a theorem that Lean's kernel rechecks with `rfl`, which the manual distinguishes from a proof that emission is correct. The language has fixed-width `U8`, `U32`, `U64` and `I64` residues, `Bytes` and `Slice`, uninterpreted `F32` scalars and Nx-backed tensors, and a standard library of nine `.muro` books imported as `std:`. Projects built with Muro include [muro-http](https://github.com/murolang/muro-http), an HTTP/1.1 and HTTP/2 core written in Muro and served from C, and [muro_plug](https://github.com/murolang/muro_plug), a Plug and Phoenix adapter whose checked step book decides HTTP/1.1 protocol facts. `muro_visor` is a read-only explorer for a checked book. The manual's Limits page lists what the checker refuses.
+First commit 18 September 2026; published on Hex by the murolang organisation, with a per-release changelog. Besides the Hex package and Mix archive, releases ship a self-contained `muro` binary for macOS and Linux (x86_64 and aarch64) that carries its own Erlang runtime. Backends include Elixir, an OTP GenServer per session, Elixir state machines, C, Rust, Zig, Go, JavaScript (with TypeScript declarations), Haskell, V, Lean 4, Cortex-M0 assembly, WGSL compute kernels and `.mbi` images for the muro-beam virtual machine. Closed equations of a book become ExUnit, pytest, Rust or C# xUnit tests, and pytest also emits order tests for sessions, choreographies and keyed families. The Lean 4 output writes each closed evidence equation as a theorem that Lean's kernel rechecks with `rfl`, which the manual distinguishes from a proof that emission is correct. The language has fixed-width `U8`, `U32`, `U64` and `I64` residues, `Bytes` and `Slice`, uninterpreted `F32` scalars and Nx-backed tensors, and a standard library of nine `.muro` books imported as `std:`. Projects built with Muro include [muro-http](https://github.com/murolang/muro-http), an HTTP/1.1 and HTTP/2 core written in Muro and served from C, and [muro_plug](https://github.com/murolang/muro_plug), a Plug and Phoenix adapter whose checked step book decides HTTP/1.1 protocol facts. `muro_visor` is a read-only explorer for a checked book. The manual's Limits page lists what the checker refuses.
 
 ## Agent tooling.
 
