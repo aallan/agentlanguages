@@ -1,73 +1,86 @@
 ---
 name: SPL
-camp: orchestration                 # syntactic | verification | orchestration — or adjacent | unclassified, see below
-spans_camps: [syntactic]                    # optional secondary camp(s)
-one_liner: "Transpiler of natural language to TypeScript and Python"
+camp: orchestration
+spans_camps: [syntactic]
+one_liner: "A model translates a natural-language workflow into SPL. The program then runs in a sandboxed runtime or transpiles to TypeScript and Python."
 url: https://www.spl-lang.io/
-repo: dgawlik/semantic-prompt-language                  # GitHub owner/name; null if not on GitHub
-paper: null                        # arXiv URL for paper-only entries
+repo: dgawlik/semantic-prompt-language
+paper: null
 author: Dominik Gawlik
 implementation_language: TypeScript
 compilation_target: Runtime, Python, TypeScript
-license: Apache 2.0
-maturity: early_implementation         # thought_experiment | research_paper | early_implementation | working_compiler | production_ready
-date_appeared: 2026-10             # YYYY-MM
-agent_tooling:
+license: Apache-2.0
+maturity: early_implementation
+date_appeared: "2026-10"
+agent_tooling: []
 key_idea: |
-  SPL uses token masking and typechecking to generate 100% syntactic and type correct code. SPL is intermediate human-readable functional language operating on JSON values mixing in builtin-s for LLM conversation, shell invocations, file r/w and MCP. All sideeffects are sandboxed and checked at compile and runtime.
+  SPL translates natural-language workflows into a human-readable functional
+  language operating on JSON values. It combines context-free grammar
+  generation with static type checking and pushes model calls, shell
+  invocations, file access, web access, and MCP calls into audited effect
+  operations. A TOML catalogue declares the capabilities permitted for each
+  run.
 ---
 
-## The Thesis
+## The thesis.
 
-SPL aims to bring more reproducibility into agentic workflows. By compiling natural language to intermediate general purpose code, once this is done whole flow is set in stone and repeatable. The only variability stems from agentic builtins that are pushed down to AST leafs and their JSON is validated.
+SPL aims to improve workflow reproducibility by compiling natural-language descriptions into explicit general-purpose code. It then separates deterministic computation from agentic builtins, whose inputs and outputs are represented as JSON values and checked through the language's type system.
 
-The orchestration classification comes from strict boundary between probablistic workflow generation and deterministic/replayable runs. Generation works by token 
-masking with custom grammar, typechecker checks each generation and repeats if errors are found. This give 100% syntactic and type correct workflow code.
+The orchestration classification comes from the boundary between probabilistic workflow generation and deterministic execution. SPL's documentation describes a bounded translation loop that uses Context-Free Grammar token masking and type checking, with translation repeated when the generated source does not compile. The project attributes guarantees for syntax and type correctness to this compile-repair process; execution still depends on the runtime behaviour of agentic builtins.
 
-## What it looks like 
+## What it looks like.
 
-The syntax is closest to TypeScript with small addition Rust (mutability checking).
+The repository includes the following prompt:
 
-```text 
-SPL aims to make agentic workflows reproducible by compiling natural language to LLM-friendly syntax.
+```text
+Answer what is the tenth fibonacci number.
+List primes from 2 to 100.
 ```
 
-Becomes
+SPL translates that prompt into a module containing explicit functions:
 
-```
-pub fn is_prime(value: Int) -> Bool {
-  if value < 2 {
-    return false;
+```text
+module fibonacci_and_primes;
+
+pub fn tenth_fibonacci() -> Int {
+  let mut a = 0;
+  let mut b = 1;
+  for i in 0 .. 10 {
+    let next = a + b;
+    a = b;
+    b = next;
   }
-  let mut divisor: Int = 2;
-  loop {
-    if divisor * divisor > value {
-      break;
+  return a;
+}
+
+pub fn primes_from_2_to_100() -> List[Int] {
+  let mut primes = List[Int]();
+  for n in 2 ..= 100 {
+    let mut is_prime = true;
+    for divisor in 2 .. n {
+      if n % divisor == 0 {
+        is_prime = false;
+        break;
+      }
     }
-    if value % divisor == 0 {
-      return false;
+    if is_prime {
+      primes = seq.concat(primes, [n]);
     }
-    divisor = divisor + 1;
   }
-  return true;
+  return primes;
 }
 ```
 
-## Distictive Moves
+## Distinctive moves.
 
-The most imporatant part is Context Free Grammar generation with OpenAI models. The tool supplies the Lark Grammar and model constrains tokens according to the grammar. Generation works in a loop until types are satisfied. All builtins and agentic tools (including MCP) are compiled into the prompt so model hows intrisincs of the language. 
+SPL uses an OpenAI-backed translator that supplies an Lark grammar and constrains token generation at the grammar level. A compile-repair loop checks the result before execution. Builtins and agentic tools, including MCP servers, are represented as typed operations rather than leaving the model to invoke arbitrary tools during a replay.
 
-Every effect is traced and sandboxed. Catalog file (TOML) is for constraining permissions for these effects. By default only pure computations are permitted. Runtime mounts 2 folders, workspace and output with read and r/w respectively. 
-Package manager checks capabilities of packages and none of the packages can have capabibilites surpassing host capabilities. 
+Every effect is traced and governed by a TOML catalogue. The catalogue declares permitted models, filesystem access, web domains, shell profiles, JavaScript tools, and MCP servers. SPL's runtime applies those capabilities, so a programme cannot exceed the permissions prepared for its run. SPL can transpile programs to Python or TypeScript.
 
-SPL packages can be transpiled to either Python or Typescript. 
+## Maturity.
 
-## Maturity 
+As of December 2026, SPL is at an early implementation stage. The public repository contains the implementation and examples, and the README documents npm installation and local run commands. It also provides VS Code syntax colouring; there are no tagged releases yet.
 
-As of 7-12-2026 SPL is contained in the repository only. From repository one can install the tool as npm package and install vscode code coloring.
-
-## Agent tooling 
+## Agent tooling.
 
 None
-
-
