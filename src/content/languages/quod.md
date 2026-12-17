@@ -1,5 +1,5 @@
 ---
-name: Quod
+name: Quodlang
 camp: verification
 spans_camps: []
 one_liner: "A language for agents to write in which Z3 proves every contract, and a contract that admits two different results for the same input does not compile."
@@ -15,6 +15,7 @@ date_appeared: 2026-10
 agent_tooling:
   - MCP server (quod mcp)
   - llms.txt
+  - Claude Code plugin
   - AGENTS.md section to copy
   - JSON diagnostics with counterexamples
 key_idea: |
@@ -42,12 +43,12 @@ history:
   - when: "Nov 2026"
     what: "Quod 0.1 (3 November) with Z3-proved contracts, the completeness check and a Python backend, and an MCP server from 0.1.1. A C# backend followed in 0.2, and capabilities from 0.6."
   - when: "Dec 2026"
-    what: "Network capability (0.10), sealed contracts (0.12) and contract proposals (0.13). Quod 1.0 (6 December) has a compiler written in Quod and verified. 1.1 added a Rust backend, and 1.2 ships the self-hosted compiler as a native binary and runs it in a browser playground."
+    what: "Network capability (0.10), sealed contracts (0.12) and contract proposals (0.13). Quod 1.0 (6 December) has a compiler written in Quod and verified. 1.1 added a Rust backend, and 1.2 ships the self-hosted compiler as a native binary and runs it in a browser playground. Since 1.3 the whole command-line tool is written in Quod and builds itself. 1.4 (17 December) adds interfaces that carry contracts."
 ---
 
 ## The thesis.
 
-Quod starts from what an agent finds cheap. Exhaustive contracts, loop invariants and declared effects cost a person time and cost an agent very little, so Quod requires them. Z3 proves every `requires` and `ensures` clause, loop invariant and termination measure at compile time. The compiler never calls a model.
+Quodlang, Quod for short, starts from what an agent finds cheap. Exhaustive contracts, loop invariants and declared effects cost a person time and cost an agent very little, so Quod requires them. Z3 proves every `requires` and `ensures` clause, loop invariant and termination measure at compile time. The compiler never calls a model.
 
 The completeness check comes from the project's own benchmark. Asked to write verified Dafny, a smaller model wrote contracts that verified but said little. The README reports that five of eight constrained only a length, a format or a shape. One of those methods was wrong without the proof noticing. Quod refuses a contract that admits two different results for the same input.
 
@@ -75,16 +76,17 @@ The completeness check comes from the project's own benchmark. Asked to write ve
 
 - **A contract must determine its result.** If two different results satisfy a contract for the same input, the compiler rejects it and prints the witness. Real freedom, such as which index of a duplicate a search returns, is declared with `loose` and reported. `quod check` also reports the style of each contract and warns when one only restates the body.
 - **A person seals the contracts.** `quod seal` writes `contracts.lock` beside the program. From then on `check`, `build`, `run` and the MCP server refuse a program that breaks a seal. An agent can rewrite function bodies freely. A changed contract is a proposal that `quod check` proves refines the sealed one. A person accepts it with `quod seal --accept`.
-- **Effects are capabilities.** A function is pure unless it receives one: the console, files, the clock, random numbers or the network. Whoever runs the program chooses which hosts it may contact.
-- **The compiler is written in Quod.** The README puts it at about 27,000 lines in 21 modules. Every function in it has its contract proved. The `quod` in each release is that compiler, built to native code through its own Rust generator. The project checks by tests, not proof, that compilation preserves a program's meaning.
+- **Interfaces carry contracts.** Each implementation is proved to keep what the interface promises, and a caller is proved once, for all of them, those written later included. The contract of an interface function determines its result too, unless it is declared `open`. They compile to C# interfaces, Python classes and Rust enums.
+- **Effects are capabilities.** A function is pure unless it receives one: the console, files, the clock, random numbers, the network or the right to run a program. Whoever runs the program chooses which hosts it may contact.
+- **The compiler is written in Quod.** The README puts it at about 36,400 lines in 36 modules, from the command line to the verifier and the three code generators. Every function in it has its contract proved. The `quod` in each release is that compiler, built to native code through its own Rust generator. The project checks by tests, not proof, that compilation preserves a program's meaning.
 
 ## Maturity.
 
-Releases since 3 November 2026 for Windows x64, Linux x64 and macOS on Apple silicon, with Z3 bundled. The same proved functions compile to Python, C# (with an MSBuild package for .NET projects) and Rust. The [playground](https://quod-lang.github.io/quodlang/playground/) runs the compiler and Z3 in a browser as WebAssembly. The README says the project has one maintainer.
+Releases since 3 November 2026 for Windows x64, Linux x64 and macOS on Apple silicon, with Z3 bundled. The same proved functions compile to Python, C# (with an MSBuild package for .NET projects) and Rust. The [playground](https://quod-lang.github.io/quodlang/playground/) runs the compiler and Z3 in a browser as WebAssembly.
 
-The project's VerifBench runs are its own. On 72 held-out runs agents wrote sound contracts as often in Quod as in Dafny. The README says that measure does not yet separate the two.
+The project's VerifBench runs are its own. In 72 held-out runs every prompt asked for contracts that fully capture the result, and no accepted contract was unsound, in Quod or in Dafny. The README reports a difference in what could be checked. All 33 accepted Quod contracts could be tested against wrong results, against 25 of 36 in Dafny. The tool itself established that 26 of the 33 determine their result or declare their freedom, against 12 of 36, and those 12 came from Quod's completeness check ported to Dafny.
 
-Where it strains: Z3 can refuse a correct program that uses nonlinear arithmetic or deep quantifiers. The agent then has to restate the property or add an intermediate assertion. Checking takes from seconds to a minute on a few hundred lines. There are no classes or inheritance, and none are planned.
+Where it strains: Z3 can refuse a correct program that uses nonlinear arithmetic or deep quantifiers. The agent then has to restate the property or add an intermediate assertion. Checking takes from seconds to a minute on a few hundred lines. The language composes functions, structs, enums, generics and interfaces rather than inheriting from classes.
 
 ## Agent tooling.
 
