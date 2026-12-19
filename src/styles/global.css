@@ -549,6 +549,13 @@ section.catalogue .sub {
 .card .stats .maturity-early_implementation { color: var(--camp-verification); }
 .card .stats .maturity-research_paper    { color: var(--ink-500); font-style: italic; }
 .card .stats .maturity-thought_experiment { color: var(--ink-300); font-style: italic; }
+.card .activity {
+  margin: 0.55rem 0 0;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--ink-500);
+  font-style: italic;
+}
 .card .read-more {
   display: inline-block;
   margin-top: 0.85rem;

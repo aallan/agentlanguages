@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
+import { activityFor } from '../lib/activity';
 
 // llms.txt index following https://llmstxt.org
 //
@@ -46,7 +47,9 @@ export const GET: APIRoute = async ({ site }) => {
   lines.push('');
 
   const renderEntry = (l: typeof languages[number]) => {
-    return `- [${l.data.name}](${base}/languages/${l.id}.md): ${l.data.one_liner}`;
+    const activity = activityFor(l.data.repo);
+    const note = activity ? ` (${activity.label}.)` : '';
+    return `- [${l.data.name}](${base}/languages/${l.id}.md): ${l.data.one_liner}${note}`;
   };
 
   if (syntactic.length > 0) {
