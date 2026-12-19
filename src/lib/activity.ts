@@ -59,7 +59,7 @@ export function activityFor(repo: string | null | undefined, now: Date = new Dat
       kind: 'archived',
       badge: 'Archived',
       label: last ? `Repository archived; last commit ${monthYear(last, longMonths)}` : 'Repository archived',
-      short: last ? `last commit ${monthYear(last, shortMonths)}` : 'repository archived',
+      short: last ? `repository archived, last commit ${monthYear(last, shortMonths)}` : 'repository archived',
       notice: last
         ? `The repository has been archived on GitHub. Its last commit was in ${monthYear(last, longMonths)}.`
         : 'The repository has been archived on GitHub.',
