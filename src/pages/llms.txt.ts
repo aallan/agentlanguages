@@ -48,8 +48,8 @@ export const GET: APIRoute = async ({ site }) => {
 
   const renderEntry = (l: typeof languages[number]) => {
     const activity = activityFor(l.data.repo);
-    const note = activity ? ` (${activity.label}.)` : '';
-    return `- [${l.data.name}](${base}/languages/${l.id}.md): ${l.data.one_liner}${note}`;
+    const note = activity ? `**${activity.badge}** (${activity.label}). ` : '';
+    return `- [${l.data.name}](${base}/languages/${l.id}.md): ${note}${l.data.one_liner}`;
   };
 
   if (syntactic.length > 0) {

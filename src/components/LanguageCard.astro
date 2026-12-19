@@ -50,12 +50,13 @@ const sortStars = stars === null ? -1 : stars;
 const activity = activityFor(data.repo);
 ---
 <article
-  class={`card ${campShort[data.camp]}`}
+  class={`card ${campShort[data.camp]}${activity ? ' is-inactive' : ''}`}
   data-stars={sortStars}
   data-date={data.date_appeared}
   data-camp={data.camp}
   data-name={data.name}
 >
+  {activity && <span class={`activity-badge activity-${activity.kind}`}>{activity.badge}</span>}
   <div class="camp-label">
     <span>{campLabel[data.camp]}</span>
     {data.spans_camps && data.spans_camps.length > 0 && data.spans_camps.map((c) => (

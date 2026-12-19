@@ -27,10 +27,14 @@ export const DORMANT_AFTER_DAYS = 183;
 
 export interface Activity {
   kind: 'archived' | 'dormant';
-  /** Sentence-case label for prose surfaces (detail page, markdown). */
+  /** One-word status for badges: "Archived" or "Inactive". */
+  badge: string;
+  /** Sentence-case label for list surfaces (llms.txt, index.md). */
   label: string;
   /** Lower-case label in the card's metadata style. */
   short: string;
+  /** Full sentences for the notice on the detail page and the markdown companions. */
+  notice: string;
 }
 
 const longMonths = [
@@ -53,8 +57,12 @@ export function activityFor(repo: string | null | undefined, now: Date = new Dat
   if (stats.archived) {
     return {
       kind: 'archived',
+      badge: 'Archived',
       label: last ? `Repository archived; last commit ${monthYear(last, longMonths)}` : 'Repository archived',
-      short: last ? `archived, last commit ${monthYear(last, shortMonths)}` : 'archived',
+      short: last ? `last commit ${monthYear(last, shortMonths)}` : 'repository archived',
+      notice: last
+        ? `The repository has been archived on GitHub. Its last commit was in ${monthYear(last, longMonths)}.`
+        : 'The repository has been archived on GitHub.',
     };
   }
 
@@ -63,7 +71,9 @@ export function activityFor(repo: string | null | undefined, now: Date = new Dat
   if (days < DORMANT_AFTER_DAYS) return null;
   return {
     kind: 'dormant',
+    badge: 'Inactive',
     label: `No commits since ${monthYear(last, longMonths)}`,
     short: `no commits since ${monthYear(last, shortMonths)}`,
+    notice: `Nobody has committed to the repository since ${monthYear(last, longMonths)}.`,
   };
 }

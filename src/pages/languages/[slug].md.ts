@@ -65,6 +65,11 @@ export const GET: APIRoute = ({ props, site }) => {
   lines.push('');
   lines.push(`> ${data.one_liner}`);
   lines.push('');
+  const activity = activityFor(data.repo);
+  if (activity) {
+    lines.push(`**${activity.badge}.** ${activity.notice}`);
+    lines.push('');
+  }
   lines.push(`**Camp:** ${campLabel[data.camp]}`);
   if (data.spans_camps && data.spans_camps.length > 0) {
     lines.push(`**Also spans:** ${data.spans_camps.map((c) => campLabel[c]).join(', ')}`);
@@ -75,8 +80,6 @@ export const GET: APIRoute = ({ props, site }) => {
   lines.push(`**Licence:** ${data.license}`);
   lines.push(`**First seen:** ${firstSeen(data.date_appeared)}`);
   lines.push(`**Maturity:** ${maturityLabel[data.maturity]}`);
-  const activity = activityFor(data.repo);
-  if (activity) lines.push(`**Activity:** ${activity.label}`);
   lines.push(`**Site:** ${data.url}`);
   if (data.repo) lines.push(`**Repo:** https://github.com/${data.repo}`);
   if (data.paper) lines.push(`**Paper:** ${data.paper}`);

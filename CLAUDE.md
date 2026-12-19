@@ -170,13 +170,15 @@ Preserved from veralang.dev for visual lineage.
 
 Entries are never removed because a project has gone quiet. An entry comes
 out only if its author deletes the repository or the site the entry links
-to. Instead, `activityFor()` in `src/lib/activity.ts` labels an entry whose
-repository is archived ("Repository archived; last commit July 2026") or
-has had no commit for six months ("No commits since January 2026"). The
-label appears on the homepage card, the detail page, the markdown companion,
-`llms.txt`, `llms-full.txt` and `index.md`, and clears itself at the next
-weekly refresh if commits resume. Entries without a `repo:` never get a
-label.
+to. Instead, `activityFor()` in `src/lib/activity.ts` marks an entry
+"Archived" when its repository is archived, or "Inactive" when it has had no
+commit for six months. The status is deliberately prominent: a badge and a
+tinted card on the homepage, a notice box above the metadata on the detail
+page, and a bold line straight after the one-liner in the markdown
+companion, `llms.txt`, `llms-full.txt` and `index.md`. The colour is the
+`--inactive` token in `global.css`, outside the camp palette. The status
+clears itself at the next weekly refresh if commits resume. Entries without
+a `repo:` never get one.
 
 The homepage anchors and the camp prose in `homepage-copy.ts` should point
 at active projects. Check them against the labels when the catalogue
