@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import { activityFor } from '../lib/activity';
 
 interface Props {
   language: CollectionEntry<'languages'>;
@@ -46,6 +47,7 @@ const dateLabel = `${monthNames[parseInt(month, 10) - 1]} ${year}`;
 const hasDetail = (body ?? '').trim().length > 0;
 const starsDisplay = stars === null ? '—' : stars >= 1000 ? `${(stars / 1000).toFixed(1).replace(/\.0$/, '')}k+` : `${stars}`;
 const sortStars = stars === null ? -1 : stars;
+const activity = activityFor(data.repo);
 ---
 <article
   class={`card ${campShort[data.camp]}`}
@@ -70,5 +72,6 @@ const sortStars = stars === null ? -1 : stars;
     <span>{dateLabel}</span>
     <span class={`maturity-${data.maturity}`}>{maturityLabel[data.maturity]}</span>
   </div>
+  {activity && <p class={`activity activity-${activity.kind}`}>{activity.short}</p>}
   {hasDetail && <a href={`/languages/${id}/`} class="read-more">read analysis &rarr;</a>}
 </article>

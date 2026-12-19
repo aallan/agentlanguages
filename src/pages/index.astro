@@ -32,11 +32,11 @@ const findById = (id: string) => {
   return entry;
 };
 
-const nerd = findById('nerd');
+const edict = findById('edict');
 const vera = findById('vera');
 const boruna = findById('boruna');
 
-const stars = starsData as Record<string, { stars?: number; forks?: number; fetched_at?: string }>;
+const stars = starsData as Record<string, { stars?: number; forks?: number; fetched_at?: string; archived?: boolean; last_commit?: string }>;
 
 const monthNames = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
 const buildDate = new Date();
@@ -104,8 +104,8 @@ const jsonLd = {
     campLabel="the representational camp"
     campTitle="Syntactic."
     thesis={camps.syntactic.thesis}
-    anchor={nerd}
-    anchorQuote="The irony: cryptic symbols don’t save tokens. Plain words win."
+    anchor={edict}
+    anchorQuote="No human writes Edict. No human reads Edict source."
   >
     {camps.syntactic.paragraphs.map((p) => (<p set:html={inlineMarkdownToHtml(p)}></p>))}
   </CampSection>

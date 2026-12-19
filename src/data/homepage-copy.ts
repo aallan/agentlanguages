@@ -61,6 +61,7 @@ export const methodology = {
     paragraphs: [
       'The bar is intent. A language is in scope if its designers explicitly target LLMs or agents as authors — through token-friendly syntax, mechanically checkable contracts, agent-coordination primitives, or first-class effect declarations for model calls.',
       'A tool that calls an LLM at runtime (chatbots, autocomplete plug-ins, IDE assistants) is not in scope. A language whose only innovation is “works with Copilot” is not in scope. The line is the design intent, not the tooling.',
+      'An entry stays in the catalogue when its project goes quiet. Once its repository is archived, or has had no commits for six months, the entry has a label that says so. An entry comes out only if its author deletes the repository or the website.',
     ],
   },
   howToContribute: {

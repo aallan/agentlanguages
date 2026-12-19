@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { validateCrossrefs } from '../../lib/validate-crossrefs';
+import { activityFor } from '../../lib/activity';
 
 export async function getStaticPaths() {
   const languages = await getCollection('languages');
@@ -49,6 +50,8 @@ const longMonths = [
 ];
 const [year, month] = data.date_appeared.split('-');
 const firstSeen = `${longMonths[parseInt(month, 10) - 1]} ${year}`;
+
+const activity = activityFor(data.repo);
 
 const maturityLong: Record<typeof data.maturity, string> = {
   thought_experiment: 'thought experiment',
@@ -146,6 +149,9 @@ const jsonLd = {
         <div class="metaprop"><span class="key">licence</span><span class="val">{data.license}</span></div>
         <div class="metaprop"><span class="key">first seen</span><span class="val">{firstSeen}</span></div>
         <div class="metaprop"><span class="key">maturity</span><span class="val">{maturityLong[data.maturity]}</span></div>
+        {activity && (
+          <div class={`metaprop activity-${activity.kind}`}><span class="key">activity</span><span class="val">{activity.label}</span></div>
+        )}
         <div class="metaprop"><span class="key">site</span><span class="val"><a href={data.url}>{siteHost}</a></span></div>
         {data.repo && (
           <div class="metaprop"><span class="key">repo</span><span class="val"><a href={`https://github.com/${data.repo}`}>{data.repo}</a></span></div>

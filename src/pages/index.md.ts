@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
+import { activityFor } from '../lib/activity';
 import { campsIntro, camps, methodology, withCampBold } from '../data/homepage-copy';
 
 // Markdown companion to the homepage.
@@ -74,7 +75,9 @@ export const GET: APIRoute = async ({ site }) => {
 
   // Catalogue listing.
   const renderEntry = (l: typeof languages[number]) => {
-    return `- **[${l.data.name}](${base}/languages/${l.id}.md)** — ${l.data.one_liner}`;
+    const activity = activityFor(l.data.repo);
+    const note = activity ? ` (${activity.label}.)` : '';
+    return `- **[${l.data.name}](${base}/languages/${l.id}.md)** — ${l.data.one_liner}${note}`;
   };
 
   lines.push(`## The full catalogue (as of ${asOfLabel})`);

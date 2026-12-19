@@ -49,9 +49,12 @@ CC BY 4.0 for content.
 - **Shared editorial prose:** `src/data/homepage-copy.ts` exports the
   Three Camps narrative and methodology copy as a single source of truth;
   both the HTML page and the markdown companion import it.
-- **Star counts:** Baked in at build time from `src/data/stars.json`,
-  refreshed weekly by `.github/workflows/refresh-stars.yml`. **No** live
-  GitHub API calls from the site.
+- **Star counts and activity:** Baked in at build time from
+  `src/data/stars.json`, refreshed weekly by
+  `.github/workflows/refresh-stars.yml`. Each record also holds `archived`
+  and `last_commit` (the newest commit on the default branch).
+  `src/lib/activity.ts` turns those into the activity label (see below).
+  **No** live GitHub API calls from the site.
 - **Deploy:** GitHub Pages, built and published by Actions rather than served
   from a branch. Pages is set to `build_type: workflow`, so `dist/` is uploaded
   as an artifact and deployed straight from the run; there is no `gh-pages`
@@ -162,6 +165,22 @@ Preserved from veralang.dev for visual lineage.
 3. Open a PR. Merging to `main` triggers the deploy workflow.
 4. Star counts populate on the next Monday cron, or trigger immediately
    via `gh workflow run "Refresh star counts"`.
+
+### Quiet and archived projects
+
+Entries are never removed because a project has gone quiet. An entry comes
+out only if its author deletes the repository or the site the entry links
+to. Instead, `activityFor()` in `src/lib/activity.ts` labels an entry whose
+repository is archived ("Repository archived; last commit July 2026") or
+has had no commit for six months ("No commits since January 2026"). The
+label appears on the homepage card, the detail page, the markdown companion,
+`llms.txt`, `llms-full.txt` and `index.md`, and clears itself at the next
+weekly refresh if commits resume. Entries without a `repo:` never get a
+label.
+
+The homepage anchors and the camp prose in `homepage-copy.ts` should point
+at active projects. Check them against the labels when the catalogue
+changes.
 
 ### Refreshing stars manually
 
@@ -400,7 +419,7 @@ varied. Unclassified holds a handful of entries with limited public
 evidence, and Adjacent holds Plumbing and Marsha. Verification has the most working
 compilers; the one production-ready entry, Hot, is in Orchestration. Secondary
 camps are common: more than half the syntactic entries list verification in
-`spans_camps`. NERD, Vera and Boruna anchor the syntactic,
+`spans_camps`. Edict, Vera and Boruna anchor the syntactic,
 verification and orchestration camps on the homepage. The anchors are set by
 the `findById` calls in `src/pages/index.astro`, which is the place to check
 rather than this sentence.
