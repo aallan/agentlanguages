@@ -32,7 +32,7 @@ export const camps = {
     thesis: 'If the problem is that models trip on syntax, the fix is to strip ambiguity from the syntax itself.',
     paragraphs: [
       'The syntactic camp treats the problem as one of representation. Models choke on tokens that mean different things in different positions, on operators that need disambiguation, on whitespace that might or might not be load-bearing. Their answer: build a syntax where every token has one job.',
-      "Entries replace text with structure (X07's JSON ASTs), eliminate operators in favour of keywords (NERD), surface intermediate representations as the user-facing form (Magpie's SSA), or pack instructions into single characters (H0).",
+      "Entries replace text with structure (Edict's JSON ASTs), choose keywords for how reliably a model predicts them (Faber), argue every design change against measured token cost (ilo), or pack instructions into single characters (H0).",
       "What unites them is a belief that the LLM's job is easier if the surface is simpler. What divides them from the verification camp is where the distinctive move sits. Many syntactic entries also check what the model writes, but they start from the surface rather than the checker.",
     ],
   },
