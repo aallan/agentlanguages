@@ -1,9 +1,7 @@
 ---
 name: Sweat
 camp: verification
-spans_camps:
-  - syntactic
-  - orchestration
+spans_camps: []
 one_liner: "Self-hosted, zero-libc native systems language with explicit effects, ownership checking, runtime contracts, and @forbid(unsafe) guardrails. Ships structured JSON/SARIF diagnostics, sweat fix, offline agent docs, and two MCP servers."
 url: https://sweat.sh
 repo: taserob/sweat-lang
@@ -15,18 +13,18 @@ license: MIT
 maturity: working_compiler
 date_appeared: 2026-12
 agent_tooling:
-  - AGENTS.md, offline llms.txt, llms-full.txt, dictionary.json, and authoritative EBNF grammar (docs/grammar.lark) mirrored on sweat.sh
-  - Structured JSON and SARIF diagnostics with stable E####/L#### codes, sweat explain, and multi-pass auto-fix (sweat fix)
-  - Built-in sweat mcp compiler server and standalone sweat-mcp server (with manifest at /.well-known/mcp.json)
-  - Built-in LSP language server, canonical formatter (sweat fmt), semantic inspector (sweat inspect), and AST/call-graph queries (sweat query)
-  - Offline agent skills CLI (sweat skills) and starter templates configured with safety lints
+  - AGENTS.md, llms.txt, llms-full.txt and a JSON dictionary of the standard library
+  - JSON and SARIF diagnostics with stable codes, sweat explain and sweat fix
+  - Two MCP servers (sweat mcp and sweat-mcp)
+  - LSP server, formatter and AST queries (sweat query)
+  - Agent skills (sweat skills)
 key_idea: |
   Sweat pairs a self-hosted native compiler (no LLVM, no libc and no external
   linker by default) with explicit compile-time constraints aimed at both human
   readers and coding agents. Functions declare `io`, `async`, `unsafe`, `fails`,
   and user-defined algebraic effects; ownership, borrow and alias checks run
-  without garbage collection; `requires` and `ensures` contracts execute as
-  checked preconditions and postconditions; and project-level guardrails such as
+  without garbage collection; `requires` contracts are checked on every call
+  and `ensures` contracts in debug builds and tests; and project-level guardrails such as
   `@forbid(unsafe)` and `@deny(unused_must_use)` reject unsafe boundaries or
   discarded errors before code generation. The compiler emits static PIE
   binaries directly alongside structured JSON/SARIF diagnostics, `sweat fix`,
@@ -39,7 +37,7 @@ crossrefs:
   - slug: codex
     name: Codex
     camp: verification
-    relation: "Both self-host without libc or a garbage collector and treat a byte-identical `stage2 == stage3` self-host fixpoint as a compiler acceptance gate. Codex uses dependent and linear types with proof blocks on bare metal; Sweat uses ownership/borrow checking, runtime-checked contracts, and a conventional brace syntax targeting Linux, macOS, Windows, UEFI, and WebAssembly."
+    relation: "Both self-host without libc or a garbage collector and treat a byte-identical self-hosted rebuild as the compiler's acceptance gate. Codex uses dependent and linear types with proof blocks on bare metal; Sweat uses ownership/borrow checking, runtime-checked contracts, and a conventional brace syntax targeting Linux, macOS, Windows, UEFI, and WebAssembly."
   - slug: pact
     name: Pact
     camp: verification
@@ -50,12 +48,12 @@ crossrefs:
     relation: "Both are self-hosted systems languages with ownership-based memory safety and agent guidance shipped with projects. With compiles through LLVM and prioritises C import and migration; Sweat avoids LLVM and libc by default, emitting static PIE, Mach-O, PE32+ and Wasm32 outputs directly while keeping opt-in C FFI and header binding generation."
 history:
   - when: "Dec 2026"
-    what: "First public preview snapshot published at taserob/sweat-lang under the MIT licence, with self-hosted x86-64/AArch64/Wasm32 backends, desktop support for macOS ARM64 and Windows x64, and machine-readable reference endpoints on sweat.sh."
+    what: "Alpha 1.0 (16 December) published at taserob/sweat-lang under the MIT licence, with self-hosted x86-64, AArch64 and Wasm32 backends, desktop support for macOS ARM64 and Windows x64, and machine-readable references on sweat.sh. Alpha 1.1 followed on 17 December."
 ---
 
 ## The thesis.
 
-Sweat starts from the premise that agent-authored systems code still has to be readable, small, and safe to execute without a heavy run-time. Rather than replacing human-readable syntax with an IR or requiring an external SMT solver, the compiler enforces explicit boundaries directly: effect annotations on signatures, ownership and aliasing checks on values, checked arithmetic and bounds traps, runtime-checked contracts, and opt-in project guardrails such as `@forbid(unsafe)`. Around those checks it ships a machine-readable toolchain (`check --json`, `lint`, `fix`, `inspect`, `explain`, `query`, LSP, and two MCP servers) so an agent can diagnose and repair code without scraping prose.
+Sweat starts from the premise that agent-authored systems code still has to be readable, small, and safe to run without a heavy runtime. Its compiler enforces explicit boundaries itself: effect annotations on signatures, ownership and aliasing checks on values, checked arithmetic and bounds traps, contracts checked at run time, and opt-in project guardrails such as `@forbid(unsafe)`. Around those checks it ships a machine-readable toolchain (`check --json`, `lint`, `fix`, `inspect`, `explain`, `query`, an LSP server, and two MCP servers) so an agent can diagnose and repair code without scraping prose.
 
 <p class="pullquote">No LLVM, no libc by default, and no external linker by default.</p>
 
@@ -106,13 +104,15 @@ Sweat starts from the premise that agent-authored systems code still has to be r
 ## Distinctive moves.
 
 - **Self-hosted native backends with a fixpoint gate.** The compiler is written in Sweat, bootstraps from a pinned Sweat seed (`stage1` → `stage2` → `stage3`), and checks `stage2 == stage3` by SHA-256. Its emitters produce static PIE ELF64, Mach-O ARM64, PE32+ Windows/UEFI, and Wasm32 outputs directly with linear-scan register allocation, SROA, LICM, escape promotion, and SIMD code generation. The project reports that a stripped `hello` example is 840 bytes on x86-64 and 792 bytes on AArch64 with no `PT_INTERP` and no RWX segments.
-- **Explicit effects, contracts, and guardrails.** Functions declare `io`, `async`, `unsafe`, `fails`, and user-defined algebraic effects, while `requires` and `ensures` clauses are checked at run time. Workspaces and modules can set `@forbid(unsafe)` and `@deny(unused_must_use)` so agents cannot silently introduce unsafe blocks or drop `Result` and `Option` values.
+- **Explicit effects, contracts, and guardrails.** Functions declare `io`, `async`, `unsafe`, `fails`, and user-defined algebraic effects. A `requires` clause is checked on every call, in debug and release builds. An `ensures` clause is checked in debug builds and under `sweat test`. Workspaces and modules can set `@forbid(unsafe)` and `@deny(unused_must_use)` so agents cannot silently introduce unsafe blocks or drop `Result` and `Option` values.
 - **Embedded zero-libc standard library.** Standard library modules are embedded in the compiler and dead-code-eliminated per program; the README states they are zero-libc except for `std.vulkan` and `std.ffi`'s `DynLib` via `--link-c`. Packages support SHA-512 lockfiles and ML-DSA-87 signed local or HTTPS distribution.
-- **Compiler-generated reference surface.** Every build target stays paired with `docs/agent/llms.txt`, `llms-full.txt`, `dictionary.json`, an authoritative EBNF grammar mirrored from `SPEC.md`, and `/.well-known/mcp.json` on `sweat.sh`, generated from the compiler itself so agent docs track the standard library and diagnostic registry.
+- **Compiler-generated reference surface.** The compiler generates the agent references itself: `docs/agent/llms.txt`, `llms-full.txt` and `dictionary.json`, mirrored on `sweat.sh` alongside `/.well-known/mcp.json`. The references follow the standard library and the diagnostic registry as they change. The code blocks in `SPEC.md` are checked against the EBNF grammar in `docs/grammar.lark`.
 
 ## Maturity.
 
-Sweat is published as an alpha developer preview at `taserob/sweat-lang` (snapshot-per-release repository; ongoing development takes place separately) with prebuilt SDK archives for Linux, macOS on Apple silicon, and Windows x64. Its readiness notes describe concurrency, installation, and local security checks as exercised on Linux x86-64, while noting clear boundaries: independent memory-safety and external security reviews are still pending, Linux ARM64 is tested primarily under QEMU rather than production hardware, desktop runtime support has target-specific limits documented in `docs/DESKTOP.md`, and the package ecosystem is early. Because it avoids LLVM, language features and optimisations are implemented directly across each backend and can vary by target.
+Sweat is an alpha developer preview. The public repository at `taserob/sweat-lang` holds one snapshot per release, and development happens separately. Prebuilt SDK archives cover Linux, macOS on Apple silicon, and Windows x64.
+
+The project's readiness notes say that concurrency, installation, and local security checks have been exercised on Linux x86-64. Independent reviews of memory safety and security are still pending. Linux ARM64 is tested under QEMU, desktop support has limits for each target documented in `docs/DESKTOP.md`, and the package ecosystem is early. Because Sweat avoids LLVM, each backend implements language features and optimisations directly, and they can vary by target.
 
 ## Agent tooling.
 
