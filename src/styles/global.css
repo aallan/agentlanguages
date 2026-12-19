@@ -40,6 +40,8 @@
   --camp-orchestration: #5A7A53;
   --camp-adjacent: #707070;
   --camp-unclassified: #B0B0B0;
+  --inactive: #A13A2F;
+  --inactive-tint: rgba(161, 58, 47, 0.07);
 
   /* Per-page camp accent (overridden on detail pages via inline style) */
   --camp: var(--camp-verification);
@@ -78,6 +80,8 @@
     --camp-orchestration: #88AE7E;
     --camp-adjacent: #909090;
     --camp-unclassified: #606060;
+    --inactive: #E0897E;
+    --inactive-tint: rgba(224, 137, 126, 0.10);
   }
 }
 
@@ -99,6 +103,8 @@ html[data-theme="dark"] {
   --camp-orchestration: #88AE7E;
   --camp-adjacent: #909090;
   --camp-unclassified: #606060;
+  --inactive: #E0897E;
+  --inactive-tint: rgba(224, 137, 126, 0.10);
 }
 
 /* ===== Base typography ===== */
@@ -549,12 +555,44 @@ section.catalogue .sub {
 .card .stats .maturity-early_implementation { color: var(--camp-verification); }
 .card .stats .maturity-research_paper    { color: var(--ink-500); font-style: italic; }
 .card .stats .maturity-thought_experiment { color: var(--ink-300); font-style: italic; }
+/* Archived or quiet repositories (src/lib/activity.ts). */
+.activity-badge {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--surface);
+  background: var(--inactive);
+  padding: 0.2rem 0.5rem;
+  border-radius: 2px;
+}
+.card.is-inactive { position: relative; background: linear-gradient(var(--inactive-tint), var(--inactive-tint)), var(--surface); }
+.card.is-inactive .activity-badge { position: absolute; top: 1rem; right: 1rem; }
+.card.is-inactive .camp-label { padding-right: 6.5rem; }
+.card.is-inactive h3,
+.card.is-inactive .one-liner { color: var(--ink-500); }
 .card .activity {
   margin: 0.55rem 0 0;
   font-family: var(--mono);
-  font-size: 0.7rem;
-  color: var(--ink-500);
-  font-style: italic;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--inactive);
+}
+.activity-notice {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin: 1.5rem 0 0;
+  padding: 0.9rem 1.1rem;
+  border-left: 4px solid var(--inactive);
+  background: var(--inactive-tint);
+}
+.activity-notice p {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--ink-900);
 }
 .card .read-more {
   display: inline-block;

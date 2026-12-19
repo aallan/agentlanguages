@@ -142,6 +142,13 @@ const jsonLd = {
       <h1>{data.name}.</h1>
       <p class="one-liner">{data.one_liner}</p>
 
+      {activity && (
+        <div class={`activity-notice activity-${activity.kind}`} role="note">
+          <span class="activity-badge">{activity.badge}</span>
+          <p>{activity.notice}</p>
+        </div>
+      )}
+
       <div class="metaprops">
         <div class="metaprop"><span class="key">author</span><span class="val">{data.author}</span></div>
         <div class="metaprop"><span class="key">implementation</span><span class="val">{data.implementation_language}</span></div>
@@ -149,9 +156,6 @@ const jsonLd = {
         <div class="metaprop"><span class="key">licence</span><span class="val">{data.license}</span></div>
         <div class="metaprop"><span class="key">first seen</span><span class="val">{firstSeen}</span></div>
         <div class="metaprop"><span class="key">maturity</span><span class="val">{maturityLong[data.maturity]}</span></div>
-        {activity && (
-          <div class={`metaprop activity-${activity.kind}`}><span class="key">activity</span><span class="val">{activity.label}</span></div>
-        )}
         <div class="metaprop"><span class="key">site</span><span class="val"><a href={data.url}>{siteHost}</a></span></div>
         {data.repo && (
           <div class="metaprop"><span class="key">repo</span><span class="val"><a href={`https://github.com/${data.repo}`}>{data.repo}</a></span></div>
