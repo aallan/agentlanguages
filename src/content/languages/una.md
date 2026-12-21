@@ -31,7 +31,7 @@ crossrefs:
   - slug: rattle
     name: Rattle
     camp: verification
-    relation: "Same thesis, different division of labour. Both hold that a person reviews the contracts and the machine checks the rest. Rattle writes contracts and proofs in AnTT and carries them through a verified backend to the executable; in Una the author writes contracts, not proofs, Z3 discharges them automatically, and the contract also declares the function's authority and the information-flow labels of its data."
+    relation: "Same thesis, different division of labour. Both hold that a person reviews the contracts and the machine checks the rest. Rattle writes contracts and proofs in AnTT, carries them through a verified backend to the executable, and confines IO per function; in Una the author writes contracts, not proofs, Z3 discharges them automatically, each capability and operation a function may use is named in its header, and the compiler checks information-flow labels, which Rattle's documentation does not describe."
   - slug: vera
     name: Vera
     camp: verification
