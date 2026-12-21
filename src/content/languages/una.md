@@ -1,5 +1,5 @@
 ---
-name: Una programming language
+name: Una
 camp: verification
 spans_camps: [orchestration]
 one_liner: "Each function's header states its contract, the authority it may use and how sensitive its data is. The compiler proves the body against the header with Z3, rejects undeclared authority and flows to a lower label, and treats a solver unknown as an error."
