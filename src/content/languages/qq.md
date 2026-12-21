@@ -2,13 +2,13 @@
 name: qq
 camp: syntactic
 spans_camps: [verification]
-one_liner: "An experimental, self-hosted systems language that combines compact syntax with compiler queries and machine-applicable repairs for coding agents."
+one_liner: "A self-hosted systems language that combines compact syntax, compiler queries and machine-applicable repairs for coding agents."
 url: https://qq-lang.com
 repo: qq-core/qq
 paper: null
 author: Aleksis
 implementation_language: "qq, with a Rust bootstrap compiler"
-compilation_target: "Native executables for macOS (ARM64), Linux (ARM64, x86-64 and RISC-V) and Windows (x86-64), bare metal, WebAssembly, C11 and a reference interpreter"
+compilation_target: "Native code for macOS, Linux, Windows and bare metal, WebAssembly, C11 and a reference interpreter"
 license: Apache-2.0
 maturity: working_compiler
 date_appeared: "2026-12"
@@ -35,7 +35,7 @@ crossrefs:
     relation: "Vera requires contracts on every function. qq makes contracts optional and checks ownership and borrowing even in functions without contracts."
 history:
   - when: "Dec 2026"
-    what: "Published on GitHub on 19 December under the WTFPL. Versions 0.7.0 to 0.7.5 followed within a day. Version 0.7.5 added a browser WebAssembly target and an immediate-mode UI module, std/ui. Version 0.8.8 changed the licence to Apache-2.0."
+    what: "Published on GitHub on 19 December under the WTFPL. The first releases added a browser WebAssembly target and an immediate-mode UI library. The project subsequently adopted Apache-2.0."
 ---
 
 ## The thesis.
@@ -61,32 +61,32 @@ main() <span class="kw">uses</span> io:
   <p class="caption">The final expression supplies the return value. The test sits alongside the function, and the entry point declares its I/O effect.</p>
 </div>
 
-Paste the program into the [playground](https://qq-lang.com/play/?example=hello) and press Run. It prints `49`. Remove `uses io` and the compiler points to `main` with error `E105`.
+Paste the example into the [playground](https://qq-lang.com/play/) and press Run. It prints `49`. Remove `uses io` and the compiler points to the undeclared effect in `main`.
 
 ## Distinctive moves.
 
 Consider `v.push(v[0])`, an example from the [compiler's tests](https://github.com/qq-core/qq/blob/main/bench/cases/aliasing.py). An agent might naturally write this to append a copy of the first element of a non-empty vector of integers. A borrow checker that treats the receiver as exclusively borrowed throughout argument evaluation can force the agent to save the element in a separate variable. qq's two-phase borrowing lets the argument read the element before the call takes exclusive access.
 
-Save the original program as `square.qq` and run `qq x square -b 512 square.qq`. The compiler returns the definition of `square` and both calls, one in the test and one in `main`. The budget is 512 UTF-8 bytes. The token count depends on the model’s tokeniser.
+Save the original program as `square.qq` and run `qq x square -b 512 square.qq`. The compiler can show an agent the definition of `square` and both calls, one in the test and one in `main`. The budget is 512 UTF-8 bytes. The token count depends on the model’s tokeniser.
 
-The [language reference](https://github.com/qq-core/qq/blob/main/SPEC.md) describes ownership, borrowing and effects, with optional preconditions (`req`), postconditions (`ens`) and loop invariants (`inv`). A function without contracts is still checked for uses of a moved value. `qq verify` tries to prove that no bounds check, division by zero, `ens`, `assert` or `inv` can trap, using abstract interpretation and, optionally, an external SMT solver. Its report counts each obligation as proved, disproved, unknown or assumed. A successful run can include assumed or unresolved obligations.
+The [language reference](https://qq-lang.com/reference/) describes ownership, borrowing and effects. Functions can also have preconditions (`req`), postconditions (`ens`) and loop invariants (`inv`). Even without a contract, the compiler checks for uses of a moved value.
 
-With qq 0.8.9, `qq t square.qq` passes for the input 7. Running `qq verify --json square.qq` also exits successfully, but reports the assertion as `unknown`. An agent that checks only the exit code misses that distinction.
+There are two different questions an agent can ask about the assertion. `qq t square.qq` runs the test for the input 7. `qq verify --json square.qq` asks what the compiler can establish by reasoning about the code. A successful exit can still leave obligations marked `unknown` or `assumed`. An agent needs to read the report before claiming a proof.
 
 ## Maturity.
 
 The compiler is written in qq, with a separate bootstrap compiler in Rust. Maintaining agreement between the two implementations and their execution backends gives the project a reason to ship differential testing as a compiler command.
 
-The project times compilation by having the compiler rebuild itself. Its [application benchmarks](https://qq-lang.com/benchmarks/) measure a different cost. They run four programs in qq, Rust, Go and Python on the same inputs, check the outputs and time each process from startup to exit. The published source token counts exclude prompts, tool output and retries.
+The project’s [application benchmarks](https://qq-lang.com/benchmarks/) compare implementations on the same inputs, check the outputs and time each process from startup to exit. A source token count leaves out the prompts, compiler output and retries it took to get there.
 
-The author describes the longer-term ambition as an “everything language”. An agent could write a command-line tool, a network service and a graphical client with the same types, libraries and ownership rules. Version 0.7.5 added a browser WebAssembly target and an immediate-mode UI module, `std/ui`, for the graphical side.
+The author describes the longer-term ambition as an “everything language”. An agent could write a command-line tool, a network service and a graphical client with the same types, libraries and ownership rules.
 
-For CI, the project recommends pinning the compiler and `std/` to the same revision. Its [stability policy](https://github.com/qq-core/qq/blob/main/STABILITY.md) classifies the JSON diagnostics and fix previews as stable. Execution on Windows x86-64 remains experimental.
+For CI, the project recommends pinning the compiler and standard library to the same revision. The [target reference](https://qq-lang.com/reference/#compilers--targets) covers platforms and backends. The [stability policy](https://qq-lang.com/stability/) distinguishes the interfaces an agent can rely on from those still changing.
 
 ## Agent tooling.
 
 An agent can start with [`llms.txt`](https://qq-lang.com/llms.txt) to check whether the language fits a task. [`ai.txt`](https://qq-lang.com/ai.txt) covers syntax, ownership and the standard library with a program to run and test.
 
-For the missing `io` effect above, `qq c --fix --dry-run --json square.qq` proposes inserting ` uses io` after `main()`. The preview exits with status 1 and leaves the file alone. As the [agent guide](https://github.com/qq-core/qq/blob/main/skills/qq/SKILL.md) explains, `qq c --fix --atomic square.qq` applies the edit only if the program passes a fresh check.
+For the missing `io` effect above, `qq c --fix --dry-run --json square.qq` lets an agent inspect the proposed edit without writing to the file. The [agent skill](https://github.com/qq-core/qq/blob/main/skills/qq/SKILL.md) describes how to apply a repair only if the corrected program passes a fresh check.
 
-The playground and [VS Code extension](https://github.com/qq-core/qq/tree/main/editors/vscode) can show the same function in Python, typed JavaScript or Go syntax. These are read-only views of the qq source. In VS Code, following a call in the view takes you to its definition in the original file.
+The playground and [VS Code extension](https://qq-lang.com/editor/) offer read-only views of the same source in a more familiar syntax. A reviewer can follow a call in the editor’s Python-style view back to its definition in the original qq file.
