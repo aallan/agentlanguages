@@ -1,7 +1,7 @@
 ---
 name: PlanDL
-camp: verification
-spans_camps: [syntactic]
+camp: adjacent
+spans_camps: []
 one_liner: "Domain-specific language for house floor plans, written as JSON on a rectangular grid. A checker tests the resolved plan as a home (reachable rooms, clear door swings, required fixtures) and reports each fault with the numbers to change."
 url: https://plandl.org
 repo: plandl/plandl
@@ -59,7 +59,7 @@ history:
 
 PlanDL addresses one kind of artefact, the floor plan of a house, and one kind of author. The README calls the language "LLM-first" and describes the loop it is built for: "A language model writes a plan, `plandl check` tells it what is wrong and with which numbers to fix it". People brief the agent, read the drawing and edit the result. A plan is a declarative document rather than a program: it has no variables, loops or functions, and compiling it yields a drawing and a report.
 
-The project splits the problem in two. Geometric mistakes are removed by construction. The author does not write the walls that bound a room: rooms claim cells of a grid, and the compiler derives those walls, their thicknesses, the areas and the access between rooms. Only a partition, a wall that stands inside a room without dividing it, is written directly, and it is placed as furniture is. Relational mistakes are left to a checker, because a plan can be geometrically valid and still have a bedroom nobody can enter.
+The project splits the problem in two. Geometric mistakes are removed by construction. The author does not write the walls that bound a room: rooms claim cells of a grid, and the compiler derives those walls, their thicknesses, the areas and the access between rooms. Only a partition, a wall that stands inside a room without dividing it, is written directly, and it is placed in the same way as furniture. Relational mistakes are left to a checker, because a plan can be geometrically valid and still have a bedroom nobody can enter.
 
 <p class="pullquote">The interesting part of PlanDL was never its syntax. It was the grid, the rooms between grid lines, and the checks that say what is wrong with a home and what to write instead.</p>
 
