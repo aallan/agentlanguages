@@ -68,7 +68,7 @@ Faber is a language for coding agents to write and for humans to read. The synta
 
 English is the default public surface, and the project reports those keywords were not picked by taste: it describes a council of different models choosing each English keyword for the most stable, highest-probability hit on that semantic concept, so the locale agents meet first is the one they already want to emit.
 
-HIR is what makes the second half work across languages. The compiler holds one analysed program. A `.fab` file is a rendering into a reader locale — English by default, also German, Thai, Simplified and Traditional Chinese, Arabic, Vietnamese, Hindi. Someone who thinks in Thai can talk to their model in Thai, read the program in Thai, write the program in Thai, and it still compiles. Keywords and primitive type names change; identifiers and structural glyphs do not. Meaning does not fork.
+HIR is what makes the second half work across languages. The compiler holds one analysed program. A `.fab` file is a rendering into one of 14 reader locales. English is the default, and the others include German, Spanish, French, Latin, Russian, Arabic, Hebrew, Hindi, Thai, Vietnamese, and Simplified and Traditional Chinese. Someone who thinks in Thai can talk to their model in Thai, read the program in Thai, write the program in Thai, and it still compiles. Keywords and primitive type names change; identifiers and structural glyphs do not. Meaning does not fork.
 
 <p class="pullquote">Agents write it. Humans read it. English is the high-probability default; the locale is theirs; the meaning is one program.</p>
 
@@ -108,6 +108,8 @@ Declarations are type-first (`let matrix&lt;f32, [3, 2]&gt; left`, not `left: Ma
 A working `faber` CLI ships as tagged release archives on `faberlang/releases`, built for macOS arm64 and Linux x64. Since October 2026 the compiler front end, the MIR reference runner, the standard library and the grammar are published in `faberlang/faber` under Apache-2.0 OR MIT. Faber is open-core: several code generators (Rust, Go, TypeScript, Swift, LLVM, WebAssembly, the GPU targets) still ship only in the official binary, and the repository README states each target's measured pass rate against the reference runner. The project is explicitly experimental through version 1, with breaking changes in minor releases. Public GitHub organisation `faberlang` holds the open surface; the Haskell project at `faber-lang/faber` is unrelated.
 
 The strain under real use is the usual early-language one, plus a specific honesty gap: the tensor and inference *surface* is large (Gradus is a substantial Faber library) while device residency and GPU execution remain compiler and host concerns. A catalogue reader should not take the glyph surface as a shipped serving product.
+
+The project's introductory paper, [Introducing Faber: A Post-Keyboard Language for Automated Authorship and Human Review](https://faberlang.org/papers/00-introducing-faber/), sets out the design.
 
 ## Agent tooling.
 
