@@ -1,7 +1,7 @@
 ---
 name: Tane
 camp: syntactic
-spans_camps: [verification]
+spans_camps: []
 one_liner: "A statically typed S-expression language whose entire specification fits in a one-page SKILL.md, compiling to WASI Preview 1 WebAssembly with a seeded deterministic simulator and headless framebuffer capture."
 url: https://github.com/moli-green/tane
 repo: moli-green/tane
@@ -13,7 +13,7 @@ license: MIT
 maturity: working_compiler
 date_appeared: 2026-12
 agent_tooling:
-  - SKILL.md (one-page ~80-line language specification)
+  - SKILL.md (the whole language specification in 82 lines)
   - Structured JSON diagnostics (--json on check, build, run, sim, test)
   - Deterministic multi-seed runner (tane sim, tane test --seeds, tane snapshot)
   - Headless framebuffer renderer (tane frame --png --ascii --json)
@@ -30,7 +30,7 @@ crossrefs:
   - slug: truss
     name: Truss
     camp: verification
-    relation: "Same premise that agents author the code, opposite bet on where token budget goes. Truss spends authoring tokens on formal contracts and replayable package proofs; Tane omits formal proofs in favour of a one-page S-expression grammar and rapid seeded WASI simulation."
+    relation: "Same premise that agents author the code, opposite choice about where the tokens go. Truss spends authoring tokens on formal contracts and replayable package proofs; Tane omits formal proofs in favour of a one-page S-expression grammar and rapid seeded WASI simulation."
   - slug: rattle
     name: Rattle
     camp: verification
@@ -46,11 +46,11 @@ history:
 
 ## The thesis.
 
-Tane ("seed" in Japanese) starts from a pragmatic counterpoint to proof-heavy agent languages. Rather than assuming the agent must be constrained by formal contracts and proofs — which require humans to specify and audit exact contracts for stateful or interactive behaviour — Tane starts from trusting the agent and giving it a fast, deterministic environment in which it can simulate, test and visually inspect its own output. The entire language is kept small enough to fit in an ~80-line `SKILL.md` so an agent can load the whole specification in a single context read and write syntactically valid code without grammar drift.
+Tane ("seed" in Japanese) is a counterpoint to the proof-heavy agent languages. Formal contracts for stateful or interactive behaviour need a person to write them and check them. Tane trusts the agent instead and gives it a fast, deterministic environment in which to simulate, test and look at its own output. The whole language fits in an 82-line `SKILL.md`, so an agent can load the specification in one read.
 
 <p class="pullquote">The entire language fits in SKILL.md (~80 lines) so AI agents can read and write accurate code on the first try.</p>
 
-Because every Tane program compiles to standard WASI Preview 1 WebAssembly (`wasm-encoder`), the exact same `.wasm` artefact executes under real OS clocks and entropy (`tane run`), inside a browser Canvas (`os/web/index.html`), or inside a seeded deterministic host (`wasmi`) that virtualises `random_get` and `clock_time_get`. The compiler therefore treats deterministic simulation, multi-seed assertion sweeps (`tane test --seeds 1..100`) and headless framebuffer capture (`tane frame`) as first-class verification primitives.
+Because every Tane program compiles to standard WASI Preview 1 WebAssembly (`wasm-encoder`), the exact same `.wasm` artefact executes under real OS clocks and entropy (`tane run`), inside a browser Canvas (`os/web/index.html`), or inside a seeded deterministic host (`wasmi`) that virtualises `random_get` and `clock_time_get`. Deterministic simulation, multi-seed assertion sweeps (`tane test --seeds 1..100`) and headless framebuffer capture (`tane frame`) are the toolchain's main checks. None of them is a proof.
 
 ## What it looks like.
 
@@ -85,13 +85,14 @@ Because every Tane program compiles to standard WASI Preview 1 WebAssembly (`was
 
 - **One-page S-expression grammar.** Pure prefix syntax eliminates operator-precedence ambiguity and keeps AST boundaries identical to parenthesis boundaries. Types are limited to `i64`, `bool`, `str`, `unit`, bounds-checked `array` and `bytes`, `record` product types, and `enum` sum types with exhaustive `match`.
 - **Single binary across real, browser and seeded WASI hosts.** `tane sim --seed N` and `tane test --seeds 1..100` run the compiled `.wasm` through a deterministic `wasmi` host where `random_get` uses a seeded SplitMix64 stream and `clock_time_get` advances a virtual clock, hashing stdout for golden snapshot checks (`tane snapshot`).
-- **Headless visual verification (`tane frame`).** For graphical or interactive Wasm programs exporting framebuffer hooks (`os-fb-ptr`, `os-step`, `os-render`), `tane frame` drives scripted text and key inputs deterministically, hashes the 320×200 RGBA framebuffer, and writes scaled PNGs or 80×25 ASCII dumps with zero browser or HTTP server overhead.
-- **Honest scope and current strains.** Linear memory uses a bump allocator with no garbage collector, so long-running programs must pre-allocate buffers into globals to avoid OOM traps. There is no floating-point primitive (`i64` fixed-point is used for physics and trigonometry), the standard library is minimal (`std/str.tane`), and deeply nested S-expression control flow can still trigger parenthesis-balancing errors when edited as plain text without an S-expression-aware editor.
+- **Headless visual verification (`tane frame`).** For graphical or interactive Wasm programs exporting framebuffer hooks (`os-fb-ptr`, `os-step`, `os-render`), `tane frame` drives scripted text and key inputs deterministically, hashes the 320×200 RGBA framebuffer, and writes scaled PNGs or 80×25 ASCII dumps without a browser or an HTTP server.
 
 ## Maturity.
 
 The repository ships a working Rust compiler (`src/sexpr.rs`, `src/ast.rs`, `src/typecheck.rs`, `src/codegen.rs`) emitting WASI Preview 1 `.wasm` directly via `wasm-encoder`, plus a deterministic `wasmi` runtime (`src/runtime.rs`, `src/frame.rs`). The codebase exercises the compiler with **TaneOS**, a 320×200 RGBA framebuffer mini-OS containing an interactive shell, bitmap font renderer, retro synth SFX queue and six playable applications (space shooter, LoRa mesh flooding simulator, seeded roguelike with raycast FOV, reaction-diffusion ecosystem, scrolling platformer and horizontal bullet-hell shooter), alongside headless playtester bots (`os/tests/`) and an active-learning black-box deduction game (`games/blackbox.tane`). GitHub Actions CI runs `tane test`, `tane sim` and `tane frame` on every push.
 
+Where it strains: linear memory uses a bump allocator with no garbage collector, so a long-running program must pre-allocate its buffers in globals to avoid running out of memory. There is no floating-point type, and TaneOS uses `i64` fixed point for physics and trigonometry. The standard library is one file (`std/str.tane`). Deeply nested control flow can still unbalance the parentheses when an agent edits it as plain text rather than through `tane-ed`. The repository was published on 25 December 2026 as a single commit.
+
 ## Agent tooling.
 
-`SKILL.md` documents the full language in ~80 lines. Every compiler subcommand (`check`, `build`, `run`, `sim`, `test`, `frame`) supports `--json` for machine-readable diagnostics and simulation reports. The repository also includes `tane-ed` (`src/bin/tane-ed.rs`), an S-expression AST editor with top-level outlines, content-hash anchors and parenthesis validation, designed so agents can patch individual definitions without breaking balanced forms.
+`SKILL.md` documents the full language in 82 lines. Every compiler subcommand (`check`, `build`, `run`, `sim`, `test`, `frame`) supports `--json` for machine-readable diagnostics and simulation reports. The repository also includes `tane-ed` (`src/bin/tane-ed.rs`), an S-expression AST editor with top-level outlines, content-hash anchors and parenthesis validation, designed so agents can patch individual definitions without breaking balanced forms.
