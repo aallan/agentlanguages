@@ -1,9 +1,9 @@
 ---
-name: Faber Romanus
+name: Faber
 camp: syntactic
 spans_camps: []
 one_liner: "Typed compute language designed for coding agents to author and for humans to read. Mechanical syntax; the project states its English keywords were chosen by a multi-model council for the most stable, highest-probability hit on each concept; other locales render the same HIR."
-url: https://faberlang.dev
+url: https://faberlang.org
 repo: faberlang/faber
 paper: null
 author: Ian Zepp
@@ -19,11 +19,11 @@ agent_tooling:
   - Markdown agent guide under /agents/
   - faber explain for glyphs, keywords, and diagnostic codes
 key_idea: |
-  Faber Romanus is built for a split audience. Coding agents write the source;
+  Faber is built for a split audience. Coding agents write the source;
   humans read it. The surface is mechanical and predictable — type-first
   declarations, sealed keywords, math glyphs for tensor work — so a model
   can emit it without inventing syntax. Humans are not expected to type
-  · ⊗ ⊙. Latin is the canonical lexical identity. The project states the
+  · ⊗ ⊙. The project states the
   English locale was chosen keyword-by-keyword by a council of different
   models for the most stable, highest-probability hit on each concept, so
   the default public surface is the one models already want to emit. HIR is the program: a
@@ -64,11 +64,11 @@ history:
 
 ## The thesis.
 
-Faber Romanus is a language for coding agents to write and for humans to read. The syntax is deliberately mechanical: type-first bindings, one locale pack per file, a small glyph set for tensor work, no mixed-language spellings. A model is supposed to emit that surface without guessing. A person is supposed to read the result, not sit and type `·` and `⊗`.
+Faber is a language for coding agents to write and for humans to read. The syntax is deliberately mechanical: type-first bindings, one locale pack per file, a small glyph set for tensor work, no mixed-language spellings. A model is supposed to emit that surface without guessing. A person is supposed to read the result, not sit and type `·` and `⊗`.
 
-Latin is the canonical lexical identity — the compiler's interchange, not a costume and not the required writing language. English is the default public surface, and the project reports those keywords were not picked by taste: it describes a council of different models choosing each English keyword for the most stable, highest-probability hit on that semantic concept, so the locale agents meet first is the one they already want to emit.
+English is the default public surface, and the project reports those keywords were not picked by taste: it describes a council of different models choosing each English keyword for the most stable, highest-probability hit on that semantic concept, so the locale agents meet first is the one they already want to emit.
 
-HIR is what makes the second half work across languages. The compiler holds one analysed program. A `.fab` file is a rendering into a reader locale — English by default, also Latin, Thai, Simplified and Traditional Chinese, Arabic, Vietnamese, Hindi. Someone who thinks in Thai can talk to their model in Thai, read the program in Thai, write the program in Thai, and it still compiles. Keywords and primitive type names change; identifiers and structural glyphs do not. Meaning does not fork.
+HIR is what makes the second half work across languages. The compiler holds one analysed program. A `.fab` file is a rendering into one of 14 reader locales. English is the default, and the others include German, Spanish, French, Latin, Russian, Arabic, Hebrew, Hindi, Thai, Vietnamese, and Simplified and Traditional Chinese. Someone who thinks in Thai can talk to their model in Thai, read the program in Thai, write the program in Thai, and it still compiles. Keywords and primitive type names change; identifiers and structural glyphs do not. Meaning does not fork.
 
 <p class="pullquote">Agents write it. Humans read it. English is the high-probability default; the locale is theirs; the meaning is one program.</p>
 
@@ -91,24 +91,26 @@ The same HIR then projects onto measured compilation targets. Application lowers
   <p class="caption">English reader surface. Those keywords were chosen for model probability, not human fashion. The same HIR renders into Thai or Chinese; a human reads their keywords, an agent emits the sealed pack, the matmul glyph and the names stay put.</p>
 </div>
 
-Declarations are type-first (`let matrix&lt;f32, [3, 2]&gt; left`, not `left: Matrix`); shapes are part of the type, so a mismatch is a compile error. Runtime binds use `←`. Tensor work that is a nested index walk in ordinary code is a glyph or a method: `·` matmul, `⊗` outer product, `⊙` Hadamard, `↦` convert, `.mean()` / `.sum()` for reductions. Locales are sealed: `fn` and `functio` do not mix in one file.
+Declarations are type-first (`let matrix&lt;f32, [3, 2]&gt; left`, not `left: Matrix`); shapes are part of the type, so a mismatch is a compile error. Runtime binds use `←`. Tensor work that is a nested index walk in ordinary code is a glyph or a method: `·` matmul, `⊗` outer product, `⊙` Hadamard, `↦` convert, `.mean()` / `.sum()` for reductions. Locales are sealed: `fn` and `funktion` do not mix in one file.
 
 ## Distinctive moves.
 
 - **Agents author; humans read.** The surface is mechanical so a model can emit it. Glyphs are for the agent and the reader, not for a human to hunt on a keyboard.
-- **English keywords chosen for model probability.** Latin is canonical interchange. The project states the English locale was set keyword-by-keyword by a council of different models for the most stable, highest-probability hit on each concept.
+- **English keywords chosen for model probability.** The project states the English locale was set keyword-by-keyword by a council of different models for the most stable, highest-probability hit on each concept.
 - **Native-language loop through HIR.** Speak to the model in Chinese or Thai, write and read the `.fab` in that locale, compile the same program.
-- **Sealed reader packs.** One locale per file. English is the default writing surface; Latin is the interchange template, not a required writing language.
+- **Sealed reader packs.** One locale per file. English is the default writing surface.
 - **Predictable tensor surface.** Rank-aware operators carry shape contracts into typechecking (inner-dimension unification on `·`, identical-shape on `⊙`).
-- **Agent-facing docs shipped with the product.** `faberlang.dev/llms.txt`, a skills catalogue, and `faber explain` for glyphs, keywords and diagnostic codes.
+- **Agent-facing docs shipped with the product.** `faberlang.org/llms.txt`, a skills catalogue, and `faber explain` for glyphs, keywords and diagnostic codes.
 - **Honest capability ladder.** Reader-localised source is shipped. Bounded Metal/CUDA training is proven. Device GPU inference and multi-device execution are not current product claims. Version 1 is experimental; stability is a version 2 claim.
 
 ## Maturity.
 
-A working `faber` CLI ships as tagged release archives on `faberlang/releases`, built for macOS arm64 and Linux x64. Since October 2026 the compiler front end, the MIR reference runner, the standard library and the grammar are open source in `faberlang/faber` under Apache-2.0 OR MIT. Several code generators (Rust, Go, TypeScript, Swift, LLVM, WebAssembly, the GPU targets) still ship only in the official binary, and the repository README states each target's measured pass rate against the reference runner. The project is explicitly experimental through version 1, with breaking changes in minor releases. Public GitHub organisation `faberlang` holds the open surface; the Haskell project at `faber-lang/faber` is unrelated.
+A working `faber` CLI ships as tagged release archives on `faberlang/releases`, built for macOS arm64 and Linux x64. Since October 2026 the compiler front end, the MIR reference runner, the standard library and the grammar are published in `faberlang/faber` under Apache-2.0 OR MIT. Faber is open-core: several code generators (Rust, Go, TypeScript, Swift, LLVM, WebAssembly, the GPU targets) still ship only in the official binary, and the repository README states each target's measured pass rate against the reference runner. The project is explicitly experimental through version 1, with breaking changes in minor releases. Public GitHub organisation `faberlang` holds the open surface; the Haskell project at `faber-lang/faber` is unrelated.
 
 The strain under real use is the usual early-language one, plus a specific honesty gap: the tensor and inference *surface* is large (Gradus is a substantial Faber library) while device residency and GPU execution remain compiler and host concerns. A catalogue reader should not take the glyph surface as a shipped serving product.
 
+The project's introductory paper, [Introducing Faber: A Post-Keyboard Language for Automated Authorship and Human Review](https://faberlang.org/papers/00-introducing-faber/), sets out the design.
+
 ## Agent tooling.
 
-`https://faberlang.dev/llms.txt` is the machine index; `llms-full.txt` is the expanded map. The site publishes an agent guide at `/agents/` and skills for install, language, packages and corpus. `faber explain` answers glyphs, keywords, grammar terms and diagnostic codes. The inclusion claim is the design intent — agents as authors of a locale-rendered, mechanically predictable HIR, with an English keyword surface chosen for model probability — plus that shipped tooling, not a runtime chatbot wrapped around another language.
+`https://faberlang.org/llms.txt` is the machine index; `llms-full.txt` is the expanded map. The site publishes an agent guide at `/agents/` and skills for install, language, packages and corpus. `faber explain` answers glyphs, keywords, grammar terms and diagnostic codes. The inclusion claim is the design intent — agents as authors of a locale-rendered, mechanically predictable HIR, with an English keyword surface chosen for model probability — plus that shipped tooling, not a runtime chatbot wrapped around another language.
