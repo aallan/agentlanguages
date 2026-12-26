@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
+import { activityFor } from '../lib/activity';
 
 // llms-full.txt — every entry concatenated into one file.
 //
@@ -85,7 +86,7 @@ export const GET: APIRoute = async ({ site }) => {
   lines.push('');
   lines.push(`This file is the full-text companion to the short index at https://agentlanguages.dev/llms.txt — included here so that an agent that wants the entire catalogue can fetch it in one HTTP round-trip rather than ${trackedCount + 1} (homepage + one per entry).`);
   lines.push('');
-  lines.push('Each entry below carries a `## Name` heading and a metadata block (camp, author, implementation language, compilation target, licence, first seen, maturity, site, repo, paper, agent tooling) followed by the editorial prose and, where present, design-DNA cross-references and timeline events.');
+  lines.push('Each entry below carries a `## Name` heading, an Inactive or Archived notice where the repository has gone quiet, and a metadata block (camp, author, implementation language, compilation target, licence, first seen, maturity, site, repo, paper, agent tooling) followed by the editorial prose and, where present, design-DNA cross-references and timeline events.');
   lines.push('');
   lines.push('Originally catalogued in a post "Three camps alike in dignity" (https://negroniventurestudios.com/2026/05/20/three-camps-alike-in-dignity/) written for the Negroni Venture Studios blog. Maintained by Alasdair Allan.');
   lines.push('');
@@ -111,6 +112,11 @@ export const GET: APIRoute = async ({ site }) => {
       lines.push('');
       lines.push(`> ${data.one_liner}`);
       lines.push('');
+      const activity = activityFor(data.repo);
+      if (activity) {
+        lines.push(`**${activity.badge}.** ${activity.notice}`);
+        lines.push('');
+      }
       lines.push(`**Camp:** ${campLabel[data.camp]}`);
       if (data.spans_camps && data.spans_camps.length > 0) {
         lines.push(`**Also spans:** ${data.spans_camps.map((c) => campLabel[c]).join(', ')}`);

@@ -2,9 +2,14 @@
 import { getCollection, render } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import { validateCrossrefs } from '../../lib/validate-crossrefs';
+import { activityFor } from '../../lib/activity';
 
 export async function getStaticPaths() {
   const languages = await getCollection('languages');
+  // Fails the build on a crossref slug that names no entry. Runs here because
+  // this is where the whole collection is in hand, before the body filter.
+  validateCrossrefs(languages);
   // Only generate detail pages for entries with a non-empty body.
   return languages
     .filter((l) => (l.body ?? '').trim().length > 0)
@@ -46,6 +51,8 @@ const longMonths = [
 const [year, month] = data.date_appeared.split('-');
 const firstSeen = `${longMonths[parseInt(month, 10) - 1]} ${year}`;
 
+const activity = activityFor(data.repo);
+
 const maturityLong: Record<typeof data.maturity, string> = {
   thought_experiment: 'thought experiment',
   research_paper: 'research paper',
@@ -73,11 +80,46 @@ const next = detailIdx >= 0 && detailIdx < withDetail.length - 1 ? withDetail[de
 const siteHost = (() => {
   try { return new URL(data.url).hostname; } catch { return data.url; }
 })();
+
+// Schema.org JSON-LD. The page is an Article about a piece of software, so
+// the editorial framing is the Article and the language sits under `about`.
+//
+// No `datePublished`: we do not record when an entry was added, and
+// `date_appeared` is when the *language* appeared, which is a different fact.
+// It belongs on the software instead, as `dateCreated`.
+//
+// `about.author` is deliberately absent. Schema.org types `author` as
+// Person or Organization, and the frontmatter field is free text covering
+// both ("escapeboy", "Chris Tate and Matt Van Horn / Vercel Labs"), so there
+// is no way to classify it correctly at build time. It stays visible in the
+// page and the markdown companion rather than being emitted mistyped here.
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: `${data.name} — agentlanguages.dev`,
+  description: data.one_liner,
+  url: new URL(Astro.url.pathname, Astro.site).toString(),
+  inLanguage: 'en',
+  author: { '@type': 'Organization', name: 'agentlanguages.dev', url: 'https://agentlanguages.dev' },
+  publisher: { '@type': 'Organization', name: 'agentlanguages.dev', url: 'https://agentlanguages.dev' },
+  isPartOf: { '@type': 'CollectionPage', name: 'agentlanguages.dev', url: 'https://agentlanguages.dev' },
+  about: {
+    '@type': 'SoftwareSourceCode',
+    name: data.name,
+    description: data.one_liner,
+    url: data.url,
+    ...(data.repo ? { codeRepository: `https://github.com/${data.repo}` } : {}),
+    ...(data.implementation_language ? { programmingLanguage: data.implementation_language } : {}),
+    ...(data.license ? { license: data.license } : {}),
+    ...(data.date_appeared ? { dateCreated: data.date_appeared } : {}),
+  },
+};
 ---
 <Base
   title={`${data.name} — agentlanguages.dev`}
   description={data.one_liner}
   campAccent={data.camp}
+  jsonLd={jsonLd}
 >
   <div class="col col-full">
     <div class="breadcrumb">
@@ -99,6 +141,13 @@ const siteHost = (() => {
       </div>
       <h1>{data.name}.</h1>
       <p class="one-liner">{data.one_liner}</p>
+
+      {activity && (
+        <div class={`activity-notice activity-${activity.kind}`} role="note">
+          <span class="activity-badge">{activity.badge}</span>
+          <p>{activity.notice}</p>
+        </div>
+      )}
 
       <div class="metaprops">
         <div class="metaprop"><span class="key">author</span><span class="val">{data.author}</span></div>

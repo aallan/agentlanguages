@@ -3,8 +3,8 @@ name: Codex
 camp: verification
 spans_camps: [orchestration]
 one_liner: "Self-hosting literate language on bare-metal x86-64: dependent, linear, and effect types, proof blocks, hard real-time enforcement, and a byte-identical fixed point as the acceptance gate for every change. Authored and maintained end-to-end by AI agents."
-url: https://github.com/damiant3/NewRepository
-repo: damiant3/NewRepository
+url: https://github.com/damiant3/Cobblestone
+repo: damiant3/Cobblestone
 paper: null
 author: Damian Tedrow (with a multi-agent AI team)
 implementation_language: Codex (self-hosted; the bootstrap reference compiler is retired)

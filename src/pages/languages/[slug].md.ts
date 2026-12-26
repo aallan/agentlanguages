@@ -1,6 +1,7 @@
 import type { APIRoute, GetStaticPaths } from 'astro';
 import { getCollection } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
+import { activityFor } from '../../lib/activity';
 
 // Markdown companion for every catalogue entry.
 //
@@ -64,6 +65,11 @@ export const GET: APIRoute = ({ props, site }) => {
   lines.push('');
   lines.push(`> ${data.one_liner}`);
   lines.push('');
+  const activity = activityFor(data.repo);
+  if (activity) {
+    lines.push(`**${activity.badge}.** ${activity.notice}`);
+    lines.push('');
+  }
   lines.push(`**Camp:** ${campLabel[data.camp]}`);
   if (data.spans_camps && data.spans_camps.length > 0) {
     lines.push(`**Also spans:** ${data.spans_camps.map((c) => campLabel[c]).join(', ')}`);

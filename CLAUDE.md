@@ -12,7 +12,7 @@ this document useful as a map of how things fit together.
 A community-edited catalogue of programming languages designed for AI agents
 to *author* code. It is **not** a Vera marketing site (`veralang.dev`) or a
 Negroni Venture Studios product. It is a neutral directory that catalogues
-Vera alongside three dozen other languages with the same metadata format, organised
+Vera alongside dozens of other languages with the same metadata format, organised
 around three philosophical camps (Syntactic, Verification, Orchestration)
 plus Adjacent and Unclassified.
 
@@ -31,8 +31,9 @@ CC BY 4.0 for content.
 - **Framework:** Astro 7.x, static-output. No JS framework. Vanilla JS only
   for the theme toggle.
 - **Content:** A single content collection at `src/content/languages/*.md`,
-  schema-validated by Zod in `src/content.config.ts`. Each MDX file is one
-  language entry; frontmatter is required, body is optional.
+  schema-validated by Zod in `src/content.config.ts`. Each Markdown file is
+  one language entry; frontmatter is required, body is optional. There are no
+  `.mdx` files, and no MDX integration.
 - **Pages:**
   - `src/pages/index.astro` — homepage
   - `src/pages/languages/[slug].astro` — detail pages (only rendered for
@@ -48,10 +49,16 @@ CC BY 4.0 for content.
 - **Shared editorial prose:** `src/data/homepage-copy.ts` exports the
   Three Camps narrative and methodology copy as a single source of truth;
   both the HTML page and the markdown companion import it.
-- **Star counts:** Baked in at build time from `src/data/stars.json`,
-  refreshed weekly by `.github/workflows/refresh-stars.yml`. **No** live
-  GitHub API calls from the site.
-- **Deploy:** GitHub Pages, served from the `gh-pages` branch. The
+- **Star counts and activity:** Baked in at build time from
+  `src/data/stars.json`, refreshed weekly by
+  `.github/workflows/refresh-stars.yml`. Each record also holds `archived`
+  and `last_commit` (the newest commit on the default branch).
+  `src/lib/activity.ts` turns those into the activity label (see below).
+  **No** live GitHub API calls from the site.
+- **Deploy:** GitHub Pages, built and published by Actions rather than served
+  from a branch. Pages is set to `build_type: workflow`, so `dist/` is uploaded
+  as an artifact and deployed straight from the run; there is no `gh-pages`
+  branch, and `main` is the only branch the repository carries. The
   `.github/workflows/deploy.yml` workflow runs on every push to `main` and
   also via `workflow_run` after the stars refresh completes (so weekly
   refreshes propagate without a separate human-driven deploy).
@@ -68,7 +75,7 @@ origin. The pattern is modelled on
 - **`/robots.txt`** — All agents welcome. Points at `/sitemap.xml`.
 - **`/llms.txt`** — Short index following the llmstxt.org spec. Grouped by
   camp; each entry has its one-liner and a link to its `.md` companion.
-- **`/llms-full.txt`** — Every entry concatenated into one file (~150 KB).
+- **`/llms-full.txt`** — Every entry concatenated into one file (around 600 KB as of December 2026).
   An agent that wants the entire catalogue can fetch it in one round-trip
   rather than once per entry.
 - **`/index.md`** — Markdown companion to the homepage (Three Camps
@@ -159,6 +166,24 @@ Preserved from veralang.dev for visual lineage.
 4. Star counts populate on the next Monday cron, or trigger immediately
    via `gh workflow run "Refresh star counts"`.
 
+### Quiet and archived projects
+
+Entries are never removed because a project has gone quiet. An entry comes
+out only if its author deletes the repository or the site the entry links
+to. Instead, `activityFor()` in `src/lib/activity.ts` marks an entry
+"Archived" when its repository is archived, or "Inactive" when it has had no
+commit for six months. The status is deliberately prominent: a badge and a
+tinted card on the homepage, a notice box above the metadata on the detail
+page, and a bold line straight after the one-liner in the markdown
+companion, `llms.txt`, `llms-full.txt` and `index.md`. The colour is the
+`--inactive` token in `global.css`, outside the camp palette. The status
+clears itself at the next weekly refresh if commits resume. Entries without
+a `repo:` never get one.
+
+The homepage anchors and the camp prose in `homepage-copy.ts` should point
+at active projects. Check them against the labels when the catalogue
+changes.
+
 ### Refreshing stars manually
 
 ```sh
@@ -189,7 +214,7 @@ same deploy. It only changes *how the change lands*: branch → PR → review
 
 ### Editorial reword
 
-Most editorial copy is dynamic. A change to a language MDX cascades to
+Most editorial copy is dynamic. A change to a language entry cascades to
 HTML detail page, markdown companion, llms.txt entry, llms-full.txt block,
 homepage card, and sitemap automatically on the next build.
 
@@ -320,14 +345,17 @@ and the fingerprints do not distinguish them. To tell which, look at the
 entry's source:
 
 - Source has `class="code-sample"` and a blank line inside the `<pre>` —
-  the parser break described above. Fix with `<!-- -->`. Tracked in issue #40.
+  the parser break described above. Fix with `<!-- -->`. Issue #40 fixed
+  every existing case.
 - Source has a markdown fence (```` ```tacit ````, ```` ```text ````) and no
   `class="code-sample"` — never converted to the hand-tuned pattern, so Shiki
-  handles it and there are no hand-tuned colours. Tracked in issue #5.
+  handles it and there are no hand-tuned colours. Issue #5 converted every
+  existing case.
 
 Both routes leave Shiki's fingerprints in the output, so a hit on the sweep
 is not by itself evidence of the blank-line bug. Check the source before
-concluding which one you have.
+concluding which one you have. Both issues are closed and the sweep came
+back empty in December 2026, so a hit now comes from a new or edited entry.
 
 ---
 
@@ -352,11 +380,32 @@ npm run preview  # serves the built site
   triggers (GitHub's anti-recursion guard); without it, the weekly
   stars refresh would land but never deploy.
 - **`refresh-stars.yml`** runs Mondays 06:00 UTC, or on
-  `workflow_dispatch`. Reads `repo:` fields from MDX frontmatter, calls
+  `workflow_dispatch`. Reads `repo:` fields from entry frontmatter, calls
   the GitHub REST API, writes `src/data/stars.json`. Commits the file
   as `github-actions[bot]` only if it changed.
-- Both workflows opt into Node 24 via `FORCE_JAVASCRIPT_ACTIONS_TO_NODE24`
-  ahead of GitHub's deprecation timeline for Node 20.
+- Both workflows run on Node 24 because every action they use declares
+  `node24` itself. They used to force it with
+  `FORCE_JAVASCRIPT_ACTIONS_TO_NODE24`, set ahead of GitHub's move off
+  Node 20; #37 removed it once the action majors made it a no-op. Do not
+  add it back.
+- **`engines` is advisory to npm, so a Node floor fails the build rather
+  than the install.** Astro 7.4.2 raised `engines.node` from `>=22.12.0` to
+  `>=22.23.4`. `npm ci` warns and carries on, because npm enforces `engines`
+  only under `engine-strict=true`:
+
+  ```
+  npm warn EBADENGINE   required: { node: '>=22.23.4' },
+  npm warn EBADENGINE   current: { node: 'v22.23.3', npm: '10.9.9' }
+  ```
+
+  `astro build` then exits 1 with "Node.js vX is not supported by Astro!".
+  That is what broke the deploy on #81: the runner's `node-version: '22'`
+  resolved to 22.23.3, one patch short. `deploy.yml` now pins
+  `node-version: '24'` to stay well clear, and `package.json` records the
+  floor. A local build will not reproduce this unless your own Node is
+  below the floor, so when a build fails in CI and passes locally, read the
+  run's EBADENGINE lines before anything else; they name the required and
+  current versions outright.
 
 ---
 
@@ -365,13 +414,24 @@ npm run preview  # serves the built site
 A live list is at `/llms.txt`, and `languages.length` is the only count
 worth quoting. Do not restate a total here; it goes stale within days.
 
-The shape as of August 2026, for orientation rather than as a fact to
-cite: Verification and Syntactic are close to each other and much larger
-than the rest, Orchestration is roughly half their size but the most
-internally varied, Unclassified holds a handful of entries with limited
-public evidence, and Adjacent has just Plumbing. Verification carries the
-most mature implementations. Vera, Magpie, and Boruna anchor the three
-camps' detail-page treatments on the homepage.
+The shape as of December 2026, for orientation rather than as a fact to
+cite: Verification is the largest camp, Syntactic is about two-thirds its
+size, and Orchestration is much smaller than either but the most internally
+varied. Unclassified holds a handful of entries with limited public
+evidence, and Adjacent holds Plumbing and Marsha. Verification has the most working
+compilers; the one production-ready entry, Hot, is in Orchestration. Secondary
+camps are common: more than half the syntactic entries list verification in
+`spans_camps`. Edict, Vera and Boruna anchor the syntactic,
+verification and orchestration camps on the homepage. The anchors are set by
+the `findById` calls in `src/pages/index.astro`, which is the place to check
+rather than this sentence.
+
+The homepage camp prose in `src/data/homepage-copy.ts` makes claims about
+this shape: which camp has the most working compilers, which overlaps the
+others, and which entries stand out. New entries can make those claims false
+without touching the file, so re-read it against the distribution when the
+catalogue grows. Entry bodies make the same kind of claim ("no other entry",
+"the most mature project in the catalogue") and go stale the same way.
 
 To get the current distribution rather than trusting this paragraph:
 

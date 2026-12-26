@@ -49,11 +49,11 @@ The distinctive move is what NERD does *not* ship: no type system, no error unio
 repeat n times as i
   if i mod 15 eq zero out "FizzBuzz" else if i mod three eq zero out "Fizz" else if i mod five eq zero out "Buzz" else out i
 done
-
+<!-- -->
 fn main
 call fizzbuzz 15</pre>
   </div>
-  <p class="caption">Every operator is a word: <code>mod</code>, <code>eq</code>, <code>repeat</code>, <code>done</code>. No braces, no semicolons, no <code>+</code>/<code>==</code>.</p>
+  <p class="caption">Every operator is a word: <code>mod</code>, <code>eq</code>, <code>repeat</code>, <code>done</code>. No braces, no semicolons, no <code>+</code>/<code>==</code>. Statements are delimited by line rather than by punctuation, so a conditional chain has nowhere to break: the <code>if</code> above runs to 124 characters and scrolls sideways. This sample is <code>examples/fizzbuzz.nerd</code> from the repository, unaltered.</p>
 </div>
 
 ## Distinctive moves.
@@ -66,7 +66,7 @@ call fizzbuzz 15</pre>
 
 ## Maturity.
 
-Working compiler, Apache-2.0, 135 stars and two contributors, 30 commits, five tagged releases (latest v0.1.4, Jan 2026). The README labels itself "🚧 Early days" and warns the implementation might change completely. Native binaries for macOS-arm64 and static Linux are checked into the repo alongside source.
+Working compiler, Apache-2.0, two contributors, 30 commits, five tagged releases (latest v0.1.4, Jan 2026). The README labels itself "🚧 Early days" and warns the implementation might change completely. Native binaries for macOS-arm64 and static Linux are checked into the repo alongside source.
 
 ## Agent tooling.
 

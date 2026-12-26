@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
-"""Refresh GitHub star/fork counts for all catalogued languages.
+"""Refresh GitHub star counts and activity for all catalogued languages.
 
 Reads `repo:` fields from src/content/languages/*.md, calls the GitHub REST
-API for each, and writes src/data/stars.json. If the API call fails for a
-given repo, the previous value (if any) is preserved so the site doesn't
-regress to "—" on a transient network blip.
+API for each, and writes src/data/stars.json. Each record holds the star and
+fork counts, whether the repository is archived, and the date of the latest
+commit on its default branch. The site uses the last two to label entries
+whose repository is archived or has gone quiet (see src/lib/activity.ts).
+
+If the API call fails for a given repo, the previous value (if any) is
+preserved so the site doesn't regress to "—" on a transient network blip.
 
 Local setup (Homebrew Python refuses pip installs at the system level under
 PEP 668, so we use a project-local venv created by scripts/setup.sh):
@@ -57,8 +61,8 @@ def collect_repos() -> list[str]:
     return repos
 
 
-def fetch_repo(repo: str, token: str | None) -> dict | None:
-    url = f"https://api.github.com/repos/{repo}"
+def api_get(path: str, token: str | None, label: str):
+    url = f"https://api.github.com/{path}"
     headers = {
         "Accept": "application/vnd.github+json",
         "User-Agent": "agentlanguages-stars-refresh",
@@ -68,18 +72,44 @@ def fetch_repo(repo: str, token: str | None) -> dict | None:
     req = urllib.request.Request(url, headers=headers)
     try:
         with urllib.request.urlopen(req, timeout=30) as resp:
-            payload = json.loads(resp.read())
+            return json.loads(resp.read())
     except urllib.error.HTTPError as exc:
-        print(f"  ! {repo}: HTTP {exc.code} ({exc.reason})", file=sys.stderr)
+        print(f"  ! {label}: HTTP {exc.code} ({exc.reason})", file=sys.stderr)
         return None
     except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
-        print(f"  ! {repo}: {exc}", file=sys.stderr)
+        print(f"  ! {label}: {exc}", file=sys.stderr)
         return None
-    return {
+
+
+def fetch_last_commit(repo: str, token: str | None) -> str | None:
+    """Date (YYYY-MM-DD) of the newest commit on the default branch.
+
+    Uses the committer date rather than `pushed_at`, which also moves when
+    someone pushes a tag or a branch other than the default one.
+    """
+    commits = api_get(f"repos/{repo}/commits?per_page=1", token, f"{repo} commits")
+    if not commits or not isinstance(commits, list):
+        return None
+    date = commits[0].get("commit", {}).get("committer", {}).get("date")
+    return date[:10] if isinstance(date, str) else None
+
+
+def fetch_repo(repo: str, token: str | None, previous: dict | None = None) -> dict | None:
+    payload = api_get(f"repos/{repo}", token, repo)
+    if payload is None:
+        return None
+    last_commit = fetch_last_commit(repo, token)
+    if last_commit is None and previous:
+        last_commit = previous.get("last_commit")
+    record = {
         "stars": payload.get("stargazers_count", 0),
         "forks": payload.get("forks_count", 0),
+        "archived": bool(payload.get("archived", False)),
         "fetched_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
     }
+    if last_commit:
+        record["last_commit"] = last_commit
+    return record
 
 
 def load_existing() -> dict[str, dict]:
@@ -95,7 +125,7 @@ def main() -> int:
     token = os.environ.get("GITHUB_TOKEN")
     repos = collect_repos()
     print(
-        f"Refreshing stars for {len(repos)} repo(s)"
+        f"Refreshing stars and activity for {len(repos)} repo(s)"
         f"{' (authenticated)' if token else ' (unauthenticated)'}"
     )
 
@@ -105,7 +135,7 @@ def main() -> int:
 
     for repo in repos:
         print(f"  · {repo}")
-        result = fetch_repo(repo, token=token)
+        result = fetch_repo(repo, token=token, previous=existing.get(repo))
         if result is None:
             failures += 1
             if repo in existing:

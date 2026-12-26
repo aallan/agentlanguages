@@ -41,6 +41,6 @@ jobs:
             echo "No changes to stars.json — nothing to commit."
           else
             git add src/data/stars.json
-            git commit -m "chore: refresh GitHub star counts"
+            git commit -m "chore: refresh GitHub star counts and activity"
             git push
           fi

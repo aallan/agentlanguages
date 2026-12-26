@@ -3,8 +3,8 @@ name: Thermite
 camp: verification
 spans_camps: [syntactic]
 one_liner: "Contract-first language with mandatory req, ens, and fx clauses; Forge reports per-obligation assurance through Verus, bounded checking, runtime contracts, or Lean-checked reconstruction."
-url: https://github.com/dollspace-gay/Thermite
-repo: dollspace-gay/Thermite
+url: https://github.com/Corvidae-Coding-Projects/Thermite
+repo: Corvidae-Coding-Projects/Thermite
 paper: null
 author: dollspace-gay and maxinelevesque
 implementation_language: Rust and Lean 4
