@@ -1,7 +1,7 @@
 ---
 name: PlanDL
-camp: adjacent
-spans_camps: []
+camp: verification
+spans_camps: [syntactic]
 one_liner: "Domain-specific language for house floor plans, written as JSON on a rectangular grid. A checker tests the resolved plan as a home (reachable rooms, clear door swings, required fixtures) and reports each fault with the numbers to change."
 url: https://plandl.org
 repo: plandl/plandl
