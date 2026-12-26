@@ -21,7 +21,7 @@ agent_tooling:
   - "stebe compare for structural regressions between versions"
   - "stebe build and serve for native storyboards and layout inspection"
 key_idea: |
-  Agents can write UI slop. But Stebe won’t compile it until they fix it. Stebe shifts verification left by making navigation, effects and design rules explicit in the language. A sheet the user can’t dismiss, a request that can start again while it’s still pending and a declared colour pair with insufficient contrast in Dark Mode are all compile errors.
+  Stebe moves checks a reviewer would otherwise make on the running app into the compiler. Navigation, effects and design rules are explicit in the language. A sheet the user can’t dismiss, a request that can start again while it’s still pending and a declared colour pair with insufficient contrast in Dark Mode are all compile errors.
 ---
 
 ## The thesis.
