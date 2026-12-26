@@ -106,7 +106,7 @@ export const GET: APIRoute = async ({ site }) => {
   if (adjacent.length > 0 || unclassified.length > 0) {
     lines.push('### Adjacent & unclassified');
     lines.push('');
-    lines.push('Infrastructure that operates around these languages, or candidates that haven\'t shipped enough to classify.');
+    lines.push('Infrastructure around these languages, languages agents write that aren\'t programs, and candidates that haven\'t shipped enough to classify.');
     lines.push('');
     [...adjacent, ...unclassified].forEach((l) => lines.push(renderEntry(l)));
     lines.push('');

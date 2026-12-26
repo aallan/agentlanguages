@@ -68,7 +68,7 @@ export const GET: APIRoute = async ({ site }) => {
     {
       key: 'adjacent',
       label: 'Adjacent',
-      intro: 'Infrastructure that operates around agent-authored code rather than being authored by agents itself. These are wiring layers, runtime substrates, and tooling that the three-camp argument depends on but doesn\'t directly produce.',
+      intro: 'Related work outside the three camps. Most of it is infrastructure around agent-authored code: wiring layers, runtime substrates, and tooling that the three-camp argument depends on but doesn\'t directly produce. It also holds languages agents write that describe something other than a program.',
     },
     {
       key: 'unclassified',

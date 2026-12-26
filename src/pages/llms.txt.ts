@@ -79,7 +79,7 @@ export const GET: APIRoute = async ({ site }) => {
   if (adjacent.length > 0) {
     lines.push(`## Adjacent (${adjacent.length})`);
     lines.push('');
-    lines.push('Infrastructure that operates around agent-authored code rather than being authored by agents itself.');
+    lines.push('Related work outside the three camps: infrastructure around agent-authored code, and languages agents write that are not programs.');
     lines.push('');
     adjacent.forEach((l) => lines.push(renderEntry(l)));
     lines.push('');
