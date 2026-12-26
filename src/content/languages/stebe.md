@@ -2,7 +2,7 @@
 name: Stebe
 camp: verification
 spans_camps: [syntactic]
-one_liner: "Stebe is a UI language for coding agents with compile-time checks on design and behaviour, native SwiftUI output for iOS and a visual storyboard derived from the same source."
+one_liner: "Stebe lets coding agents write iOS interfaces with compiler-checked layout and navigation contracts, generating native SwiftUI and a storyboard from the same source."
 url: https://stebe-demo.jjpcodes.com
 repo: joshp123/stebe
 paper: null
@@ -15,61 +15,110 @@ date_appeared: "2026-12"
 agent_tooling:
   - SKILL.md
   - llms.txt
-  - "stebe sig, map and impact for source queries"
-  - "stebe check with diagnostic codes, traces and suggested fixes"
-  - "stebe compare for structural regressions"
+  - "stebe sig and map for searchable declarations and control bindings"
+  - "stebe impact for callers and entry points to shared editors"
+  - "stebe check for diagnostics, suggested fixes and counterexample traces"
+  - "stebe compare for structural changes between two versions"
   - "stebe build for compiled journeys, native storyboards and layout checks"
 key_idea: |
-  Stebe moves recurring design review decisions into the language. A designer chooses how a screen moves, but a motion declaration has no way to make saving a record depend on an animation finishing. The compiler checks behaviour independently of animation and derives the app, an agent-readable map and a visual storyboard from the same program.
+  An agent can rewrite a screen in one edit. Reviewing it can mean tracking down every place that opens it and trying every state in which a control might disappear. Stebe makes component contracts and navigation part of the language, so the compiler can check a change across the app and derive both a map for the agent and a storyboard for the developer.
 crossrefs:
+  - slug: hale
+    name: Hale
+    camp: verification
+    relation: "Both check paths through an assembled program. Hale can show how a message reaches a forbidden subscriber. Stebe can show the sequence of taps that opens a sheet with no declared way out."
+  - slug: sigil
+    name: Sigil
+    camp: verification
+    relation: "Both give the person reviewing an agent’s work a compiler-generated view of it. Sigil renders a module’s contracts as a specification. Stebe renders the native screens with sample data and gives the agent a map of the connections between them."
   - slug: canlang
     name: Canlang
     camp: syntactic
-    relation: "Both give an agent fewer descriptions of an application to keep in sync. Canlang derives browser forms and MCP tools from business operations. Stebe derives native views, a navigation map and a storyboard from UI declarations."
-  - slug: omega
-    name: Omega
-    camp: verification
-    relation: "Both ask reachability questions over state machines. Omega asks whether a library call can reach the filesystem through its dependencies. Stebe asks whether a sequence of taps and replies can leave a user with no way back."
+    relation: "Canlang derives a browser form and an MCP tool from one business operation. Stebe lets the author design the form, declare which parts a redesign must retain and bind its controls to operations implemented in Swift."
 ---
 
 ## The thesis.
 
-Stebe aims to make whole classes of UI mistakes impossible for a coding agent to express. For decisions that belong to the designer, it lets the author specify what must hold across changes. The designer chooses the palette, for instance, and the compiler checks declared colour pairs for contrast in both light and dark appearances.
+In Stebe’s [Reminders example](https://github.com/joshp123/stebe/tree/main/lang/examples/apple_reminders), seven places open the same editor. Suppose a coding agent tidies up the form and moves Delete Reminder inside the block that shows the date picker. Open a reminder with a due date and the button is there. Switch off Date and it disappears.
 
-The project calls this [shifting verification left](https://github.com/joshp123/stebe/blob/main/docs/WHY_STEBE.md). At its earliest, verification comes down to a choice of data type. Consider the three sheets, alert and confirmation dialogue in the Reminders example. Five independent Boolean flags would allow 32 combinations. Only six make sense for this flow, counting the case where nothing is presented. Stebe [generates a single optional Swift enum](https://github.com/joshp123/stebe/blob/main/lang/src/swift_machine_emit.blood) with five cases. The other 26 combinations have no representation.
+Swift’s type checker accepted that edit in the generated SwiftUI. Both layouts are valid views. The missing information is a design decision. The date picker may come and go, while the editor must always make room for Delete.
+
+Stebe treats that gap as a [language design problem](https://github.com/joshp123/stebe/blob/main/AGENTS.md). Before writing a UI test for an undated reminder, ask what would let the compiler catch the whole class of mistakes. Here the answer is a required slot. Declare it once and the compiler checks its placement every time an agent rewrites the form.
 
 ## What it looks like.
 
-Opening Today in Reminders involves two decisions. The [flow](https://github.com/joshp123/stebe/blob/main/lang/examples/apple_reminders/RemindersFlow.stebe) determines where the tap leads. The [design system](https://github.com/joshp123/stebe/blob/main/lang/examples/apple_reminders/DesignSystem.stebe) determines how the transition feels.
+In a `.stebe` module, the [sheet declaration](https://github.com/joshp123/stebe/blob/main/lang/examples/apple_reminders/ReminderInspectorSheet.stebe) says what the caller must supply and what the layout must contain.
 
 <div class="code-sample">
   <div class="code">
-<pre><span class="kw">export motion</span> cardSpring spring(response: <span class="num">0.35</span>, damping: <span class="num">0.82</span>) <span class="ct">reduced:</span> fade(<span class="num">0.18</span>);
-<span class="kw">action</span> openToday <span class="kw">from</span> overview { <span class="kw">push</span> todayList <span class="kw">with</span> motion.cardSpring; }</pre>
+<pre><span class="kw">export sheet</span> <span class="ty">ReminderInspectorSheet</span>(
+    draft: <span class="ty">Reminder</span>,
+    lists: [<span class="ty">ReminderList</span>],
+    onSave: <span class="kw">effect</span>(<span class="ty">Reminder</span>),
+    onDelete: <span class="kw">effect</span>(<span class="ty">String</span>),
+) <span class="ct">requires</span> {
+    <span class="kw">slot</span> titleFields;
+    <span class="kw">slot</span> scheduleFields;
+    <span class="kw">slot</span> detailFields;
+    <span class="kw">slot</span> <span class="sl">deleteAction</span>;
+    <span class="kw">slot</span> toolbarActions;
+}</pre>
   </div>
-  <p class="caption">Two excerpts from separate modules. Removing the Reduce Motion alternative from the first line produces <code>E_MOTION_MISSING_REDUCED</code>. Removing <code>with motion.cardSpring</code> from the second changes the emitted SwiftUI but leaves the generated Swift state machine byte-for-byte identical.</p>
+  <p class="caption">The sheet’s signature, with the body omitted. Saving takes the edited record. Deleting takes its identifier. The contract leaves the order of the five slots to the author.</p>
 </div>
 
-The compiler lowers each flow to a [typed intermediate representation](https://github.com/joshp123/stebe/blob/main/lang/src/flow_ir.blood). It carries the push to Today and omits the animation. The SwiftUI generator reads the motion separately. If a delay matters to the behaviour, the author can attach an `after` timer to a state. That timer enters the model and the checker explores what happens when it fires.
+Move the Delete section above the detail fields and the program still checks. Move it inside `when(edited.hasDueDate)` and the [checker](https://github.com/joshp123/stebe/blob/main/lang/src/design_check.blood) points back to the declaration.
+
+<div class="code-sample">
+  <div class="code">
+<pre>ReminderInspectorSheet.stebe:15:10: <span class="ct">error[E_MISSING_SLOT]</span>:
+component 'ReminderInspectorSheet' declares required slot
+'deleteAction' but does not place it unconditionally</pre>
+  </div>
+  <p class="caption">Diagnostic with line breaks added. The checker walks the view tree and skips conditional branches when collecting unconditional placements. It needs no test fixture for an undated reminder.</p>
+</div>
 
 ## Distinctive moves.
 
-**A redesign has a contract.** The [reminder editor](https://github.com/joshp123/stebe/blob/main/lang/examples/apple_reminders/ReminderInspectorSheet.stebe) declares five required slots. Move the Delete section and the contract still holds. Omit it and the compiler reports the missing `deleteAction` slot. The same principle applies to spacing. Substituting a literal seven points for a named spacing token in the task row produces a diagnostic directing the agent back to the design system.
+The slot check is local to one view. To check whether users can get back out of the editor, Stebe also models how they got in.
 
-**Dependencies and failures are part of the interface.** Stebe borrows two ideas from Blood, the language its compiler is written in. A [store](https://github.com/joshp123/stebe/blob/main/lang/examples/apple_reminders/SchemaAndWorld.stebe) declares its dependencies with `needs { Clock, Persistence }`. A request declares its possible errors with `fails`, and the flow must handle each one. The agent writes these contracts alongside the UI in `.stebe` modules. Protocol Buffers define the records. The compiler emits a Swift protocol, including typed throws, that the hand-written Swift business logic must implement.
+The [flow](https://github.com/joshp123/stebe/blob/main/lang/examples/apple_reminders/RemindersFlow.stebe) brings all seven entry points together in one declaration.
 
-**A well-typed transition can still strand a user.** The [model checker](https://github.com/joshp123/stebe/blob/main/lang/src/flow_verify.blood) explores combinations of screen state, navigation stack, active modal and pending request. It then works backwards from the initial and terminal states to find a way out of each reachable configuration. Exploration has a 4,096-state limit per flow. An unfinished search fails compilation.
+<div class="code-sample">
+  <div class="code">
+<pre><span class="kw">action</span> openInspector(reminder: <span class="ty">Reminder</span>)
+    <span class="kw">from</span> overview, todayList, scheduledList, allList,
+         flaggedList, completedList, customList
+    <span class="kw">sample:</span> store.sampleReminder {
+    <span class="kw">present</span> <span class="ty">ReminderInspectorSheet</span>(
+        draft: store.prepareEditDraft(reminder),
+        lists: store.lists,
+        onSave: store.updateReminder,
+        onDelete: store.deleteReminder,
+    );
+}</pre>
+  </div>
+  <p class="caption">Reflowed from the example. At run time the caller supplies the reminder the user selected. At build time <code>sample:</code> gives the compiler a record with which to open the very same editor.</p>
+</div>
 
-For example, send a successful reload back to the loading screen. The reply consumes the pending request, so the spinner now has nothing to wait for. Stebe reports the sequence that led to the deadlock. In separate edits to the generated Swift, both this change and removing the Delete section passed Swift's type checker. The corresponding Stebe edits each failed before the app ran.
+The sheet knows how to collect edits. The [store contract](https://github.com/joshp123/stebe/blob/main/lang/examples/apple_reminders/SchemaAndWorld.stebe) says which operations it can request. Taking a cue from Blood, the language Stebe’s compiler is written in, the store declares its dependencies with `needs { Clock, Persistence }`. The [Swift implementation](https://github.com/joshp123/stebe/blob/main/lang/examples/apple_reminders/RemindersStore.swift) removes the record and handles persistence.
+
+The compiler lowers the flow to a [typed state machine](https://github.com/joshp123/stebe/blob/main/lang/src/flow_ir.blood). In the generated Swift, three sheets, an alert and a confirmation dialogue are cases of one enum. A single optional value holds the active case. Two sheets cannot be active at once in this model.
+
+A Swift programmer could write the same enum. The extra information in a Stebe flow is the set of permitted transitions between states. The [model checker](https://github.com/joshp123/stebe/blob/main/lang/src/flow_verify.blood) first explores reachable combinations of phase, navigation stack, active presentation and pending request. Starting from every state with no modal, it then follows the edges in reverse. Any open sheet it cannot reach has no dismissal path in the model.
+
+Removing the editor’s last declared dismissal produced `E_MODAL_TRAP` and a trace the agent could follow from the start of the app, `overview -> tap openInspector`.
 
 ## Maturity.
 
-The [preview release](https://github.com/joshp123/stebe/releases/tag/v0.6.0) emits native SwiftUI with no Stebe runtime dependency. On an Apple silicon Mac with Xcode, the Reminders example builds and runs six scripted journeys without opening a viewer. The build also compares the compiled Swift state machine with a reference model over 500 steps.
+The [preview compiler](https://github.com/joshp123/stebe/releases/tag/v0.6.0) emits native SwiftUI with no Stebe runtime dependency. An Apple silicon Mac with Xcode can build the app and run its scripted journeys without the viewer.
 
-The [visual storyboard](https://stebe-demo.jjpcodes.com/) is a second use of the compiler's [model of the app](https://github.com/joshp123/stebe/blob/main/lang/src/storyboard_plan.blood). Reminders supplies a fixed clock and in-memory storage for [two previews](https://github.com/joshp123/stebe/blob/main/lang/examples/apple_reminders/RemindersApp.stebe). The Today tile and the list it opens draw on the same records. In the populated preview the tile reads three and the list shows those three reminders. In the empty preview the count falls to zero and the list shows its empty state. The build renders 14 screens in each preview and checks the resulting 28 frames for problems such as clipped text and undersized tap targets.
+One more edit shows the limit of a slot contract. Keep the Delete button and its label, but change its action from `onDelete(edited.id), dismiss` to `dismiss`. Tapping the button now closes the editor and leaves the reminder in the list.
+
+That change passed `stebe check` and all six [Reminders journeys](https://github.com/joshp123/stebe/blob/main/lang/examples/apple_reminders/RemindersApp.stebe). The journey that opens the editor dismisses it without tapping Delete. Comparing the two versions with [stebe compare](https://github.com/joshp123/stebe/blob/main/lang/src/graph_diff.blood) caught the missing call. The slot contract requires a place in the layout. Comparing the bindings tells the agent which operation the button used to invoke.
 
 ## Agent tooling.
 
-The [design notes](https://github.com/joshp123/stebe/blob/main/docs/WHY_STEBE.md) credit Armin Ronacher's work on how agents navigate code without a language server. UI modules are capped at 180 lines. `stebe sig` lists signatures and `stebe map` traces controls to actions.
+Before editing, an agent can ask `stebe impact` about the Reminder record. It lists the editor’s seven entry points, from search results through to a custom list, with the callbacks each supplies. An agent working on one file can find the other screens affected by its edit without tracing the callbacks by hand.
 
-Before changing the shared reminder editor, an agent can ask `stebe impact` about the Reminder record and see seven places that open that editor. After the change, `stebe compare` can flag a rewired button even when both versions compile. The developer can review the affected screens side by side without asking the agent to draw or update a separate diagram.
+The developer gets a [storyboard](https://stebe-demo.jjpcodes.com/) from the same source. The build [derives the screens](https://github.com/joshp123/stebe/blob/main/lang/src/storyboard_plan.blood) from the flow and renders the generated views with a fixed clock and in-memory storage. Reminders declares a populated preview and an empty one, with 14 screens apiece. In the first, `store.sampleReminder` supplies an existing reminder with a due date. In the second it supplies a blank draft. The designer can see the editor with Date on and off, side by side, and judge how close Delete sits to the controls people use every day.
