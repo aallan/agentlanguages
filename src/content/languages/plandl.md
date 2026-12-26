@@ -57,13 +57,13 @@ history:
 
 ## The thesis.
 
-PlanDL addresses one kind of artefact, the floor plan of a house, and one kind of author. The README calls the language "LLM-first" and states that it "exists so that AI agents can produce coherent floor plans"; people brief the agent, read the drawing and edit the result. A plan is a declarative document rather than a program: it has no variables, loops or functions, and compiling it yields a drawing and a report.
+PlanDL addresses one kind of artefact, the floor plan of a house, and one kind of author. The README calls the language "LLM-first" and describes the loop it is built for: "A language model writes a plan, `plandl check` tells it what is wrong and with which numbers to fix it". People brief the agent, read the drawing and edit the result. A plan is a declarative document rather than a program: it has no variables, loops or functions, and compiling it yields a drawing and a report.
 
-The project splits the problem in two. Geometric mistakes are removed by construction. The author never writes a wall: rooms claim cells of a grid, and the compiler derives the walls, their thicknesses, the areas and the access between rooms. Relational mistakes are left to a checker, because a plan can be geometrically valid and still have a bedroom nobody can enter.
+The project splits the problem in two. Geometric mistakes are removed by construction. The author does not write the walls that bound a room: rooms claim cells of a grid, and the compiler derives those walls, their thicknesses, the areas and the access between rooms. Only a partition, a wall that stands inside a room without dividing it, is written directly, and it is placed as furniture is. Relational mistakes are left to a checker, because a plan can be geometrically valid and still have a bedroom nobody can enter.
 
 <p class="pullquote">The interesting part of PlanDL was never its syntax. It was the grid, the rooms between grid lines, and the checks that say what is wrong with a home and what to write instead.</p>
 
-That sentence comes from the post in which the project dropped its own syntax. PlanDL began with one command per line, designed for models to write. The authors report that the syntax worked, then replaced it with JSON on the grounds that models already know the format and that a schema, a patch standard and editors already exist for it. They measured the cost at about 1.21 times the tokens of the old syntax over their example plans.
+That sentence comes from the post in which the project dropped its own syntax. PlanDL began with one command per line, designed for models to write. The authors report that the syntax worked, then replaced it with JSON on the grounds that models already know the format and that a schema, a patch standard and editors already exist for it. They measured the cost at about 1.18 times the tokens of the old syntax over their example plans.
 
 ## What it looks like.
 
@@ -93,7 +93,7 @@ Every part has a `kind:name` key, so a JSON Merge Patch can reach almost any of 
 
 ## Distinctive moves.
 
-- **Walls are derived.** Overlapping rooms and openings that miss their wall are compile errors, and there is no syntax for an unclosed room. The price is a restricted geometry: walls follow grid lines or cut one rectangle along its diagonal.
+- **Room walls are derived.** Overlapping rooms and openings that miss their wall are compile errors, and there is no syntax for an unclosed room. The price is a restricted geometry: these walls follow grid lines or cut one rectangle along its diagonal.
 - **Domain rules in the checker.** Errors reject a plan that cannot be built as written. Warnings mark what an architect would redline: unreachable rooms, furniture in a door's swing or in another item's clearance, a bedroom without a window. `--strict` turns warnings into failures.
 - **Diagnostics written as instructions.** Each has a stable code, a line and column and a JSON Pointer, and its text gives distances to change or JSON to add. The reader reports a key written twice, which `JSON.parse` would drop without notice.
 - **Inferred facts in the source.** A room's text says which grid cells it takes, so its size, its area and the rooms it opens onto have to be worked out. `plandl infer` writes them into the object they describe, under `"inferred"`: the bedroom above gains `"inner_dimensions":[7300,3900],"area":28.47,"access":["Hall"]`, and its door the wall, hinge and swing the compiler chose. A model reading the plan later need not redo the arithmetic. The values cannot go stale unnoticed, because `check` recomputes them and reports `INFER_MISMATCH`. An author can also write one by hand as an expectation. The cost is a longer file, and the specification tells agents to leave the key out of a new plan.
@@ -101,7 +101,7 @@ Every part has a `kind:name` key, so a JSON Merge Patch can reach almost any of 
 
 ## Maturity.
 
-The compiler, the command line, the SVG and PNG renderers and a 3D viewer ship as npm packages under MIT. Output is deterministic: the same plan compiles to the same SVG. The language itself is a declared draft. It has changed its surface twice in two months, and the compiler no longer reads plans written in the earlier syntax.
+The compiler, the command line, the SVG and PNG renderers and a 3D viewer ship as npm packages under MIT. Output is deterministic: the same plan compiles to the same SVG. The language is still settling. It has changed its surface twice in two months, and the compiler no longer reads plans written in the earlier syntax. The README announces version 1.0 for 31 December 2026 and says that a rule may change until then; after it, a plan that works is to keep working in every 1.x version.
 
 The verification here is rule-checking, not proof. The only assertion an author can add is an expected `"inferred"` value, no solver is involved, and a clean check means that the built-in rules found nothing. It does not establish compliance with a building code, and the project says it does not aim to replace BIM. Curved walls and arbitrary angles are out of reach.
 
