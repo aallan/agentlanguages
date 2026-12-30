@@ -26,7 +26,7 @@ crossrefs:
   - slug: ilo
     name: ilo
     camp: syntactic
-    relation: "Both count total cost instead of source length. ilo weighs each design choice against generation, retries and context loading, and publishes its baselines; Surud plans to compare success and total cost across a handoff between two models, and has published no results yet."
+    relation: "ilo counts tokens across generation, retries and context loading. Surud asks whether a different notation can reduce that total when a second model edits the program."
   - slug: llmlang
     name: LLMLang
     camp: syntactic
@@ -38,6 +38,8 @@ crossrefs:
 history:
   - when: "Dec 2026"
     what: "Repository, PyPI and npm packages, and the one-page language reference published on 18 December."
+  - when: "Dec 2026"
+    what: "On 27 December the project published a four-task study of two experimental notations and an offline replay of the Arena edits."
 ---
 
 ## The thesis.
@@ -89,7 +91,11 @@ Where it strains: this is a prototype for studying notation, not a general-purpo
 
 Diagnostics are thin for a language aimed at models. A misspelt equation name, a missing argument and a repeated assignment all return the single word `malformed`, with no line number, so a repair loop has little to work from.
 
-The central claim is untested in public. The README says that whether Surud reduces errors or total cost across model handoffs "remains an open question", and the project has published no benchmark.
+In a [four-task study](https://surud.org/blog/2026-12-27-arena), the project tried two experimental notations. Flat notation names intermediate results. Nested notation lets one expression appear inside another. Neither runs in the released interpreter.
+
+The project reports that Qwen2.5-Coder 7B Instruct built none of the four programs in either notation. Given working programs in separate sessions, it made two correct edits in nested notation and one in flat notation. Only on Arena did one edit pass and the other fail. The [offline replay](https://github.com/Surud-Lang/surud/tree/main/results/arena) checks the recorded Arena edits, including both failed attempts in flat notation. It also shows that flat notation can express the successful edit.
+
+The project [withdrew two earlier conclusions about Python](https://github.com/Surud-Lang/surud#we-retract-both-python-updates). Neither study compared Python with the released interpreter. Whether Surud reduces errors or total cost across model handoffs remains open.
 
 ## Agent tooling.
 
