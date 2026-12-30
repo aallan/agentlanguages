@@ -6,6 +6,9 @@ one_liner: "Graph-native systems language with persistent declaration identities
 url: https://wavect.io/semaprax/
 repo: wavect/semaprax
 paper: null
+benchmark:
+  label: "Semaprax context benchmark"
+  url: https://wavect.io/semaprax/benchmarks/
 author: Wavect GmbH
 implementation_language: Rust
 compilation_target: Native executables via C11; Core WebAssembly and browser packages
