@@ -44,7 +44,7 @@ crossrefs:
   - slug: rattle
     name: Rattle
     camp: verification
-    relation: "Both target systems code with formal verification, and PRPL includes Rattle in its own <code>lang-bench-360</code> suite. Rattle proves properties in its AnTT proof assistant down to x86-64 machine bytes at the cost of a multi-hour bootstrap; PRPL trades end-to-end backend proofs for fast Z3 <code>prove</code> blocks, inline fuzzing, and portable C11/LLVM/WASM output."
+    relation: "Both target systems code with formal verification. Rattle proves properties in its AnTT proof assistant down to x86-64 machine bytes; PRPL checks opt-in <code>prove</code> blocks with Z3 at source level, adds inline fuzzing, and compiles through C11, LLVM, and WebAssembly."
   - slug: ailang
     name: AILANG
     camp: verification
@@ -56,7 +56,7 @@ history:
 
 ## The thesis.
 
-PRPL's design specification (`docs/DESIGN.md`) frames human–agent co-design around an explicit division of labour: humans own data schemas, capability declarations, memory budgets, structural complexity caps, and formal `prove` invariants, while AI coding agents author implementations, refactors, and tests inside those boundaries. Rather than requiring a proof on every function or stripping out imperative control flow, PRPL layers four verification mechanisms inside one toolchain — inline `test` blocks, parameterised property tests, type-driven fuzzing (`--fuzz`), and `prove` blocks discharged by a statically linked vendored Z3 solver — over a colourless M:N async runtime with bounded concurrency and distributed `@stage` pipelines.
+PRPL's design specification (`docs/DESIGN.md`) frames human–agent co-design around an explicit division of labour: humans own data schemas, capability declarations, memory budgets, structural complexity caps, and formal `prove` invariants, while AI coding agents author implementations, refactors, and tests inside those boundaries. Rather than requiring a proof on every function or stripping out imperative control flow, PRPL has four verification mechanisms in one toolchain: inline `test` blocks, parameterised property tests, type-driven fuzzing (`--fuzz`), and `prove` blocks discharged by a statically linked vendored Z3 solver. They sit over a colourless M:N async runtime with bounded concurrency and distributed `@stage` pipelines.
 
 <p class="pullquote">External data arrives opaque and unusable until validated against a typed schema; invariants are proved with Z3 or bounded at compile time.</p>
 
@@ -105,11 +105,11 @@ On the syntactic side, PRPL keeps a 27-keyword grammar, one loop keyword (`for`)
 
 ## Maturity.
 
-At `1.0.0-alpha.8.8` (December 2026), MIT-licensed, implemented as a Rust workspace with `#![forbid(unsafe_code)]` at the workspace lint level. Prebuilt Linux x86-64 binaries and an interactive Rust-WASM browser IDE ship alongside the source repository; native compilation relies on Zig (`zig cc`) or a host C11/LLVM toolchain on `PATH`.
+At `1.0.0-alpha.8.8` (December 2026), MIT-licensed, implemented as a Rust workspace with `#![forbid(unsafe_code)]` at the workspace lint level. Prebuilt binaries for Linux, macOS, and Windows and an interactive Rust-WASM browser IDE ship alongside the source repository; native compilation relies on Zig (`zig cc`) or a host C11/LLVM toolchain on `PATH`.
 
-The project publishes `lang-bench-360`, a six-workload comparison suite run in Docker across nine systems and verification languages (C, Rust, Zig, C3, Odin, PRPL, Blood, plus Koru and Rattle, which the project notes were blocked in its harness by Zig 0.17 incompatibility and bootstrap time respectively). The project reports PRPL finishing first on its concurrent key-value workload (3.62 ms) and lowest peak RSS (0.16–0.27 MiB on workloads 2–5), second on streaming NDJSON ingestion (32.37 ms at 26.0 MiB RSS) and ledger processing (9.77 ms, with Z3 invariants discharged in 82 ms), and achieving 10–14 ms incremental rebuilds.
+The project publishes `lang-bench-360`, a comparison of six workloads in C, Rust, Zig, C3, Odin, Blood, and PRPL, run in Docker on one machine. In the results of 30 December 2026 the project reports that PRPL's optimised build is the fastest of the seven on four workloads. NDJSON ingestion takes 28.7 ms against 37.0 ms for C. A radix sort of one million pixels takes 6.4 ms against 8.7 ms for C3. Rust is ahead on the ledger workload at 8.0 ms against 8.3 ms. The project gives no ranking for the concurrent key-value workload because PRPL's workers update private keys while the other implementations share tables. The `prove` step in the suite covers two transfer helpers in the ledger and leaves out its transaction loop.
 
-Where it strains: the project's own assessment flags several practical limits. First, PRPL's default `int` is 64-bit, which doubles the working set on 32-bit pixel workloads (the project reports 11.95 ms on the 1M-pixel radix sort against Rust's 9.11 ms and C's 9.94 ms). Second, cold native builds take 1.7–10.1 seconds, well behind C and Blood for one-shot compilation. Third, the package ecosystem remains early alpha, strict `E017` complexity caps frequently force agents to split functions into smaller helpers during generation, and GPU/MCU targets are currently validated via assemblers, compilers, and software adapters rather than physical device timing runs.
+The same results show PRPL's costs. Its first builds take 0.6 to 10.9 seconds against 0.3 seconds or less for C. Repeating a build without editing the source takes 7 to 17 ms. The radix sort uses about 15 MiB of memory against about 9 MiB for C. The project's assessment says that some functions need to be smaller to compile. Its release notes say that the alpha is for experimentation with trusted programs. Its guides for the RP2040 and ESP32-C6 boards say that results from physical boards are unavailable. The constrained-decoding harness has been run on its 50 reference solutions. The project has yet to publish a score from a model.
 
 ## Agent tooling.
 
