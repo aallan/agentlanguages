@@ -4,7 +4,7 @@ camp: syntactic
 spans_camps: [verification]
 one_liner: "Token-minimal language where every builtin has a short fixed alias and design changes are argued against measured token cost. Development is driven by scripted agent sessions whose failures are filed as language bugs."
 url: https://ilo-lang.ai
-repo: ilo-lang/ilo
+repo: danieljohnmorris/ilo-lang
 paper: null
 author: Daniel Morris
 implementation_language: Rust
