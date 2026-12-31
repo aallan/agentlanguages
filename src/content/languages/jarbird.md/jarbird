@@ -1,0 +1,66 @@
+---
+name: Jarbird
+camp: adjacent
+spans_camps: []
+one_liner: "A hosted OpenRouter-compatible API gateway that routes Claude and GPT requests across inference providers with per-request cost and list-price caps."
+url: https://jarbird.com
+repo: jarbirdops/jarbird-examples
+paper: null
+author: Hypernitro LLC
+implementation_language: Not publicly disclosed
+compilation_target: Hosted HTTP APIs (Anthropic Messages, OpenAI Responses, Chat Completions)
+license: Proprietary service; MIT-licensed examples
+maturity: production_ready
+date_appeared: "2026-12"
+agent_tooling: []
+key_idea: |
+  Jarbird is an API gateway rather than a source language. It preserves existing
+  OpenAI, Anthropic, and OpenRouter client integrations while selecting routes
+  across independent inference providers and a list-price fallback. Capability,
+  privacy, cache, price, and latency checks shape each request, and response
+  usage fields expose the selected provider and billed cost.
+crossrefs:
+  - slug: marsha
+    name: Marsha
+    camp: adjacent
+    relation: "Marsha puts an LLM at the back end of a compiler that turns a person's declarations into tested Python; Jarbird puts routing logic between an existing agent client and inference APIs, leaving the client's source language unchanged."
+  - slug: plumbing
+    name: Plumbing
+    camp: adjacent
+    relation: "Plumbing defines typed channels and structural morphisms for agent wiring; Jarbird supplies a hosted transport and routing policy, but does not define a typed source language or a compiler."
+---
+
+## What it is.
+
+Jarbird is a hosted LLM API router, not a source language. It is listed as adjacent because it supplies tooling and protocol compatibility for agents that already author code in other languages. Existing clients keep their SDKs and model IDs while Jarbird selects routes across independent inference providers and a list-price fallback.
+
+## What it looks like.
+
+For OpenAI-compatible endpoints, the base URL becomes `https://jarbird.com/api/v1` and the API key becomes `JARBIRD_API_KEY`. Native Anthropic Messages use `https://jarbird.com/anthropic`. The public documentation exposes Chat Completions, Responses, and Messages endpoints, plus a model-list endpoint. Responses include `provider`, `usage.cost`, and `usage.cost_details.baseline_cost` so clients can inspect the selected route and billed amount.
+
+<div class="code-sample">
+  <div class="code">
+<pre><span class="kw">base_url</span> = <span class="str">"https://jarbird.com/api/v1"</span>
+<span class="kw">api_key</span> = <span class="ty">os</span>.<span class="ct">environ</span>[<span class="str">"JARBIRD_API_KEY"</span>]</pre>
+  </div>
+  <p class="caption">Two configuration changes preserve an OpenAI-compatible client while routing requests through Jarbird.</p>
+</div>
+
+## Distinctive moves.
+
+- **Compatibility without a local proxy.** Existing OpenAI SDKs, Anthropic SDKs, coding assistants, and other clients can point directly at the hosted endpoints.
+- **Route policy.** Capability, privacy, prompt-cache, price, and response-time checks shape each request. Failed routes can be retried before streaming begins.
+- **Receipts.** Response usage fields expose the selected provider and the charged cost beside the list-price baseline.
+- **Privacy controls.** Requests with detected secrets or explicit privacy filters can be restricted to the list-price fallback.
+
+## Maturity.
+
+The public repository contains drop-in examples for the OpenAI SDK, Anthropic SDK, LiteLLM, and OpenCode. The examples are MIT-licensed; the hosted service has its own terms. The site publishes live pricing and paired routing evidence with downloadable receipts and SHA-256 checksums. The documentation describes prepaid USDC or USDT funding, free starter credits, and per-key daily spend caps.
+
+## Agent tooling.
+
+The repository ships client examples rather than `SKILL.md`, `AGENTS.md`, or `CLAUDE.md` files. Coding-agent guides explain configuration for Claude Code, Codex CLI, Cline, Roo Code, and other clients. The gateway itself is the agent-facing tooling; it does not ship a compiler or a language-specific agent package.
+
+## Where it strains.
+
+The main operational constraint is that independent routes can see and may log prompt and response text unless a privacy filter sends the request to the list-price fallback. Streaming can only change routes before the stream starts, and the service does not currently support embeddings, image generation, batch endpoints, or stateful Responses storage. These limits make explicit privacy filters and per-key daily caps important for agent workloads.
