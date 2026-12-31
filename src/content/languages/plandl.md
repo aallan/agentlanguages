@@ -101,7 +101,7 @@ Every part has a `kind:name` key, so a JSON Merge Patch can reach almost any of 
 
 ## Maturity.
 
-The compiler, the command line, the SVG and PNG renderers and a 3D viewer ship as npm packages under MIT. Output is deterministic: the same plan compiles to the same SVG. The language is still settling. It has changed its surface twice in two months, and the compiler no longer reads plans written in the earlier syntax. The README announces version 1.0 for 31 December 2026 and says that a rule may change until then; after it, a plan that works is to keep working in every 1.x version.
+The compiler, the command line, the SVG and PNG renderers and a 3D viewer ship as npm packages under MIT. Output is deterministic: the same plan compiles to the same SVG. Version 1.0 was released on 31 December 2026. The language had changed its surface twice in the two months before, and the compiler does not read plans written in the earlier syntax. From 1.0 the project promises compatibility: a plan that works is to keep working, with its geometry unchanged, in every 1.x version.
 
 The verification here is rule-checking, not proof. The only assertion an author can add is an expected `"inferred"` value, no solver is involved, and a clean check means that the built-in rules found nothing. It does not establish compliance with a building code, and the project says it does not aim to replace BIM. Curved walls and arbitrary angles are out of reach.
 
