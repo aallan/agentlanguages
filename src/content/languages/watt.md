@@ -1,7 +1,7 @@
 ---
 name: WATT
 camp: verification
-spans_camps: [syntactic, orchestration]
+spans_camps: [syntactic]
 one_liner: "A typed extension of WebAssembly Text for agent-authored code, with independently runnable tests, checked contracts and structured source editing."
 url: https://wattlang.site
 repo: sendanor/watt
@@ -20,7 +20,12 @@ agent_tooling:
   - WATTLE virtual shell and browser-based WATT Studio
   - Optional generate and optimize commands with replayable scripted drafts
 key_idea: |
-  WATT keeps the WebAssembly instruction set visible and adds information a compiler can check: domains for scalar types, function contracts and test cases. The tests can become independent WebAssembly modules, so an unchanged suite can exercise a replacement with matching exports and signatures. The toolchain itself can run as WebAssembly inside an agent's workspace.
+  WATT keeps the WebAssembly instruction set visible and adds information a
+  compiler can check: distinct scalar types, function contracts, optional
+  effect bounds, and test cases. The tests can become independent WebAssembly
+  modules, so an unchanged suite can exercise a replacement with matching
+  exports and signatures. The toolchain itself can run as WebAssembly inside an
+  agent's workspace.
 crossrefs:
   - slug: nanolang
     name: NanoLang
@@ -41,7 +46,7 @@ history:
 
 ## The thesis.
 
-WebAssembly Typed Text (WATT) starts from WebAssembly Text rather than a new high-level expression language. It is intended for projects where coding agents write much of the implementation while people set requirements and review results. Distinct types, documentation, tests and contracts let an author give the compiler more information without changing the underlying scalar representation at runtime. See the [language introduction](https://wattlang.site/docs/language-concept).
+WebAssembly Typed Text (WATT) extends WebAssembly Text, the readable form of WebAssembly instructions, with information about what a program should do. The project [assumes that agents write most or all of the code](https://wattlang.site/docs/language-concept) and that people describe requirements, choose examples, and review the result. Distinct types let the compiler reject a price passed as a product ID even though both are `i32` at runtime. Tests, contracts, and documentation sit beside the instructions.
 
 ## What it looks like.
 
@@ -57,14 +62,15 @@ WebAssembly Typed Text (WATT) starts from WebAssembly Text rather than a new hig
 
 ## Distinctive moves.
 
-Rather than requiring every implementation to own its tests, WATT separates the runnable suite from the target binary. A reviewer can save a suite and run it unchanged against another implementation with the same exported interface. The [December compiler experiment](https://wattlang.site/blog/testing-a-webassembly-compiler) goes further, crossing suites and targets compiled by successive compiler generations. This is useful against a rewrite that changes its own tests as well as its behaviour, although the suite must be retained separately and its inputs still need to distinguish correct from incorrect implementations.
-
-The native CLI also has a [certificate-based verifier](https://wattlang.site/docs/verification) for a limited class of stateless integer functions; verified builds require evidence for the final emitted Wasm. That is a narrower guarantee than proving a compiler correct. Where the supported proof rules cannot establish a claim, the result can be unknown. Normal tests cover their inputs, not every possible behaviour.
+- **Tests as separate modules.** WATT can compile a test suite into its own WebAssembly module. A reviewer can save that module and run it unchanged against any implementation with the same exported interface. If an agent rewrites the code and its tests together, the saved suite still checks the original behaviour. In its [December compiler experiment](https://wattlang.site/blog/testing-a-webassembly-compiler) the project ran suites and targets built by successive generations of its own compiler against each other.
+- **Contracts on functions.** `requires` checks a function's inputs and `ensures` checks its result. The compiler rejects direct calls whose literal arguments break a precondition. Guards check the remaining calls at run time and trap on failure.
+- **Optional effect bounds.** An `(effects)` annotation limits what a function may do, including reading or writing memory, globals, and tables, and calling host imports. The checker follows calls through linked modules. A function without the annotation is unchecked.
+- **Certificates for the emitted Wasm.** The native CLI has a [proof checker](https://wattlang.site/docs/verification) for a limited class of stateless integer functions. A verified build requires evidence about the final WebAssembly. When the proof rules cannot establish a claim, the result is unknown.
 
 ## Maturity.
 
-A Rust seed compiler and self-hosted compiler are documented, with a browser playground and a virtual shell that can compile and test code. This is a working experimental implementation, not a production-ready language. Its low-level source leaves memory layouts and much of the implementation explicit. The [architecture guide](https://wattlang.site/docs/architecture) distinguishes instructions that can be compiled from those permitted by each execution host. Loops, memory, imports and floating point can leave claims unknown in the current formal proof profile.
+WATT has a seed compiler written in Rust and a self-hosted compiler written in WATT, with a browser playground and a virtual shell that can compile and test code. The project describes it as experimental. Contracts and generated tests need the native CLI, and the self-hosted compiler supports a smaller profile. The [architecture guide](https://wattlang.site/docs/architecture) separates the instructions that WATT can compile from those each host will run. Programs are written at the level of WebAssembly instructions, so authors manage memory layout themselves. Loops, memory, imports, and floating point can leave claims unknown in the current proof profile.
 
 ## Agent tooling.
 
-WATTLE provides virtual workspaces; WATT Studio provides a browser editor and terminal. The [authoring guide](https://wattlang.site/docs/agentic-compiler) documents a local CLI, private workspace MCP access with separate capabilities, and an optional draft adapter. Structured queries and reviewed patches allow an agent to inspect or edit particular source fields. Drafts can be tested locally using a scripted response instead of a live model. The project still relies on reviewers to choose useful tests and preserve their independently authored expectations.
+WATTLE provides virtual workspaces, and WATT Studio provides a browser editor and terminal. The [authoring guide](https://wattlang.site/docs/agentic-compiler) documents a local CLI and a private MCP server whose owner grants write and execution access separately. Agents can query a source file by field and preview a patch before applying it. The optional `generate` and `optimize` commands ask a model for a draft, and can replay a scripted response in place of a live model.
