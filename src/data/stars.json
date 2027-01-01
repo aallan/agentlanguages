@@ -1,560 +1,567 @@
 {
   "AvitalTamir/sever": {
     "archived": false,
-    "fetched_at": "2026-12-31T09:56:33Z",
+    "fetched_at": "2027-01-01T15:37:49Z",
     "forks": 8,
     "last_commit": "2025-07-05",
     "stars": 73
   },
   "CathedralOS/Omega": {
     "archived": false,
-    "fetched_at": "2026-12-31T09:56:25Z",
+    "fetched_at": "2027-01-01T15:37:42Z",
     "forks": 0,
-    "last_commit": "2026-12-31",
-    "stars": 14
+    "last_commit": "2027-01-01",
+    "stars": 18
   },
   "Corvidae-Coding-Projects/Thermite": {
     "archived": false,
-    "fetched_at": "2026-12-31T09:56:39Z",
+    "fetched_at": "2027-01-01T15:37:56Z",
     "forks": 3,
     "last_commit": "2026-08-01",
     "stars": 56
   },
   "FriendMachine/jacquard-lang": {
     "archived": false,
-    "fetched_at": "2026-12-31T09:56:12Z",
+    "fetched_at": "2027-01-01T15:37:29Z",
     "forks": 6,
     "last_commit": "2026-12-18",
     "stars": 123
   },
   "KikotVit/pact-lang": {
     "archived": false,
-    "fetched_at": "2026-12-31T09:56:25Z",
+    "fetched_at": "2027-01-01T15:37:43Z",
     "forks": 0,
     "last_commit": "2026-04-14",
     "stars": 2
   },
   "Neftedollar/ll-lang": {
     "archived": false,
-    "fetched_at": "2026-12-31T09:56:16Z",
+    "fetched_at": "2027-01-01T15:37:32Z",
     "forks": 1,
     "last_commit": "2026-06-01",
     "stars": 11
   },
   "Nerd-Lang/nerd-lang-core": {
     "archived": false,
-    "fetched_at": "2026-12-31T09:56:24Z",
-    "forks": 11,
+    "fetched_at": "2027-01-01T15:37:41Z",
+    "forks": 10,
     "last_commit": "2026-01-24",
     "stars": 176
   },
   "ParsaESC/ail-lang": {
     "archived": false,
-    "fetched_at": "2026-12-31T09:55:53Z",
+    "fetched_at": "2027-01-01T15:37:11Z",
     "forks": 0,
-    "last_commit": "2026-12-30",
-    "stars": 2
+    "last_commit": "2026-12-31",
+    "stars": 3
   },
   "PlasmTools/plasm-core": {
     "archived": false,
-    "fetched_at": "2026-12-31T09:56:27Z",
+    "fetched_at": "2027-01-01T15:37:44Z",
     "forks": 3,
     "last_commit": "2026-11-21",
     "stars": 9
   },
   "Sowiedu/Edict": {
     "archived": false,
-    "fetched_at": "2026-12-31T09:56:05Z",
+    "fetched_at": "2027-01-01T15:37:22Z",
     "forks": 3,
     "last_commit": "2026-12-31",
     "stars": 16
   },
   "Surud-Lang/surud": {
     "archived": false,
-    "fetched_at": "2026-12-31T09:56:36Z",
+    "fetched_at": "2027-01-01T15:37:53Z",
     "forks": 0,
     "last_commit": "2026-12-27",
     "stars": 0
   },
   "aallan/vera": {
     "archived": false,
-    "fetched_at": "2026-12-31T09:56:42Z",
+    "fetched_at": "2027-01-01T15:37:58Z",
     "forks": 31,
-    "last_commit": "2026-12-31",
+    "last_commit": "2027-01-01",
     "stars": 433
   },
   "agentica-lang/agentica": {
     "archived": false,
-    "fetched_at": "2026-12-31T09:55:52Z",
+    "fetched_at": "2027-01-01T15:37:10Z",
     "forks": 0,
-    "last_commit": "2026-12-31",
+    "last_commit": "2027-01-01",
     "stars": 9
   },
   "alantech/marsha": {
     "archived": false,
-    "fetched_at": "2026-12-31T09:56:21Z",
+    "fetched_at": "2027-01-01T15:37:37Z",
     "forks": 16,
     "last_commit": "2026-12-25",
     "stars": 467
   },
   "alliecatowo/lumen": {
     "archived": false,
-    "fetched_at": "2026-12-31T09:56:19Z",
+    "fetched_at": "2027-01-01T15:37:36Z",
     "forks": 0,
     "last_commit": "2026-12-19",
     "stars": 2
   },
   "almide/almide": {
     "archived": false,
-    "fetched_at": "2026-12-31T09:55:55Z",
+    "fetched_at": "2027-01-01T15:37:13Z",
     "forks": 6,
     "last_commit": "2026-12-31",
     "stars": 41
   },
   "andrueandersoncs/lion": {
     "archived": false,
-    "fetched_at": "2026-12-31T09:56:15Z",
+    "fetched_at": "2027-01-01T15:37:32Z",
     "forks": 0,
     "last_commit": "2026-12-27",
     "stars": 24
   },
   "anomalyco/blood": {
     "archived": false,
-    "fetched_at": "2026-12-31T09:55:59Z",
-    "forks": 1495,
-    "last_commit": "2026-12-31",
-    "stars": 30308
+    "fetched_at": "2027-01-01T15:37:17Z",
+    "forks": 1769,
+    "last_commit": "2027-01-01",
+    "stars": 34371
   },
   "anthropics/rattle": {
     "archived": false,
-    "fetched_at": "2026-12-31T09:56:30Z",
-    "forks": 3006,
+    "fetched_at": "2027-01-01T15:37:47Z",
+    "forks": 2928,
     "last_commit": "2026-12-17",
-    "stars": 34653
+    "stars": 34818
   },
   "arcanist-sh/hx": {
     "archived": false,
-    "fetched_at": "2026-12-31T09:55:59Z",
+    "fetched_at": "2027-01-01T15:37:16Z",
     "forks": 5,
     "last_commit": "2026-12-27",
     "stars": 38
   },
   "atverm/m9c": {
     "archived": false,
-    "fetched_at": "2026-12-31T09:56:20Z",
+    "fetched_at": "2027-01-01T15:37:36Z",
     "forks": 0,
     "last_commit": "2026-12-30",
     "stars": 0
   },
   "brettinhere/Codong": {
     "archived": false,
-    "fetched_at": "2026-12-31T09:56:03Z",
+    "fetched_at": "2027-01-01T15:37:21Z",
     "forks": 7,
     "last_commit": "2026-04-12",
     "stars": 76
   },
   "cohesivesystems/cohesive": {
     "archived": false,
-    "fetched_at": "2026-12-31T09:56:04Z",
+    "fetched_at": "2027-01-01T15:37:22Z",
     "forks": 3,
     "last_commit": "2026-12-26",
     "stars": 8
   },
   "dalurness/clank": {
     "archived": false,
-    "fetched_at": "2026-12-31T09:56:02Z",
+    "fetched_at": "2027-01-01T15:37:20Z",
     "forks": 2,
     "last_commit": "2026-12-31",
     "stars": 2
   },
   "damiant3/Cobblestone": {
     "archived": true,
-    "fetched_at": "2026-12-31T09:56:03Z",
+    "fetched_at": "2027-01-01T15:37:20Z",
     "forks": 2,
     "last_commit": "2026-11-01",
     "stars": 19
   },
   "danieljohnmorris/ilo-lang": {
     "archived": false,
-    "fetched_at": "2026-12-31T09:56:11Z",
+    "fetched_at": "2027-01-01T15:37:28Z",
     "forks": 2,
     "last_commit": "2026-12-30",
     "stars": 18
   },
   "dgawlik/semantic-prompt-language": {
     "archived": false,
-    "fetched_at": "2026-12-31T09:56:35Z",
+    "fetched_at": "2027-01-01T15:37:51Z",
     "forks": 0,
     "last_commit": "2026-12-09",
     "stars": 1
   },
   "escapeboy/boruna": {
     "archived": false,
-    "fetched_at": "2026-12-31T09:56:00Z",
+    "fetched_at": "2027-01-01T15:37:18Z",
     "forks": 0,
     "last_commit": "2026-11-30",
     "stars": 9
   },
   "faberlang/faber": {
     "archived": false,
-    "fetched_at": "2026-12-31T09:56:05Z",
+    "fetched_at": "2027-01-01T15:37:23Z",
     "forks": 0,
-    "last_commit": "2026-12-31",
+    "last_commit": "2027-01-01",
     "stars": 1
   },
   "fabro-sh/fabro": {
     "archived": false,
-    "fetched_at": "2026-12-31T09:56:06Z",
-    "forks": 241,
+    "fetched_at": "2027-01-01T15:37:23Z",
+    "forks": 242,
     "last_commit": "2026-12-31",
-    "stars": 2061
+    "stars": 2066
   },
   "finiteloop/truss": {
     "archived": false,
-    "fetched_at": "2026-12-31T09:56:40Z",
+    "fetched_at": "2027-01-01T15:37:56Z",
     "forks": 64,
     "last_commit": "2026-12-04",
-    "stars": 963
+    "stars": 965
   },
   "goodnasubi/sigil": {
     "archived": false,
-    "fetched_at": "2026-12-31T09:56:33Z",
+    "fetched_at": "2027-01-01T15:37:50Z",
     "forks": 0,
     "last_commit": "2026-12-31",
     "stars": 2
   },
   "graydon/millipede": {
     "archived": false,
-    "fetched_at": "2026-12-31T09:56:22Z",
+    "fetched_at": "2027-01-01T15:37:38Z",
     "forks": 3,
     "last_commit": "2026-12-30",
-    "stars": 72
+    "stars": 73
   },
   "h0lang/h0": {
     "archived": false,
-    "fetched_at": "2026-12-31T09:56:09Z",
+    "fetched_at": "2027-01-01T15:37:26Z",
     "forks": 1,
     "last_commit": "2026-12-27",
     "stars": 8
   },
   "hale-lang/hale": {
     "archived": false,
-    "fetched_at": "2026-12-31T09:56:10Z",
+    "fetched_at": "2027-01-01T15:37:27Z",
     "forks": 2,
-    "last_commit": "2026-12-30",
+    "last_commit": "2027-01-01",
     "stars": 50
   },
   "hot-dev/hot": {
     "archived": false,
-    "fetched_at": "2026-12-31T09:56:10Z",
+    "fetched_at": "2027-01-01T15:37:27Z",
     "forks": 1,
     "last_commit": "2026-12-30",
     "stars": 7
   },
   "hvoetsch/valea": {
     "archived": false,
-    "fetched_at": "2026-12-31T09:56:41Z",
+    "fetched_at": "2027-01-01T15:37:58Z",
     "forks": 0,
     "last_commit": "2026-03-13",
     "stars": 6
   },
   "imjasonh/loom": {
     "archived": false,
-    "fetched_at": "2026-12-31T09:55:57Z",
+    "fetched_at": "2027-01-01T15:37:15Z",
     "forks": 0,
     "last_commit": "2026-01-12",
     "stars": 0
   },
   "jaimeam/astra": {
     "archived": false,
-    "fetched_at": "2026-12-31T09:55:55Z",
+    "fetched_at": "2027-01-01T15:37:13Z",
     "forks": 0,
     "last_commit": "2026-12-15",
     "stars": 1
   },
   "jasisz/aver": {
     "archived": false,
-    "fetched_at": "2026-12-31T09:55:56Z",
+    "fetched_at": "2027-01-01T15:37:14Z",
     "forks": 3,
     "last_commit": "2026-12-31",
     "stars": 81
   },
   "jordanhubbard/nanolang": {
     "archived": false,
-    "fetched_at": "2026-12-31T09:56:23Z",
+    "fetched_at": "2027-01-01T15:37:40Z",
     "forks": 25,
-    "last_commit": "2026-12-31",
-    "stars": 647
+    "last_commit": "2027-01-01",
+    "stars": 646
   },
   "joshp123/stebe": {
     "archived": false,
-    "fetched_at": "2026-12-31T09:56:35Z",
+    "fetched_at": "2027-01-01T15:37:52Z",
     "forks": 9,
-    "last_commit": "2026-12-30",
-    "stars": 80
+    "last_commit": "2027-01-01",
+    "stars": 82
   },
   "juanmicrosoft/calor": {
     "archived": false,
-    "fetched_at": "2026-12-31T09:56:01Z",
+    "fetched_at": "2027-01-01T15:37:18Z",
     "forks": 0,
-    "last_commit": "2026-12-29",
+    "last_commit": "2026-12-31",
     "stars": 7
   },
   "keaz/aicore": {
     "archived": false,
-    "fetched_at": "2026-12-31T09:55:53Z",
+    "fetched_at": "2027-01-01T15:37:11Z",
     "forks": 2,
-    "last_commit": "2026-12-31",
+    "last_commit": "2027-01-01",
     "stars": 5
   },
   "kerv/laze": {
     "archived": false,
-    "fetched_at": "2026-12-31T09:56:14Z",
+    "fetched_at": "2027-01-01T15:37:31Z",
     "forks": 2,
     "last_commit": "2026-05-12",
     "stars": 4
   },
   "kevindm-design/tersalang": {
     "archived": false,
-    "fetched_at": "2026-12-31T09:56:39Z",
+    "fetched_at": "2027-01-01T15:37:55Z",
     "forks": 0,
     "last_commit": "2026-10-26",
     "stars": 0
   },
   "kimjooyoon/meta-ontology-go": {
     "archived": false,
-    "fetched_at": "2026-12-31T09:56:07Z",
+    "fetched_at": "2027-01-01T15:37:25Z",
     "forks": 0,
     "last_commit": "2026-10-30",
     "stars": 18
   },
   "korulang/koru": {
     "archived": false,
-    "fetched_at": "2026-12-31T09:56:13Z",
+    "fetched_at": "2027-01-01T15:37:30Z",
     "forks": 6,
-    "last_commit": "2026-12-30",
-    "stars": 62
+    "last_commit": "2027-01-01",
+    "stars": 66
   },
   "kujolang/kujo": {
     "archived": false,
-    "fetched_at": "2026-12-31T09:56:14Z",
+    "fetched_at": "2027-01-01T15:37:31Z",
     "forks": 1,
-    "last_commit": "2026-12-31",
+    "last_commit": "2027-01-01",
     "stars": 40
   },
   "lhaig/intent": {
     "archived": false,
-    "fetched_at": "2026-12-31T09:56:12Z",
+    "fetched_at": "2027-01-01T15:37:29Z",
     "forks": 0,
     "last_commit": "2026-12-19",
     "stars": 8
   },
   "littletuna4/reqlan": {
     "archived": false,
-    "fetched_at": "2026-12-31T09:56:31Z",
+    "fetched_at": "2027-01-01T15:37:48Z",
     "forks": 2,
     "last_commit": "2026-12-22",
     "stars": 11
   },
   "lom-lang/lom": {
     "archived": false,
-    "fetched_at": "2026-12-31T09:56:17Z",
+    "fetched_at": "2027-01-01T15:37:34Z",
     "forks": 0,
     "last_commit": "2026-11-25",
     "stars": 4
   },
   "magpie-lang/magpie": {
     "archived": false,
-    "fetched_at": "2026-12-31T09:56:20Z",
+    "fetched_at": "2027-01-01T15:37:37Z",
     "forks": 6,
     "last_commit": "2026-03-01",
     "stars": 66
   },
   "mavboas/lume": {
     "archived": false,
-    "fetched_at": "2026-12-31T09:56:18Z",
+    "fetched_at": "2027-01-01T15:37:35Z",
     "forks": 0,
     "last_commit": "2026-05-16",
     "stars": 1
   },
   "mocchii2/Separan": {
     "archived": false,
-    "fetched_at": "2026-12-31T09:56:32Z",
+    "fetched_at": "2027-01-01T15:37:49Z",
     "forks": 0,
     "last_commit": "2026-09-29",
     "stars": 2
   },
   "moli-green/tane": {
     "archived": false,
-    "fetched_at": "2026-12-31T09:56:38Z",
+    "fetched_at": "2027-01-01T15:37:54Z",
     "forks": 0,
-    "last_commit": "2026-12-27",
+    "last_commit": "2027-01-01",
     "stars": 0
   },
   "mronus/spec": {
     "archived": false,
-    "fetched_at": "2026-12-31T09:56:34Z",
+    "fetched_at": "2027-01-01T15:37:51Z",
     "forks": 2,
     "last_commit": "2026-01-14",
     "stars": 13
   },
   "murolang/muro": {
     "archived": false,
-    "fetched_at": "2026-12-31T09:56:23Z",
+    "fetched_at": "2027-01-01T15:37:39Z",
+    "forks": 3,
+    "last_commit": "2027-01-01",
+    "stars": 14
+  },
+  "ntntlang/ntnt": {
+    "archived": false,
+    "fetched_at": "2027-01-01T15:37:41Z",
     "forks": 3,
     "last_commit": "2026-12-31",
-    "stars": 14
+    "stars": 13
   },
   "paulprogrammer/llmlang": {
     "archived": false,
-    "fetched_at": "2026-12-31T09:56:16Z",
+    "fetched_at": "2027-01-01T15:37:33Z",
     "forks": 0,
     "last_commit": "2026-12-30",
     "stars": 2
   },
   "plandl/plandl": {
     "archived": false,
-    "fetched_at": "2026-12-31T09:56:26Z",
+    "fetched_at": "2027-01-01T15:37:43Z",
     "forks": 0,
     "last_commit": "2026-12-31",
-    "stars": 1
+    "stars": 2
   },
   "qq-core/qq": {
     "archived": false,
-    "fetched_at": "2026-12-31T09:56:28Z",
+    "fetched_at": "2027-01-01T15:37:45Z",
     "forks": 1,
-    "last_commit": "2026-12-31",
+    "last_commit": "2027-01-01",
     "stars": 5
   },
   "quod-lang/quodlang": {
     "archived": false,
-    "fetched_at": "2026-12-31T09:56:29Z",
+    "fetched_at": "2027-01-01T15:37:46Z",
     "forks": 0,
-    "last_commit": "2026-12-30",
-    "stars": 2
+    "last_commit": "2027-01-01",
+    "stars": 1
   },
   "sigilante/gallowglass": {
     "archived": false,
-    "fetched_at": "2026-12-31T09:56:07Z",
+    "fetched_at": "2027-01-01T15:37:24Z",
     "forks": 2,
-    "last_commit": "2026-12-31",
+    "last_commit": "2027-01-01",
     "stars": 12
   },
   "sigilante/goth": {
     "archived": false,
-    "fetched_at": "2026-12-31T09:56:08Z",
+    "fetched_at": "2027-01-01T15:37:25Z",
     "forks": 2,
     "last_commit": "2026-12-02",
     "stars": 28
   },
   "sunholo-data/ailang": {
     "archived": false,
-    "fetched_at": "2026-12-31T09:55:54Z",
+    "fetched_at": "2027-01-01T15:37:12Z",
     "forks": 5,
-    "last_commit": "2026-12-31",
+    "last_commit": "2027-01-01",
     "stars": 40
   },
   "taserob/sweat-lang": {
     "archived": false,
-    "fetched_at": "2026-12-31T09:56:37Z",
+    "fetched_at": "2027-01-01T15:37:53Z",
     "forks": 0,
-    "last_commit": "2026-12-30",
-    "stars": 17
+    "last_commit": "2027-01-01",
+    "stars": 20
   },
   "thecharge/prpl-lang": {
     "archived": false,
-    "fetched_at": "2026-12-31T09:56:27Z",
+    "fetched_at": "2027-01-01T15:37:45Z",
     "forks": 0,
     "last_commit": "2026-12-31",
     "stars": 3
   },
   "tommac/baifai": {
     "archived": false,
-    "fetched_at": "2026-12-31T09:55:58Z",
+    "fetched_at": "2027-01-01T15:37:16Z",
     "forks": 0,
-    "last_commit": "2026-12-31",
-    "stars": 1
+    "last_commit": "2027-01-01",
+    "stars": 3
   },
   "umbraaeternaa/loom": {
     "archived": false,
-    "fetched_at": "2026-12-31T09:56:18Z",
+    "fetched_at": "2027-01-01T15:37:34Z",
     "forks": 0,
     "last_commit": "2026-09-30",
     "stars": 2
   },
   "una-lang/una": {
     "archived": false,
-    "fetched_at": "2026-12-31T09:56:41Z",
+    "fetched_at": "2027-01-01T15:37:57Z",
     "forks": 0,
-    "last_commit": "2026-12-30",
+    "last_commit": "2027-01-01",
     "stars": 3
   },
   "vercel-labs/zerolang": {
     "archived": false,
-    "fetched_at": "2026-12-31T09:56:45Z",
+    "fetched_at": "2027-01-01T15:38:01Z",
     "forks": 388,
-    "last_commit": "2026-12-31",
-    "stars": 6143
+    "last_commit": "2027-01-01",
+    "stars": 6162
   },
   "vinchtech/canlang": {
     "archived": false,
-    "fetched_at": "2026-12-31T09:56:01Z",
+    "fetched_at": "2027-01-01T15:37:19Z",
     "forks": 0,
     "last_commit": "2026-12-17",
     "stars": 0
   },
   "vmelnic/axis": {
     "archived": false,
-    "fetched_at": "2026-12-31T09:55:57Z",
+    "fetched_at": "2027-01-01T15:37:14Z",
     "forks": 0,
     "last_commit": "2026-09-15",
     "stars": 3
   },
   "voltropy/mog": {
     "archived": false,
-    "fetched_at": "2026-12-31T09:56:22Z",
+    "fetched_at": "2027-01-01T15:37:39Z",
     "forks": 12,
     "last_commit": "2026-03-09",
     "stars": 149
   },
   "vow-lang/vow": {
     "archived": false,
-    "fetched_at": "2026-12-31T09:56:43Z",
+    "fetched_at": "2027-01-01T15:37:59Z",
     "forks": 0,
     "last_commit": "2026-11-13",
     "stars": 10
   },
   "wavect/semaprax": {
     "archived": false,
-    "fetched_at": "2026-12-31T09:56:31Z",
+    "fetched_at": "2027-01-01T15:37:48Z",
     "forks": 5,
-    "last_commit": "2026-12-30",
+    "last_commit": "2027-01-01",
     "stars": 28
   },
   "weetster/tacit": {
     "archived": false,
-    "fetched_at": "2026-12-31T09:56:37Z",
+    "fetched_at": "2027-01-01T15:37:54Z",
     "forks": 2,
     "last_commit": "2026-05-23",
     "stars": 9
   },
   "withlang-dev/with": {
     "archived": false,
-    "fetched_at": "2026-12-31T09:56:43Z",
+    "fetched_at": "2027-01-01T15:38:00Z",
     "forks": 12,
-    "last_commit": "2026-12-31",
+    "last_commit": "2027-01-01",
     "stars": 53
   },
   "x07lang/x07": {
     "archived": true,
-    "fetched_at": "2026-12-31T09:56:44Z",
+    "fetched_at": "2027-01-01T15:38:00Z",
     "forks": 0,
     "last_commit": "2026-07-12",
     "stars": 12
   },
   "xyzzyapps/raptor": {
     "archived": false,
-    "fetched_at": "2026-12-31T09:56:29Z",
+    "fetched_at": "2027-01-01T15:37:46Z",
     "forks": 0,
     "last_commit": "2026-12-10",
     "stars": 8
