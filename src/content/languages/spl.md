@@ -25,9 +25,9 @@ agent_tooling:
 key_idea: |
   SPL v6 combines Algebraic Subtyping (Simple-sub/MLsub biunification),
   strictly finite numbers, safe Option-returning array indexing, explicit
-  conversions, and flat binary operators to eliminate common JS and LLM
-  failure modes at compile time. Side effects and async lowering are inferred
-  transitively and locally mockable in tests, while optional contextual
+  conversions, and flat binary operators to address common JS and LLM failure
+  modes through static checks and runtime guards. Side effects and async lowering
+  are inferred transitively and locally mockable in tests, while optional contextual
   contracts, deeply immutable value types, and explicit heap framing are
   discharged by deductive or bounded SMT verification and enforced at module
   and FFI boundaries.
